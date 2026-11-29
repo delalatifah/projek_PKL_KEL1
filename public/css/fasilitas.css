@@ -1,0 +1,1162 @@
+
+/* =========================================
+   1. GLOBAL STYLE
+========================================= */
+
+:root {
+    --facility-primary: #249c9b;
+    --facility-primary-dark: #126c70;
+    --facility-primary-light: #dff6f3;
+
+    --facility-coral: #f27670;
+    --facility-coral-light: #fff0ed;
+
+    --facility-dark: #192f37;
+    --facility-text: #718387;
+    --facility-white: #ffffff;
+    --facility-light: #f5fbfa;
+    --facility-border: #e8f0ef;
+
+    --facility-shadow: 0 10px 30px rgba(20, 80, 80, 0.07);
+    --facility-shadow-hover: 0 16px 35px rgba(20, 80, 80, 0.12);
+
+    --facility-radius: 18px;
+    --facility-transition: 0.3s ease;
+}
+
+/* =========================================
+   2. ANIMASI
+========================================= */
+
+.facility-page,
+.content-card {
+    animation: facilityFadeIn 0.5s ease both;
+}
+
+@keyframes facilityFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   3. TOOLBAR DAN TOMBOL TAMBAH
+========================================= */
+
+.facility-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.facility-toolbar p {
+    margin: 0;
+    color: var(--facility-text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.btn-add-facility {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+
+    color: var(--facility-white);
+    background: var(--facility-primary);
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    box-shadow: 0 5px 12px rgba(36, 156, 155, 0.15);
+    transition: var(--facility-transition);
+}
+
+.btn-add-facility:hover {
+    color: var(--facility-white);
+    background: var(--facility-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(36, 156, 155, 0.2);
+}
+
+/* =========================================
+   4. CARD TABEL
+========================================= */
+
+.facility-table-card {
+    width: 100%;
+    padding: 25px;
+
+    background: var(--facility-white);
+    border: 1px solid rgba(36, 156, 155, 0.1);
+    border-radius: var(--facility-radius);
+
+    box-shadow: var(--facility-shadow);
+    transition: var(--facility-transition);
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--facility-primary-light) transparent;
+}
+
+.custom-table {
+    width: 100%;
+    min-width: 700px;
+
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.custom-table thead {
+    background: var(--facility-light);
+}
+
+.custom-table th {
+    padding: 16px 15px;
+
+    color: var(--facility-text);
+    border-bottom: 2px solid var(--facility-primary-light);
+
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+}
+
+.custom-table td {
+    padding: 15px;
+
+    color: var(--facility-dark);
+    border-bottom: 1px solid #edf2f1;
+
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.custom-table tbody tr {
+    transition: background 0.25s ease;
+}
+
+.custom-table tbody tr:hover {
+    background: #f8fcfb;
+}
+
+.custom-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================
+   5. FOTO TABEL
+========================================= */
+
+.table-avatar,
+.table-avatar-placeholder {
+    width: 52px;
+    height: 52px;
+    border-radius: 11px;
+}
+
+.table-avatar {
+    display: block;
+    object-fit: cover;
+
+    border: 2px solid var(--facility-primary-light);
+    background: var(--facility-light);
+}
+
+.table-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--facility-primary);
+    background: var(--facility-primary-light);
+
+    font-size: 19px;
+}
+
+/* =========================================
+   6. TOMBOL AKSI
+========================================= */
+
+.btn-action {
+    width: 34px;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 2px;
+
+    color: var(--facility-white);
+    border: none;
+    border-radius: 8px;
+
+    font-size: 12px;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: var(--facility-transition);
+}
+
+.btn-action:hover {
+    color: var(--facility-white);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+.btn-action.btn-edit {
+    background: #f59e0b;
+}
+
+.btn-action.btn-delete {
+    background: var(--facility-coral);
+}
+
+/* =========================================
+   7. ALERT DAN VALIDASI
+========================================= */
+
+.facility-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 17px;
+    margin-bottom: 20px;
+
+    border-radius: 11px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    animation: facilityFadeIn 0.4s ease;
+}
+
+.facility-alert.success {
+    color: var(--facility-primary-dark);
+    background: var(--facility-primary-light);
+    border: 1px solid var(--facility-primary);
+}
+
+.facility-alert.error {
+    color: #b42318;
+    background: var(--facility-coral-light);
+    border: 1px solid var(--facility-coral);
+}
+
+.facility-error {
+    display: block;
+    margin-top: 7px;
+
+    color: #d94b45;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.facility-input-error {
+    border-color: var(--facility-coral) !important;
+    background: var(--facility-coral-light) !important;
+}
+
+/* =========================================
+   8. FORM TAMBAH DAN EDIT
+========================================= */
+
+.facility-form-card {
+    width: 100%;
+    max-width: 950px;
+
+    margin: 0 auto;
+    padding: 30px;
+
+    background: var(--facility-white);
+    border: 1px solid var(--facility-border);
+    border-radius: var(--facility-radius);
+
+    box-shadow: var(--facility-shadow);
+}
+
+.facility-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid var(--facility-border);
+}
+
+.facility-form-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--facility-primary);
+    background: var(--facility-primary-light);
+
+    border-radius: 13px;
+    font-size: 19px;
+}
+
+.facility-form-heading h3 {
+    margin: 0 0 5px;
+
+    color: var(--facility-dark);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.facility-form-heading p {
+    margin: 0;
+
+    color: var(--facility-text);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Input Form */
+
+.facility-form-card .form-group {
+    margin-bottom: 22px;
+}
+
+.facility-form-card .form-group label {
+    display: block;
+    margin-bottom: 9px;
+
+    color: var(--facility-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.facility-form-card .form-group input:not([type="file"]),
+.facility-form-card .form-group textarea,
+.facility-form-card .form-group select {
+    width: 100%;
+    min-height: 45px;
+
+    padding: 13px 15px;
+
+    color: var(--facility-dark);
+    background: #fbfdfd;
+
+    border: 1px solid #dfe9e7;
+    border-radius: 10px;
+
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+
+    transition: var(--facility-transition);
+}
+
+.facility-form-card .form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.facility-form-card .form-group input:focus,
+.facility-form-card .form-group textarea:focus,
+.facility-form-card .form-group select:focus {
+    background: var(--facility-white);
+    border-color: var(--facility-primary);
+
+    box-shadow: 0 0 0 4px rgba(36, 156, 155, 0.1);
+}
+
+.facility-form-card .form-group input::placeholder,
+.facility-form-card .form-group textarea::placeholder {
+    color: #a5b3b2;
+}
+
+/* =========================================
+   9. INPUT FOTO DAN PREVIEW
+========================================= */
+
+.facility-form-card input[type="file"] {
+    width: 100%;
+    padding: 13px;
+
+    color: var(--facility-text);
+    background: var(--facility-light);
+
+    border: 1px dashed #a8cfca;
+    border-radius: 10px;
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.facility-form-card input[type="file"]::file-selector-button {
+    padding: 9px 14px;
+    margin-right: 12px;
+
+    color: var(--facility-primary-dark);
+    background: var(--facility-primary-light);
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: var(--facility-transition);
+}
+
+.facility-form-card input[type="file"]::file-selector-button:hover {
+    background: #c9eeea;
+}
+
+.facility-image-preview,
+.facility-current-image {
+    width: 100%;
+    max-width: 260px;
+    height: 170px;
+
+    margin-top: 15px;
+
+    object-fit: cover;
+    border: 2px solid var(--facility-primary-light);
+    border-radius: 12px;
+
+    box-shadow: var(--facility-shadow);
+}
+
+.facility-image-preview {
+    display: none;
+}
+
+.facility-image-preview.show {
+    display: block;
+    animation: facilityFadeIn 0.3s ease;
+}
+
+.facility-current-image {
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   10. TOMBOL FORM
+========================================= */
+
+.facility-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+
+    padding-top: 22px;
+    margin-top: 25px;
+
+    border-top: 1px solid var(--facility-border);
+}
+
+.btn-cancel,
+.btn-save {
+    min-height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: var(--facility-transition);
+}
+
+.btn-cancel {
+    color: #647477;
+    background: #eef3f2;
+}
+
+.btn-cancel:hover {
+    color: var(--facility-dark);
+    background: #e2eae8;
+    transform: translateY(-2px);
+}
+
+.btn-save {
+    color: var(--facility-white);
+    background: var(--facility-primary);
+
+    box-shadow: 0 5px 12px rgba(36, 156, 155, 0.15);
+}
+
+.btn-save:hover {
+    color: var(--facility-white);
+    background: var(--facility-primary-dark);
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 16px rgba(36, 156, 155, 0.2);
+}
+
+.btn-save:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   11. HALAMAN DETAIL
+========================================= */
+
+.facility-detail-card {
+    width: 100%;
+    max-width: 950px;
+
+    margin: 0 auto;
+    padding: 30px;
+
+    background: var(--facility-white);
+    border: 1px solid var(--facility-border);
+    border-radius: var(--facility-radius);
+
+    box-shadow: var(--facility-shadow);
+}
+
+.facility-detail-heading {
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid var(--facility-border);
+}
+
+.facility-detail-heading span {
+    color: var(--facility-primary);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.facility-detail-heading h2 {
+    margin: 9px 0 0;
+
+    color: var(--facility-dark);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.facility-detail-image {
+    width: 100%;
+    max-width: 600px;
+    max-height: 350px;
+
+    display: block;
+    margin-bottom: 25px;
+
+    object-fit: cover;
+
+    border: 2px solid var(--facility-primary-light);
+    border-radius: 14px;
+}
+
+.facility-no-image {
+    width: 100%;
+    max-width: 600px;
+    min-height: 220px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+    color: var(--facility-primary);
+    background: var(--facility-light);
+
+    border: 1px dashed #b9dcd7;
+    border-radius: 14px;
+}
+
+.facility-no-image i {
+    font-size: 42px;
+}
+
+.facility-no-image p {
+    margin: 0;
+    color: var(--facility-text);
+    font-size: 13px;
+}
+
+.facility-detail-info {
+    margin-bottom: 22px;
+}
+
+.facility-detail-info label {
+    display: block;
+    margin-bottom: 9px;
+
+    color: var(--facility-text);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.facility-detail-info p {
+    padding: 15px 17px;
+    margin: 0;
+
+    color: var(--facility-dark);
+    background: var(--facility-light);
+
+    border: 1px solid #edf4f2;
+    border-radius: 10px;
+
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.facility-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding-top: 20px;
+    margin-top: 25px;
+
+    border-top: 1px solid var(--facility-border);
+}
+
+/* =========================================
+   12. EFEK HOVER
+========================================= */
+
+.facility-table-card:hover,
+.facility-form-card:hover,
+.facility-detail-card:hover {
+    box-shadow: var(--facility-shadow-hover);
+}
+
+/* =========================================
+   13. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 768px) {
+    .facility-table-card {
+        padding: 18px;
+    }
+
+    .facility-form-card,
+    .facility-detail-card {
+        padding: 22px;
+    }
+
+    .facility-detail-heading h2 {
+        font-size: 21px;
+    }
+
+    .facility-toolbar {
+        align-items: flex-start;
+    }
+}
+
+/* =========================================
+   14. RESPONSIVE HP
+========================================= */
+
+@media (max-width: 576px) {
+    .facility-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-add-facility {
+        width: 100%;
+    }
+
+    .facility-table-card {
+        padding: 12px;
+        border-radius: 13px;
+    }
+
+    .facility-form-card,
+    .facility-detail-card {
+        padding: 17px;
+        border-radius: 13px;
+    }
+
+    .facility-form-heading h3 {
+        font-size: 16px;
+    }
+
+    .facility-form-actions,
+    .facility-detail-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .facility-form-actions a,
+    .facility-form-actions button,
+    .facility-detail-actions a {
+        width: 100%;
+    }
+
+    .facility-detail-heading h2 {
+        font-size: 19px;
+    }
+
+    .facility-detail-image {
+        height: 220px;
+    }
+
+    .facility-image-preview,
+    .facility-current-image {
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   15. AKSESIBILITAS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .facility-page,
+    .content-card,
+    .facility-image-preview {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .btn-action,
+    .btn-save,
+    .btn-cancel,
+    .btn-add-facility {
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   TAMBAHAN SEARCH & PAGINATION FASILITAS
+========================================= */
+
+.fasilitas-page {
+    width: 100%;
+    animation: fasilitasFade 0.4s ease;
+}
+
+@keyframes fasilitasFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ALERT */
+
+.fasilitas-alert {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid var(--primary);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* TOOLBAR */
+
+.fasilitas-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.fasilitas-toolbar-info h3 {
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.fasilitas-toolbar-info p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.btn-add-fasilitas {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all .3s ease;
+}
+
+.btn-add-fasilitas:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* TABLE CARD */
+
+.fasilitas-table-card {
+    width: 100%;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.fasilitas-table-heading {
+    margin-bottom: 20px;
+}
+
+.fasilitas-table-heading h3 {
+    color: var(--dark);
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.fasilitas-table-heading p {
+    color: var(--text);
+    font-size: 12px;
+}
+
+/* SEARCH */
+
+.fasilitas-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.fasilitas-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1px solid rgba(36, 156, 155, .2);
+    border-radius: 10px;
+    padding: 0 13px;
+    height: 42px;
+    flex: 1;
+    max-width: 400px;
+    transition: all .3s ease;
+}
+
+.fasilitas-search-box:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 156, 155, .1);
+    transform: translateY(-1px);
+}
+
+.fasilitas-search-box i {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.fasilitas-search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--dark);
+    font-size: 12px;
+    font-family: inherit;
+}
+
+.fasilitas-search-box input::placeholder {
+    color: #a0b2b4;
+}
+
+.fasilitas-btn-search,
+.fasilitas-btn-reset {
+    height: 42px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.fasilitas-btn-search {
+    background: var(--primary);
+    color: white;
+}
+
+.fasilitas-btn-search:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.fasilitas-btn-reset {
+    background: var(--coral-light);
+    color: var(--coral);
+}
+
+.fasilitas-btn-reset:hover {
+    background: var(--coral);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* TABLE */
+
+.fasilitas-table-card .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.fasilitas-table-card .custom-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.fasilitas-table-card .custom-table th {
+    padding: 15px;
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 800;
+    border-bottom: 2px solid var(--primary-light);
+    background: var(--light);
+    white-space: nowrap;
+}
+
+.fasilitas-table-card .custom-table td {
+    padding: 15px;
+    font-size: 13px;
+    color: var(--dark);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.fasilitas-table-card .custom-table tbody tr {
+    transition: all .3s ease;
+}
+
+.fasilitas-table-card .custom-table tbody tr:hover {
+    background: #f8fdfc;
+}
+
+/* ACTION */
+
+.fasilitas-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.fasilitas-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.fasilitas-actions .btn-show {
+    background: var(--primary);
+}
+
+.fasilitas-actions .btn-edit {
+    background: #f59e0b;
+}
+
+.fasilitas-actions .btn-delete {
+    background: var(--coral);
+}
+
+/* EMPTY */
+
+.fasilitas-empty {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.fasilitas-empty-icon {
+    width: 65px;
+    height: 65px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    font-size: 25px;
+    margin: 0 auto 15px;
+}
+
+.fasilitas-empty h4 {
+    color: var(--dark);
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.fasilitas-empty p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* PAGINATION */
+
+.fasilitas-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(36, 156, 155, .12);
+}
+
+.fasilitas-page-info {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.fasilitas-page-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.fasilitas-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 11px;
+    min-height: 30px;
+    border: 1px solid rgba(36, 156, 155, .2);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--primary-dark);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.fasilitas-page-btn:hover:not(:disabled) {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.fasilitas-page-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    background: #f3f7f7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .fasilitas-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fasilitas-table-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .fasilitas-search-wrapper {
+        align-items: stretch;
+    }
+
+    .fasilitas-search-box {
+        max-width: none;
+        flex-basis: 100%;
+    }
+
+    .fasilitas-btn-search,
+    .fasilitas-btn-reset {
+        flex: 1;
+    }
+
+    .fasilitas-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fasilitas-page-buttons {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

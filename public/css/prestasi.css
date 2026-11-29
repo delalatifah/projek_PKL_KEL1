@@ -1,0 +1,467 @@
+
+/* =========================================
+   1. CSS KELOLA PRESTASI
+========================================= */
+
+.prestasi-page {
+    width: 100%;
+    color: var(--dark);
+    font-family: inherit;
+}
+
+/* =========================================
+   2. HEADER
+========================================= */
+
+.prestasi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.prestasi-header h2 {
+    margin: 0;
+    color: var(--dark);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.prestasi-header p {
+    margin: 6px 0 0;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.prestasi-btn-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 19px;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.prestasi-btn-add:hover {
+    background: var(--primary-dark);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   3. ALERT BERHASIL
+========================================= */
+
+.prestasi-alert {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid var(--primary);
+    font-size: 14px;
+}
+
+/* =========================================
+   4. CARD TABEL
+========================================= */
+
+.prestasi-card {
+    width: 100%;
+    padding: 22px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.prestasi-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.prestasi-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.prestasi-table thead {
+    background: var(--light);
+}
+
+.prestasi-table th {
+    padding: 16px 15px;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.prestasi-table td {
+    padding: 15px;
+    color: var(--text);
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.prestasi-table tbody tr {
+    transition: .2s ease;
+}
+
+.prestasi-table tbody tr:hover {
+    background: #f8fcfb;
+}
+
+.prestasi-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================
+   5. FOTO PRESTASI
+========================================= */
+
+.prestasi-photo {
+    display: block;
+    width: 70px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+}
+
+.prestasi-photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 58px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-radius: 9px;
+    font-size: 23px;
+}
+
+/* =========================================
+   6. TOMBOL AKSI
+========================================= */
+
+.prestasi-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.prestasi-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s ease;
+}
+
+.prestasi-action:hover {
+    transform: translateY(-2px);
+}
+
+.prestasi-action-detail {
+    background: #e8f3ff;
+    color: #2878c7;
+}
+
+.prestasi-action-edit {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.prestasi-action-delete {
+    background: var(--coral-light);
+    color: #d95750;
+}
+
+/* =========================================
+   7. FORM TAMBAH DAN EDIT
+========================================= */
+
+.prestasi-form-card {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.prestasi-form-group {
+    margin-bottom: 22px;
+}
+
+.prestasi-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.prestasi-form-group input[type="text"],
+.prestasi-form-group input[type="file"],
+.prestasi-form-group textarea,
+.prestasi-form-group select {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    background: #fff;
+    color: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .3s ease;
+}
+
+.prestasi-form-group input:focus,
+.prestasi-form-group textarea:focus,
+.prestasi-form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 156, 155, .10);
+}
+
+.prestasi-form-group input[type="file"] {
+    cursor: pointer;
+    background: var(--light);
+}
+
+.prestasi-form-group small {
+    display: block;
+    margin-top: 7px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.prestasi-error {
+    display: block;
+    margin-top: 6px;
+    color: #d95750;
+    font-size: 12px;
+}
+
+/* =========================================
+   8. PREVIEW FOTO
+========================================= */
+
+.prestasi-preview-container {
+    display: none;
+    margin-top: 15px;
+}
+
+.prestasi-preview-container.active {
+    display: block;
+}
+
+.prestasi-preview-container img,
+.prestasi-current-photo img {
+    display: block;
+    width: 180px;
+    height: 140px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.prestasi-current-photo {
+    margin-bottom: 15px;
+}
+
+.prestasi-current-photo p {
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* =========================================
+   9. TOMBOL FORM
+========================================= */
+
+.prestasi-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.prestasi-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.prestasi-btn-save {
+    background: var(--primary);
+    color: #fff;
+}
+
+.prestasi-btn-save:hover {
+    background: var(--primary-dark);
+}
+
+.prestasi-btn-cancel {
+    background: #f1f5f5;
+    color: var(--text);
+}
+
+.prestasi-btn-cancel:hover {
+    background: #e5eeee;
+    color: var(--dark);
+}
+
+/* =========================================
+   10. HALAMAN DETAIL
+========================================= */
+
+.prestasi-detail-card {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.prestasi-detail-image {
+    display: block;
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 13px;
+    margin-bottom: 22px;
+}
+
+.prestasi-detail-title {
+    margin: 0 0 18px;
+    color: var(--dark);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.prestasi-detail-info {
+    padding: 16px;
+    margin-bottom: 20px;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.prestasi-detail-info span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.prestasi-detail-info strong {
+    color: var(--dark);
+    font-size: 14px;
+}
+
+/* =========================================
+   11. DATA KOSONG
+========================================= */
+
+.prestasi-empty {
+    padding: 45px 20px !important;
+    text-align: center;
+    color: var(--text);
+}
+
+.prestasi-empty-icon {
+    margin-bottom: 10px;
+    font-size: 35px;
+}
+
+.prestasi-empty p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* =========================================
+   12. RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+    .prestasi-card,
+    .prestasi-form-card,
+    .prestasi-detail-card {
+        padding: 18px;
+    }
+
+    .prestasi-header {
+        align-items: flex-start;
+    }
+
+    .prestasi-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .prestasi-form-actions .prestasi-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .prestasi-header h2 {
+        font-size: 19px;
+    }
+
+    .prestasi-btn-add {
+        width: 100%;
+    }
+
+    .prestasi-detail-title {
+        font-size: 19px;
+    }
+
+    .prestasi-preview-container img,
+    .prestasi-current-photo img {
+        width: 100%;
+        max-width: 180px;
+    }
+}

@@ -1,0 +1,967 @@
+
+/* =========================================
+   BERITA - GLOBAL STYLE
+========================================= */
+
+.berita-header,
+.berita-table-card,
+.berita-form-card,
+.berita-detail-card {
+    animation: beritaFadeUp .65s ease both;
+}
+
+.berita-header {
+    animation-delay: .05s;
+}
+
+.berita-table-card,
+.berita-form-card,
+.berita-detail-card {
+    animation-delay: .12s;
+}
+
+/* =========================================
+   ANIMASI
+========================================= */
+
+@keyframes beritaFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes beritaFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes beritaScale {
+    from {
+        opacity: 0;
+        transform: scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes beritaSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.berita-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s ease, transform .6s ease;
+}
+
+.berita-reveal.berita-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   HEADER INDEX
+========================================= */
+
+.berita-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.berita-header p {
+    color: var(--text);
+    font-size: 14px;
+    margin: 0;
+}
+
+.berita-btn-tambah {
+    background: var(--primary);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: all .3s ease;
+    box-shadow: 0 5px 14px rgba(36, 156, 155, .15);
+}
+
+.berita-btn-tambah:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(36, 156, 155, .23);
+}
+
+.berita-btn-tambah i {
+    transition: transform .3s ease;
+}
+
+.berita-btn-tambah:hover i {
+    transform: rotate(90deg);
+}
+
+/* =========================================
+   ALERT BERHASIL
+========================================= */
+
+.berita-alert {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid var(--primary);
+    padding: 15px 18px;
+    border-radius: 11px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: beritaSlide .45s ease both;
+}
+
+.berita-alert i {
+    font-size: 19px;
+}
+
+/* =========================================
+   PENCARIAN BERITA
+========================================= */
+
+.berita-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    animation: beritaFadeUp .6s ease both;
+}
+
+.berita-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1px solid rgba(36, 156, 155, .2);
+    border-radius: 10px;
+    padding: 0 13px;
+    height: 42px;
+    flex: 1;
+    max-width: 400px;
+    transition: all .3s ease;
+}
+
+.berita-search-box:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 156, 155, .1);
+    transform: translateY(-1px);
+}
+
+.berita-search-box i {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.berita-search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--dark);
+    font-size: 12px;
+    font-family: inherit;
+}
+
+.berita-search-box input::placeholder {
+    color: #a0b2b4;
+}
+
+.berita-btn-search,
+.berita-btn-reset {
+    height: 42px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.berita-btn-search {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(36, 156, 155, .13);
+}
+
+.berita-btn-search:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(36, 156, 155, .2);
+}
+
+.berita-btn-reset {
+    background: var(--coral-light);
+    color: var(--coral);
+}
+
+.berita-btn-reset:hover {
+    background: var(--coral);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   TABEL BERITA
+========================================= */
+
+.berita-table-card {
+    width: 100%;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 25px;
+    border: 1px solid rgba(36, 156, 155, .1);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.custom-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.custom-table th {
+    padding: 16px 15px;
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    border-bottom: 2px solid var(--primary-light);
+    background: var(--light);
+    white-space: nowrap;
+}
+
+.custom-table th:first-child {
+    border-radius: 9px 0 0 0;
+}
+
+.custom-table th:last-child {
+    border-radius: 0 9px 0 0;
+    text-align: center;
+}
+
+.custom-table td {
+    padding: 15px;
+    font-size: 13px;
+    color: var(--dark);
+    border-bottom: 1px solid #edf1f1;
+    vertical-align: middle;
+}
+
+.custom-table tbody tr {
+    transition: background .25s ease, transform .25s ease;
+    animation: beritaFadeUp .5s ease both;
+}
+
+.custom-table tbody tr:hover td {
+    background: #f3fbfa;
+}
+
+.custom-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Foto tabel */
+
+.berita-foto,
+.table-avatar {
+    width: 65px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 2px solid var(--primary-light);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.berita-foto:hover,
+.table-avatar:hover {
+    transform: scale(1.12);
+    box-shadow: 0 5px 15px rgba(36, 156, 155, .2);
+}
+
+.berita-foto-placeholder,
+.table-avatar-placeholder {
+    width: 65px;
+    height: 48px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+/* Badge kategori */
+
+.berita-badge,
+.badge-kategori {
+    display: inline-block;
+    background: var(--coral-light);
+    color: var(--coral);
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.berita-tanggal {
+    color: var(--text);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   TOMBOL AKSI
+========================================= */
+
+.berita-aksi {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+}
+
+.berita-aksi form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.btn-action {
+    width: 34px;
+    height: 34px;
+    border: none;
+    padding: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    color: white;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    transition: all .25s ease;
+}
+
+.btn-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, .13);
+    color: white;
+}
+
+.berita-aksi .btn-action[style*="primary"] {
+    background: var(--primary) !important;
+}
+
+.berita-btn-detail {
+    background: var(--primary);
+}
+
+.btn-edit {
+    background: #f59e0b;
+}
+
+.btn-edit:hover {
+    background: #d88a08;
+}
+
+.btn-delete {
+    background: var(--coral);
+}
+
+.btn-delete:hover {
+    background: #dc625d;
+}
+
+/* =========================================
+   PAGINATION BERITA
+========================================= */
+
+.berita-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(36, 156, 155, .12);
+    animation: beritaFadeIn .4s ease both;
+}
+
+.berita-page-info {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.berita-page-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.berita-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 11px;
+    min-height: 30px;
+    border: 1px solid rgba(36, 156, 155, .2);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--primary-dark);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.berita-page-btn:hover:not(:disabled) {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(36, 156, 155, .15);
+}
+
+.berita-page-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    background: #f3f7f7;
+}
+
+.berita-page-btn i {
+    font-size: 9px;
+}
+
+/* =========================================
+   DATA KOSONG / HASIL PENCARIAN
+========================================= */
+
+.berita-empty {
+    text-align: center;
+    padding: 30px !important;
+    color: var(--text);
+}
+
+.berita-empty i {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+/* =========================================
+   FORM TAMBAH DAN EDIT
+========================================= */
+
+.berita-form-card {
+    width: 100%;
+    max-width: 850px;
+    background: var(--white);
+    border: 1px solid rgba(36, 156, 155, .1);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.berita-form-heading,
+.berita-detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 21px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.berita-form-icon,
+.berita-detail-icon {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    transition: all .3s ease;
+}
+
+.berita-form-icon:hover,
+.berita-detail-icon:hover {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.berita-form-heading h3,
+.berita-detail-heading h3 {
+    color: var(--dark);
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.berita-form-heading p,
+.berita-detail-heading p {
+    color: var(--text);
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Input */
+
+.berita-form-group {
+    margin-bottom: 22px;
+}
+
+.berita-form-group label {
+    display: block;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.berita-form-group label span {
+    color: var(--coral);
+}
+
+.berita-form-control {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    color: var(--dark);
+    background: var(--white);
+    outline: none;
+    transition: all .25s ease;
+    font-family: inherit;
+}
+
+.berita-form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 156, 155, .12);
+    transform: translateY(-1px);
+}
+
+.berita-form-control::placeholder {
+    color: #aab7b8;
+}
+
+textarea.berita-form-control {
+    min-height: 175px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+select.berita-form-control {
+    cursor: pointer;
+}
+
+input[type="file"].berita-form-control {
+    padding: 10px;
+    cursor: pointer;
+    background: var(--light);
+}
+
+input[type="file"].berita-form-control::file-selector-button {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: none;
+    padding: 8px 13px;
+    border-radius: 6px;
+    margin-right: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+input[type="file"].berita-form-control::file-selector-button:hover {
+    background: #c9efeb;
+}
+
+.berita-form-hint {
+    color: var(--text);
+    font-size: 11px;
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+.berita-error {
+    color: #dc2626;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* Preview foto */
+
+.berita-preview {
+    display: none;
+    margin-top: 13px;
+    max-width: 260px;
+    animation: beritaScale .35s ease both;
+}
+
+.berita-preview img {
+    width: 100%;
+    max-height: 175px;
+    object-fit: cover;
+    border-radius: 11px;
+    border: 2px solid var(--primary-light);
+    box-shadow: var(--shadow);
+}
+
+.berita-foto-lama {
+    margin-bottom: 15px;
+}
+
+.berita-foto-lama img {
+    width: 230px;
+    max-width: 100%;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 11px;
+    border: 2px solid var(--primary-light);
+    transition: transform .3s ease;
+}
+
+.berita-foto-lama img:hover {
+    transform: scale(1.03);
+}
+
+/* Tombol form */
+
+.berita-form-actions,
+.berita-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 11px;
+    padding-top: 22px;
+    margin-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.berita-btn-kembali,
+.berita-btn-simpan,
+.berita-btn-update,
+.berita-btn-edit {
+    padding: 12px 21px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.berita-btn-kembali {
+    background: var(--light);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.berita-btn-kembali:hover {
+    background: var(--border);
+    color: var(--dark);
+    transform: translateY(-2px);
+}
+
+.berita-btn-simpan,
+.berita-btn-update,
+.berita-btn-edit {
+    background: var(--primary);
+    color: white;
+    border: none;
+}
+
+.berita-btn-simpan:hover,
+.berita-btn-update:hover,
+.berita-btn-edit:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(36, 156, 155, .2);
+}
+
+/* =========================================
+   DETAIL BERITA
+========================================= */
+
+.berita-detail-card {
+    width: 100%;
+    max-width: 900px;
+    background: var(--white);
+    border: 1px solid rgba(36, 156, 155, .1);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.berita-detail-foto {
+    width: 100%;
+    max-height: 390px;
+    object-fit: cover;
+    border-radius: 13px;
+    margin-bottom: 24px;
+    border: 2px solid var(--primary-light);
+    animation: beritaFadeIn .6s ease both;
+}
+
+.berita-detail-no-foto {
+    width: 100%;
+    height: 210px;
+    border-radius: 13px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.berita-detail-no-foto i {
+    font-size: 40px;
+}
+
+.berita-detail-no-foto span {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.berita-detail-kategori {
+    display: inline-block;
+    background: var(--coral-light);
+    color: var(--coral);
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.berita-detail-judul {
+    color: var(--dark);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin: 0 0 17px;
+    overflow-wrap: anywhere;
+}
+
+.berita-detail-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-bottom: 21px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.berita-detail-meta span {
+    color: var(--text);
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.berita-detail-meta i {
+    color: var(--primary);
+}
+
+.berita-detail-label {
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.berita-detail-isi {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 22px;
+    min-height: 120px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width: 768px) {
+    .berita-table-card {
+        padding: 15px;
+    }
+
+    .berita-form-card,
+    .berita-detail-card {
+        padding: 20px;
+    }
+
+    .berita-detail-judul {
+        font-size: 21px;
+    }
+
+    .berita-detail-meta {
+        gap: 12px;
+    }
+}
+
+@media(max-width: 600px) {
+    .berita-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .berita-btn-tambah {
+        width: 100%;
+    }
+
+    .berita-search-wrapper {
+        align-items: stretch;
+    }
+
+    .berita-search-box {
+        max-width: none;
+        flex-basis: 100%;
+    }
+
+    .berita-btn-search,
+    .berita-btn-reset {
+        flex: 1;
+    }
+
+    .berita-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .berita-page-buttons {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .berita-form-card,
+    .berita-detail-card {
+        padding: 17px;
+    }
+
+    .berita-form-actions,
+    .berita-detail-actions {
+        flex-direction: column-reverse;
+    }
+
+    .berita-btn-kembali,
+    .berita-btn-simpan,
+    .berita-btn-update,
+    .berita-btn-edit {
+        width: 100%;
+    }
+
+    .berita-detail-judul {
+        font-size: 19px;
+    }
+
+    .berita-detail-isi {
+        padding: 15px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   PENGATURAN ANIMASI PERANGKAT
+========================================= */
+
+@media(prefers-reduced-motion: reduce) {
+    .berita-header,
+    .berita-table-card,
+    .berita-form-card,
+    .berita-detail-card,
+    .berita-alert,
+    .custom-table tbody tr {
+        animation: none !important;
+    }
+
+    .berita-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .berita-btn-tambah,
+    .btn-action,
+    .berita-form-control,
+    .berita-foto {
+        transition: none;
+    }
+}

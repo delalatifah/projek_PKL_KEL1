@@ -1,0 +1,1165 @@
+
+/* ==========================================
+   SD NEGERI 8 PANJALU
+   AUTHENTICATION PAGE
+   Modern School Login Design
+========================================== */
+
+
+/* ==========================================
+   01. ROOT VARIABLES
+========================================== */
+
+:root {
+    --primary: #249c9b;
+    --primary-dark: #126c70;
+    --primary-light: #dff6f3;
+
+    --coral: #f27670;
+    --coral-light: #fff0ed;
+
+    --dark: #192f37;
+    --text: #53666b;
+    --white: #ffffff;
+    --light: #f4fbfa;
+
+    --shadow: 0 12px 35px rgba(20, 80, 80, 0.09);
+    --shadow-hover: 0 18px 40px rgba(20, 80, 80, 0.14);
+
+    --radius: 18px;
+    --transition: 0.3s ease;
+}
+
+
+/* ==========================================
+   02. RESET & GLOBAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow-x: hidden;
+
+    font-family: 'Inter', sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 15%,
+            rgba(36, 156, 155, 0.15),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 90% 85%,
+            rgba(242, 118, 112, 0.12),
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #f0fbf9,
+            #f8fcfb 50%,
+            #eaf7f5
+        );
+
+    color: var(--dark);
+}
+
+
+/* ==========================================
+   03. LOGIN WRAPPER
+========================================== */
+
+.login-wrapper {
+    width: 100%;
+    max-width: 1120px;
+
+    min-height: 650px;
+
+    display: flex;
+
+    position: relative;
+
+    background: var(--white);
+
+    border-radius: 28px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 70px rgba(18, 108, 112, 0.13),
+        0 0 0 1px rgba(36, 156, 155, 0.07);
+
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.login-wrapper.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    animation: cardEntrance 0.9s ease both;
+}
+
+
+/* ==========================================
+   04. LEFT IMAGE SECTION
+========================================== */
+
+.visual-section {
+    width: 49%;
+
+    min-height: 650px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: var(--primary-dark);
+}
+
+.visual-image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transform: scale(1.03);
+
+    opacity: 0;
+
+    transition:
+        opacity 0.8s ease,
+        transform 1s ease;
+}
+
+.visual-image.image-loaded {
+    opacity: 1;
+    animation: imageReveal 1.4s ease both;
+}
+
+.visual-section:hover .visual-image {
+    transform: scale(1.07);
+}
+
+
+/* ==========================================
+   05. IMAGE OVERLAY
+========================================== */
+
+.visual-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(13, 48, 53, 0.05) 0%,
+            rgba(13, 48, 53, 0.08) 30%,
+            rgba(13, 48, 53, 0.72) 75%,
+            rgba(13, 48, 53, 0.92) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   06. SCHOOL INFORMATION
+========================================== */
+
+.school-information {
+    position: absolute;
+
+    z-index: 3;
+
+    left: 48px;
+    right: 40px;
+    bottom: 48px;
+
+    color: var(--white);
+
+    animation: schoolReveal 1s ease both;
+    animation-delay: 0.3s;
+}
+
+.school-icon {
+    width: 46px;
+    height: 46px;
+
+    margin-bottom: 19px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.16);
+
+    backdrop-filter: blur(10px);
+
+    color: var(--white);
+
+    font-size: 20px;
+}
+
+.school-label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #bdece5;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.school-information h2 {
+    font-family: 'Poppins', sans-serif;
+
+    font-size: clamp(29px, 3.5vw, 43px);
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    letter-spacing: -1.5px;
+}
+
+.school-information h2 span {
+    display: block;
+
+    color: #8de0d4;
+}
+
+.school-divider {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 17px 0;
+}
+
+.school-divider span {
+    width: 35px;
+    height: 2px;
+
+    background: var(--coral);
+}
+
+.school-divider i {
+    color: #ffb2a9;
+    font-size: 10px;
+}
+
+.school-information > p {
+    max-width: 310px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.school-location {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 19px;
+
+    color: #c8f0e9;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.school-location i {
+    color: var(--coral);
+}
+
+
+/* ==========================================
+   07. DECORATIVE ELEMENTS
+========================================== */
+
+.visual-decoration {
+    position: absolute;
+
+    z-index: 2;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.decoration-one {
+    width: 190px;
+    height: 190px;
+
+    top: -75px;
+    right: -65px;
+}
+
+.decoration-two {
+    width: 115px;
+    height: 115px;
+
+    top: -35px;
+    right: -27px;
+
+    border-color: rgba(255, 255, 255, 0.19);
+}
+
+
+/* ==========================================
+   08. RIGHT LOGIN SECTION
+========================================== */
+
+.login-section {
+    width: 51%;
+
+    min-height: 650px;
+
+    padding: 32px 55px 23px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+
+    background: var(--white);
+}
+
+
+/* ==========================================
+   09. LOGIN HEADER
+========================================== */
+
+.login-header {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    animation: slideFromTop 0.8s ease both;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: var(--primary-light);
+
+    color: var(--primary-dark);
+
+    font-size: 19px;
+}
+
+.brand-text h3 {
+    color: var(--dark);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.brand-text span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #91a3a5;
+
+    font-size: 9px;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    border-radius: 30px;
+
+    background: var(--primary-light);
+
+    color: var(--primary-dark);
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(36, 156, 155, 0.12);
+}
+
+
+/* ==========================================
+   10. LOGIN CONTENT
+========================================== */
+
+.login-content {
+    width: 100%;
+    max-width: 370px;
+
+    margin: auto;
+
+    padding: 30px 0 25px;
+
+    text-align: left;
+}
+
+.welcome-icon {
+    width: 52px;
+    height: 52px;
+
+    margin-bottom: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background: var(--coral-light);
+
+    color: var(--coral);
+
+    font-size: 22px;
+
+    animation: slideUp 0.8s ease both;
+}
+
+.welcome-label {
+    margin-bottom: 9px;
+
+    color: var(--primary);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.login-content h1 {
+    margin-bottom: 9px;
+
+    color: var(--dark);
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 32px;
+    font-weight: 800;
+
+    letter-spacing: -1.2px;
+
+    animation: titleReveal 0.8s ease both;
+}
+
+.subtitle {
+    max-width: 330px;
+
+    margin-bottom: 29px;
+
+    color: var(--text);
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    animation: titleReveal 0.8s ease both;
+    animation-delay: 0.15s;
+}
+
+
+/* ==========================================
+   11. FORM GROUP
+========================================== */
+
+.form-group {
+    width: 100%;
+
+    margin-bottom: 19px;
+
+    text-align: left;
+
+    animation: slideUp 0.7s ease both;
+}
+
+.form-group:nth-of-type(1) {
+    animation-delay: 0.2s;
+}
+
+.form-group:nth-of-type(2) {
+    animation-delay: 0.3s;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: var(--dark);
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   12. INPUT WRAPPER
+========================================== */
+
+.input-wrapper {
+    width: 100%;
+    height: 49px;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+
+    border: 1px solid #e1edeb;
+
+    border-radius: 11px;
+
+    background: #fbfefd;
+
+    transition: var(--transition);
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--primary);
+
+    background: var(--white);
+
+    box-shadow:
+        0 0 0 4px rgba(36, 156, 155, 0.10);
+}
+
+.input-icon {
+    width: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #9aafad;
+
+    font-size: 14px;
+
+    transition: var(--transition);
+}
+
+.input-wrapper:focus-within .input-icon {
+    color: var(--primary);
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 100%;
+
+    padding: 0 12px 0 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--dark);
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 12px;
+}
+
+.input-wrapper input::placeholder {
+    color: #aab9b8;
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   13. PASSWORD TOGGLE
+========================================== */
+
+.password-toggle {
+    width: 45px;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    background: transparent;
+
+    color: #9aafad;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.password-toggle:hover {
+    color: var(--primary);
+}
+
+
+/* ==========================================
+   14. REMEMBER ME
+========================================== */
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: -2px;
+    margin-bottom: 21px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--text);
+
+    font-size: 10px;
+
+    cursor: pointer;
+}
+
+.remember-label input {
+    width: 14px;
+    height: 14px;
+
+    accent-color: var(--primary);
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   15. LOGIN BUTTON
+========================================== */
+
+.login-btn {
+    width: 100%;
+    height: 49px;
+
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            120deg,
+            var(--primary),
+            var(--primary-dark)
+        );
+
+    color: var(--white);
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+    animation: slideUp 0.8s ease both;
+    animation-delay: 0.4s;
+}
+
+.login-btn i {
+    font-size: 12px;
+
+    transition: transform 0.3s ease;
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 9px 22px rgba(36, 156, 155, 0.25);
+}
+
+.login-btn:hover i {
+    transform: translateX(5px);
+}
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+
+/* ==========================================
+   16. LOGIN INFORMATION
+========================================== */
+
+.login-information {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin-top: 22px;
+    padding: 13px;
+
+    border-radius: 10px;
+
+    background: var(--light);
+}
+
+.login-information i {
+    margin-top: 2px;
+
+    color: var(--primary);
+
+    font-size: 13px;
+}
+
+.login-information p {
+    color: var(--text);
+
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   17. STATUS MESSAGE
+========================================== */
+
+.status-message {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 17px;
+    padding: 12px;
+
+    border: 1px solid #b9e8d0;
+
+    border-radius: 9px;
+
+    background: #effbf4;
+
+    color: #16834b;
+
+    font-size: 11px;
+}
+
+.status-error {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 17px;
+    padding: 12px;
+
+    border: 1px solid #ffd1cc;
+
+    border-radius: 9px;
+
+    background: var(--coral-light);
+
+    color: #d6534e;
+
+    font-size: 11px;
+}
+
+.error-message {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #e05b55;
+
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   18. LOGIN FOOTER
+========================================== */
+
+.login-footer {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #edf3f2;
+
+    color: #9aacab;
+
+    font-size: 9px;
+}
+
+
+/* ==========================================
+   19. ANIMATIONS
+========================================== */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes imageReveal {
+    from {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+}
+
+@keyframes schoolReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   20. RESPONSIVE TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+
+    body {
+        padding: 25px;
+    }
+
+    .login-wrapper {
+        max-width: 900px;
+        min-height: 610px;
+    }
+
+    .visual-section,
+    .login-section {
+        min-height: 610px;
+    }
+
+    .login-section {
+        padding: 30px 35px 22px;
+    }
+
+    .school-information {
+        left: 32px;
+        right: 25px;
+        bottom: 35px;
+    }
+
+    .school-information h2 {
+        font-size: 33px;
+    }
+
+    .login-content h1 {
+        font-size: 29px;
+    }
+
+}
+
+
+/* ==========================================
+   21. RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 18px;
+    }
+
+    .login-wrapper {
+        max-width: 460px;
+
+        min-height: auto;
+
+        flex-direction: column;
+
+        border-radius: 23px;
+    }
+
+    .visual-section {
+        width: 100%;
+
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .visual-image {
+        object-position: center 45%;
+    }
+
+    .school-information {
+        left: 27px;
+        right: 25px;
+        bottom: 25px;
+    }
+
+    .school-icon {
+        width: 38px;
+        height: 38px;
+
+        margin-bottom: 12px;
+
+        font-size: 16px;
+    }
+
+    .school-information h2 {
+        font-size: 30px;
+    }
+
+    .school-information > p {
+        font-size: 10px;
+    }
+
+    .school-divider {
+        margin: 11px 0;
+    }
+
+    .school-location {
+        margin-top: 12px;
+    }
+
+    .login-section {
+        width: 100%;
+
+        min-height: 600px;
+
+        padding: 25px 27px 20px;
+    }
+
+    .login-content {
+        margin: 30px auto;
+        padding: 15px 0;
+    }
+
+    .login-content h1 {
+        font-size: 29px;
+    }
+
+    .login-footer {
+        font-size: 8px;
+    }
+
+}
+
+
+/* ==========================================
+   22. SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .visual-section {
+        min-height: 250px;
+        height: 250px;
+    }
+
+    .school-information {
+        left: 22px;
+        bottom: 20px;
+    }
+
+    .school-information h2 {
+        font-size: 26px;
+    }
+
+    .school-label {
+        font-size: 8px;
+    }
+
+    .login-section {
+        padding: 22px 19px 18px;
+    }
+
+    .brand-text h3 {
+        font-size: 11px;
+    }
+
+    .brand-text span {
+        font-size: 8px;
+    }
+
+    .header-status {
+        padding: 7px 9px;
+        font-size: 8px;
+    }
+
+    .login-content h1 {
+        font-size: 26px;
+    }
+
+    .login-footer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+
+
+/* ==========================================
+   23. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .login-wrapper {
+        opacity: 1;
+        transform: none;
+    }
+
+    .visual-image {
+        opacity: 1;
+    }
+
+}

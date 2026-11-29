@@ -1,0 +1,478 @@
+
+/* =========================================
+   1. GLOBAL ORGANISASI
+========================================= */
+
+.organisasi-page {
+    width: 100%;
+    animation: organisasiFade .4s ease;
+}
+
+/* =========================================
+   2. HEADER
+========================================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    animation: organisasiSlide .5s ease;
+}
+
+.page-header h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    font-size: 13px;
+    color: var(--text);
+}
+
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+    box-shadow: 0 5px 15px rgba(36,156,155,.2);
+}
+
+.btn-add:hover {
+    background: var(--primary-dark);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(36,156,155,.3);
+}
+
+/* =========================================
+   3. CARD TABEL
+========================================= */
+
+.floating-card {
+    width: 100%;
+    background: var(--white);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid rgba(36,156,155,.1);
+    box-shadow: 0 10px 35px rgba(25,47,55,.07);
+    animation: organisasiFade .6s ease;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.card-header h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.card-header p {
+    font-size: 12px;
+    color: var(--text);
+}
+
+.total-data {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   4. SEARCH
+========================================= */
+
+.organisasi-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.organisasi-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1px solid rgba(36,156,155,.2);
+    border-radius: 10px;
+    padding: 0 13px;
+    height: 42px;
+    flex: 1;
+    max-width: 400px;
+    transition: .3s;
+}
+
+.organisasi-search-box:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36,156,155,.1);
+    transform: translateY(-1px);
+}
+
+.organisasi-search-box i {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.organisasi-search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--dark);
+    font-size: 12px;
+    font-family: inherit;
+}
+
+.organisasi-search-box input::placeholder {
+    color: #a0b2b4;
+}
+
+.organisasi-btn-search,
+.organisasi-btn-reset {
+    height: 42px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.organisasi-btn-search {
+    background: var(--primary);
+    color: white;
+}
+
+.organisasi-btn-search:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.organisasi-btn-reset {
+    background: var(--coral-light);
+    color: var(--coral);
+}
+
+.organisasi-btn-reset:hover {
+    background: var(--coral);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   5. TABLE
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 650px;
+}
+
+.data-table th {
+    padding: 15px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 15px;
+    border-bottom: 1px solid #edf0f0;
+    color: var(--text);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.data-table tbody tr {
+    transition: .25s;
+}
+
+.data-table tbody tr:hover {
+    background: rgba(36,156,155,.04);
+}
+
+/* =========================================
+   6. FOTO PENGURUS
+========================================= */
+
+.table-photo,
+.photo-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-light);
+}
+
+.photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.name-cell {
+    font-weight: 700;
+    color: var(--dark) !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* =========================================
+   7. TOMBOL AKSI
+========================================= */
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-buttons form {
+    margin: 0;
+    display: inline-flex;
+}
+
+.btn-edit,
+.btn-delete {
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-edit {
+    background: #f59e0b;
+}
+
+.btn-delete {
+    background: var(--coral);
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0,0,0,.12);
+    color: white;
+}
+
+/* =========================================
+   8. DATA KOSONG
+========================================= */
+
+.empty-data {
+    text-align: center;
+    padding: 45px 15px !important;
+}
+
+.empty-data i {
+    font-size: 35px;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.empty-data h3 {
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.empty-data p {
+    font-size: 12px;
+    color: var(--text);
+}
+
+/* =========================================
+   9. ALERT SUCCESS
+========================================= */
+
+.alert-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: var(--primary-light);
+    border: 1px solid var(--primary);
+    color: var(--primary-dark);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    animation: organisasiFade .4s ease;
+}
+
+/* =========================================
+   10. PAGINATION
+========================================= */
+
+.organisasi-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(36,156,155,.12);
+}
+
+.organisasi-page-info {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.organisasi-page-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.organisasi-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 11px;
+    min-height: 30px;
+    border: 1px solid rgba(36,156,155,.2);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--primary-dark);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.organisasi-page-btn:hover:not(:disabled) {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(36,156,155,.15);
+}
+
+.organisasi-page-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    background: #f3f7f7;
+}
+
+/* =========================================
+   11. ANIMASI
+========================================= */
+
+@keyframes organisasiFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes organisasiSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   12. RESPONSIVE
+========================================= */
+
+@media(max-width: 700px) {
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .floating-card {
+        padding: 15px;
+    }
+
+    .card-header {
+        gap: 10px;
+    }
+
+    .organisasi-search-wrapper {
+        align-items: stretch;
+    }
+
+    .organisasi-search-box {
+        max-width: none;
+        flex-basis: 100%;
+    }
+
+    .organisasi-btn-search,
+    .organisasi-btn-reset {
+        flex: 1;
+    }
+
+    .organisasi-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .organisasi-page-buttons {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

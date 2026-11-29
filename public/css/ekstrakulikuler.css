@@ -1,0 +1,867 @@
+
+/* =========================================
+   1. GLOBAL EKSTRAKURIKULER
+========================================= */
+
+:root {
+    --primary: #249c9b;
+    --primary-dark: #126c70;
+    --primary-light: #dff6f3;
+
+    --coral: #f27670;
+    --coral-light: #fff0ed;
+
+    --dark: #192f37;
+    --text: #718387;
+    --white: #ffffff;
+    --light: #f5fbfa;
+    --border: #e8f0ef;
+
+    --shadow: 0 10px 30px rgba(20, 80, 80, 0.07);
+    --shadow-hover: 0 16px 35px rgba(20, 80, 80, 0.12);
+
+    --radius: 18px;
+    --transition: 0.3s ease;
+}
+
+.eskul-page {
+    width: 100%;
+    animation: eskulFade 0.4s ease;
+}
+
+@keyframes eskulFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   2. ALERT NOTIFIKASI
+========================================= */
+
+.eskul-alert {
+    padding: 15px 18px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.eskul-alert.success {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid #b8e7e1;
+}
+
+.eskul-alert.error {
+    background: var(--coral-light);
+    color: #c44f49;
+    border: 1px solid #ffd2ce;
+}
+
+/* =========================================
+   3. TOOLBAR HALAMAN INDEX
+========================================= */
+
+.eskul-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.eskul-toolbar-info h3 {
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.eskul-toolbar-info p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.btn-add-eskul {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    transition: var(--transition);
+}
+
+.btn-add-eskul:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* =========================================
+   4. TABEL EKSTRAKURIKULER
+========================================= */
+
+.eskul-table-card {
+    width: 100%;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.eskul-table-heading {
+    margin-bottom: 20px;
+}
+
+.eskul-table-heading h3 {
+    color: var(--dark);
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.eskul-table-heading p {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 650px;
+}
+
+.custom-table th {
+    padding: 15px;
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 800;
+    border-bottom: 2px solid var(--primary-light);
+    background: var(--light);
+    white-space: nowrap;
+}
+
+.custom-table td {
+    padding: 15px;
+    font-size: 13px;
+    color: var(--dark);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.custom-table tbody tr {
+    transition: var(--transition);
+}
+
+.custom-table tbody tr:hover {
+    background: #f8fdfc;
+}
+
+.custom-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================
+   5. FOTO TABEL
+========================================= */
+
+.table-avatar {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid var(--primary-light);
+    display: block;
+}
+
+.table-avatar-placeholder {
+    width: 48px;
+    height: 48px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+/* =========================================
+   6. TOMBOL AKSI TABEL
+========================================= */
+
+.eskul-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.eskul-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 11px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    color: var(--white);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-show {
+    background: var(--primary);
+}
+
+.btn-edit {
+    background: #f59e0b;
+}
+
+.btn-delete {
+    background: var(--coral);
+}
+
+/* =========================================
+   7. DATA KOSONG
+========================================= */
+
+.eskul-empty {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.eskul-empty-icon {
+    width: 65px;
+    height: 65px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    font-size: 27px;
+    margin: 0 auto 15px;
+}
+
+.eskul-empty h4 {
+    color: var(--dark);
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.eskul-empty p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* =========================================
+   8. PENCARIAN EKSTRAKURIKULER
+========================================= */
+
+.eskul-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    animation: eskulFade 0.5s ease;
+}
+
+.eskul-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1px solid rgba(36, 156, 155, .2);
+    border-radius: 10px;
+    padding: 0 13px;
+    height: 42px;
+    flex: 1;
+    max-width: 400px;
+    transition: var(--transition);
+}
+
+.eskul-search-box:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 156, 155, .1);
+    transform: translateY(-1px);
+}
+
+.eskul-search-box i {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.eskul-search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--dark);
+    font-size: 12px;
+    font-family: inherit;
+}
+
+.eskul-search-box input::placeholder {
+    color: #a0b2b4;
+}
+
+.eskul-btn-search,
+.eskul-btn-reset {
+    height: 42px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.eskul-btn-search {
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(36, 156, 155, .13);
+}
+
+.eskul-btn-search:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(36, 156, 155, .2);
+}
+
+.eskul-btn-reset {
+    background: var(--coral-light);
+    color: var(--coral);
+}
+
+.eskul-btn-reset:hover {
+    background: var(--coral);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   9. PAGINATION EKSTRAKURIKULER
+========================================= */
+
+.eskul-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(36, 156, 155, .12);
+    animation: eskulFade 0.4s ease;
+}
+
+.eskul-page-info {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.eskul-page-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.eskul-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 11px;
+    min-height: 30px;
+    border: 1px solid rgba(36, 156, 155, .2);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--primary-dark);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.eskul-page-btn:hover:not(:disabled) {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(36, 156, 155, .15);
+}
+
+.eskul-page-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    background: #f3f7f7;
+}
+
+.eskul-page-btn i {
+    font-size: 9px;
+}
+
+/* =========================================
+   10. FORM CREATE & EDIT
+========================================= */
+
+.eskul-form-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    max-width: 850px;
+}
+
+.eskul-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.eskul-form-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.eskul-form-heading h3 {
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.eskul-form-heading p {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.eskul-form-group {
+    margin-bottom: 22px;
+}
+
+.eskul-form-group label {
+    display: block;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.eskul-form-group label span {
+    color: var(--coral);
+}
+
+.eskul-form-group input,
+.eskul-form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fcfefe;
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.eskul-form-group input:focus,
+.eskul-form-group textarea:focus {
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(36, 156, 155, 0.09);
+}
+
+.eskul-form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.eskul-form-group input[type="file"] {
+    background: var(--light);
+    cursor: pointer;
+}
+
+.eskul-form-group input[type="file"]::file-selector-button {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: none;
+    padding: 8px 13px;
+    border-radius: 7px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* =========================================
+   11. PREVIEW FOTO
+========================================= */
+
+.eskul-image-preview {
+    margin-top: 15px;
+    padding: 12px;
+    background: var(--light);
+    border: 1px dashed #b8dcd7;
+    border-radius: 12px;
+}
+
+.eskul-image-preview img {
+    width: 150px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.eskul-current-image {
+    margin-top: 15px;
+}
+
+.eskul-current-image p {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.eskul-current-image img {
+    width: 150px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid var(--primary-light);
+}
+
+/* =========================================
+   12. ERROR VALIDASI
+========================================= */
+
+.eskul-input-error {
+    border-color: var(--coral) !important;
+    background: var(--coral-light) !important;
+}
+
+.eskul-error {
+    display: block;
+    color: #d9534f;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* =========================================
+   13. TOMBOL FORM
+========================================= */
+
+.eskul-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.btn-eskul-cancel,
+.btn-eskul-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-eskul-cancel {
+    background: #f1f5f5;
+    color: var(--text);
+}
+
+.btn-eskul-cancel:hover {
+    background: #e4eeee;
+    color: var(--dark);
+}
+
+.btn-eskul-save {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-eskul-save:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+/* =========================================
+   14. HALAMAN DETAIL / SHOW
+========================================= */
+
+.eskul-detail-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    max-width: 900px;
+}
+
+.eskul-detail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.eskul-detail-heading h3 {
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.eskul-detail-heading p {
+    color: var(--text);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.eskul-detail-image {
+    width: 100%;
+    max-width: 450px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid var(--primary-light);
+    display: block;
+    margin-bottom: 25px;
+}
+
+.eskul-no-image {
+    width: 100%;
+    max-width: 450px;
+    height: 220px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 45px;
+    margin-bottom: 25px;
+}
+
+.eskul-detail-info {
+    margin-bottom: 20px;
+}
+
+.eskul-detail-label {
+    display: block;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.eskul-detail-text {
+    background: var(--light);
+    color: var(--dark);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.8;
+    border: 1px solid var(--border);
+    white-space: pre-line;
+}
+
+.eskul-detail-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+/* =========================================
+   15. POSISI CARD DI TENGAH
+========================================= */
+
+.eskul-form-card,
+.eskul-detail-card {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.eskul-table-card {
+    width: 100%;
+}
+
+/* =========================================
+   16. RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .eskul-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .eskul-table-card,
+    .eskul-form-card,
+    .eskul-detail-card {
+        padding: 18px;
+    }
+
+    .eskul-form-heading h3 {
+        font-size: 16px;
+    }
+
+    .eskul-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .eskul-detail-image {
+        height: 220px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .eskul-search-wrapper {
+        align-items: stretch;
+    }
+
+    .eskul-search-box {
+        max-width: none;
+        flex-basis: 100%;
+    }
+
+    .eskul-btn-search,
+    .eskul-btn-reset {
+        flex: 1;
+    }
+
+    .eskul-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .eskul-page-buttons {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .eskul-form-actions,
+    .eskul-detail-actions {
+        flex-direction: column;
+    }
+
+    .btn-eskul-cancel,
+    .btn-eskul-save {
+        width: 100%;
+    }
+
+    .eskul-form-card,
+    .eskul-detail-card {
+        padding: 15px;
+    }
+
+    .eskul-detail-image {
+        height: 180px;
+    }
+}
+
+/* =========================================
+   17. PENGATURAN ANIMASI PERANGKAT
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .eskul-page,
+    .eskul-search-wrapper,
+    .eskul-pagination {
+        animation: none !important;
+    }
+
+    .eskul-search-box,
+    .eskul-btn-search,
+    .eskul-btn-reset,
+    .eskul-page-btn,
+    .btn-action,
+    .btn-add-eskul {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,579 @@
+/* =========================================
+   GLOBAL STYLE
+========================================= */
+
+:root {
+    --primary: #249c9b;
+    --primary-dark: #126c70;
+    --primary-light: #dff6f3;
+
+    --coral: #f27670;
+    --coral-light: #fff0ed;
+
+    --dark: #192f37;
+    --text: #53666b;
+    --white: #ffffff;
+    --light: #f4fbfa;
+
+    --shadow: 0 12px 35px rgba(20, 80, 80, 0.09);
+    --shadow-hover: 0 18px 40px rgba(20, 80, 80, 0.14);
+
+    --radius: 18px;
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* =========================================
+   HEADER SEDERHANA
+========================================= */
+
+.simple-header {
+    background: #ffffff;
+    border-bottom: 1px solid rgba(36, 156, 155, 0.15);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.simple-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-back:hover {
+    color: var(--coral);
+}
+
+.header-title {
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 15px;
+}
+
+.btn-home {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.btn-home:hover {
+    background: var(--primary);
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .btn-back span {
+        display: none;
+    }
+
+    .btn-back i {
+        font-size: 18px;
+    }
+}
+
+
+/* =========================================
+   SECTION FASILITAS + LAYOUT
+========================================= */
+
+.fasilitas-section {
+    padding: 50px 0 80px;
+    background: var(--light);
+    min-height: calc(100vh - 70px);
+}
+
+.fasilitas-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+
+/* =========================================
+   KARTU DETAIL FASILITAS (KIRI)
+========================================= */
+
+.detail-card {
+    background: var(--white);
+    border: 1px solid rgba(36, 156, 155, 0.14);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.4s ease;
+}
+
+.detail-image {
+    width: 100%;
+    height: 380px;
+    background: var(--primary-light);
+}
+
+.detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-content {
+    padding: 35px;
+}
+
+.detail-label {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--coral-light);
+    color: var(--coral);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.detail-content h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--text);
+    font-size: 11px;
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px dashed #e3eeee;
+}
+
+.detail-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.detail-meta i {
+    color: var(--primary);
+}
+
+.detail-description {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SIDEBAR (KANAN)
+========================================= */
+
+/* Kunci tinggi maksimal sidebar agar tidak memanjang ke bawah */
+.fasilitas-sidebar {
+    position: sticky;
+    top: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-height: calc(100vh - 120px);
+}
+
+.sidebar-card {
+    padding: 26px 24px;
+    background: var(--white);
+    border: 1px solid rgba(36, 156, 155, 0.15);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+
+    /* Agar list di dalamnya bisa di-scroll dan CTA tetap di bawah */
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.sidebar-header {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e9f3f2;
+    flex-shrink: 0;
+}
+
+.sidebar-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 6px;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sidebar-header h3 i {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.sidebar-header p {
+    color: var(--text);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* List yang bisa di-scroll */
+.sidebar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Styling scrollbar tipis (Chrome, Edge, Safari) */
+.sidebar-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.sidebar-list::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.sidebar-list::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 12px;
+    background: #f8fdfc;
+    border: 1px solid transparent;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.sidebar-item:hover {
+    background: var(--primary-light);
+    border-color: rgba(36, 156, 155, 0.25);
+    transform: translateX(3px);
+}
+
+.sidebar-thumb {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--primary-light);
+}
+
+.sidebar-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-text h4 {
+    margin-bottom: 4px;
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+}
+
+.sidebar-text small {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--primary);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.sidebar-item:hover .sidebar-text small {
+    color: var(--coral);
+}
+
+.sidebar-empty {
+    padding: 15px 0;
+    color: var(--text);
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* =========================================
+   SIDEBAR CTA (BAWAH)
+========================================= */
+
+.sidebar-cta {
+    padding: 26px 24px;
+    background: linear-gradient(140deg, var(--primary-dark), var(--primary));
+    color: var(--white);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.sidebar-cta-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    font-size: 20px;
+    color: #ffd27a;
+}
+
+.sidebar-cta h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.sidebar-cta p {
+    margin-bottom: 18px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.sidebar-cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 12px 18px;
+    background: var(--coral);
+    color: var(--white);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.sidebar-cta-button:hover {
+    background: #e45e58;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(242, 118, 112, 0.3);
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.fasilitas-empty {
+    padding: 70px 25px;
+    text-align: center;
+    background: var(--white);
+    border: 1px dashed rgba(36, 156, 155, 0.3);
+    border-radius: 18px;
+    color: var(--text);
+}
+
+.fasilitas-empty i {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--primary);
+    font-size: 45px;
+}
+
+.fasilitas-empty h3 {
+    margin-bottom: 8px;
+    color: var(--dark);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.fasilitas-empty p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   ANIMASI & ACCESSIBILITY
+========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(36, 156, 155, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+    .container {
+        width: 90%;
+    }
+
+    .fasilitas-layout {
+        grid-template-columns: 1fr 300px;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 992px) {
+    .fasilitas-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .fasilitas-sidebar {
+        position: static;
+        max-height: none; /* Hilangkan batasan tinggi di HP/Tablet */
+    }
+
+    .sidebar-list {
+        overflow-y: visible;
+        max-height: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .fasilitas-section {
+        padding: 40px 0 60px;
+    }
+
+    .detail-image {
+        height: 250px;
+    }
+
+    .detail-content {
+        padding: 25px 20px;
+    }
+
+    .detail-content h1 {
+        font-size: 24px;
+    }
+
+    .detail-description {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar-card,
+    .sidebar-cta {
+        padding: 22px 18px;
+    }
+}
+
+
+/* =========================================
+   PREFERS REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
