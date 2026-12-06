@@ -1,0 +1,107 @@
+/* =========================================
+   SISWA SHOW / DETAIL PAGE STYLES
+   ========================================= */
+
+.siswa-detail-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    margin-bottom: 24px;
+}
+
+.siswa-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f1f5f9;
+    margin-bottom: 20px;
+}
+
+.siswa-detail-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #3b82f6;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.siswa-detail-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.siswa-detail-title h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.4rem;
+    color: #1e293b;
+}
+
+.siswa-detail-title p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.siswa-detail-section-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #1e293b;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.siswa-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.siswa-detail-item {
+    margin-bottom: 15px;
+}
+
+.siswa-detail-item label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.siswa-detail-item p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.siswa-detail-full {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+}
+
+.siswa-detail-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .siswa-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}

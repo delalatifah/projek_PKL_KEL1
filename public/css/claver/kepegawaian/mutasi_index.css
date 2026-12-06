@@ -1,0 +1,645 @@
+/* ==================== ANIMASI ==================== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.anim-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+.km-alert-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #DCFCE7;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+/* ==================== 1. KPI CARDS ATAS ==================== */
+.km-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.km-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.km-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -12px rgba(15, 23, 42, 0.12);
+}
+
+.km-kpi-card.highlight-amber {
+    background: #FFFDF7;
+    border-color: #FCD34D;
+}
+
+.km-kpi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.km-kpi-icon.green { background: #DCFCE7; color: #16A34A; }
+.km-kpi-icon.red   { background: #FEE2E2; color: #DC2626; }
+.km-kpi-icon.blue  { background: #DBEAFE; color: #2563EB; }
+.km-kpi-icon.amber { background: #FEF3C7; color: #D97706; }
+
+.km-kpi-meta span {
+    display: block;
+    font-size: 12px;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.km-kpi-meta strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-top: 2px;
+}
+
+.km-kpi-meta strong.text-amber {
+    color: #D97706;
+}
+
+/* ==================== 2. TOOLBAR TAB & SEARCH ==================== */
+.km-toolbar-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.km-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.km-tab {
+    padding: 8px 16px;
+    border-radius: 9px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.km-tab:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+}
+
+.km-tab.active {
+    background: #14796B;
+    border-color: #14796B;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.km-toolbar-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.km-search-form input {
+    min-width: 240px;
+    padding: 9px 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0F172A;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.km-search-form input:focus {
+    border-color: #14796B;
+    box-shadow: 0 0 0 3px rgba(20, 121, 107, 0.12);
+}
+
+.btn-km-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: none;
+    background: #14796B;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-km-add:hover {
+    background: #0F5E53;
+    transform: translateY(-1px);
+}
+
+/* ==================== 3. GRID KARTU MUTASI (2 KOLOM) ==================== */
+.km-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.km-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left-width: 5px;
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.km-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.14);
+}
+
+.km-card.green { border-left-color: #16A34A; }
+.km-card.amber { border-left-color: #F59E0B; border-color: #FDE68A; }
+.km-card.blue  { border-left-color: #2563EB; }
+.km-card.red   { border-left-color: #DC2626; }
+
+/* Card Top Row */
+.km-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.km-card-top-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.km-type-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    padding: 4px 11px;
+    border-radius: 999px;
+}
+
+.km-type-badge.green { background: #DCFCE7; color: #15803D; }
+.km-type-badge.amber { background: #DBEAFE; color: #1D4ED8; }
+.km-type-badge.blue  { background: #E0E7FF; color: #3730A3; }
+.km-type-badge.red   { background: #FEE2E2; color: #B91C1C; }
+
+.km-tmt-text {
+    font-size: 12px;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.km-status-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.km-status-pill.green { background: #E6F4F1; color: #14796B; }
+.km-status-pill.amber { background: #FEF3C7; color: #B45309; }
+.km-status-pill.gray  { background: #F1F5F9; color: #475569; }
+
+/* Person Row */
+.km-person-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 16px;
+}
+
+.km-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.km-avatar.green { background: #CCFBF1; color: #0F766E; }
+.km-avatar.amber { background: #FEF3C7; color: #D97706; }
+.km-avatar.blue  { background: #DBEAFE; color: #1D4ED8; }
+.km-avatar.red   { background: #FEE2E2; color: #DC2626; }
+
+.km-person-info h3 {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.km-person-info p {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+/* Transfer Box */
+.km-transfer-box {
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.km-tf-col {
+    min-width: 0;
+}
+
+.tf-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #64748B;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.tf-val {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 4px;
+}
+
+.tf-val.highlight-green { color: #14796B; }
+.tf-val.highlight-amber { color: #2563EB; }
+.tf-val.highlight-blue  { color: #2563EB; }
+.tf-val.highlight-red   { color: #DC2626; }
+
+.tf-sub {
+    display: block;
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+.tf-sub.green {
+    color: #15803D;
+    font-weight: 600;
+}
+
+.km-tf-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.km-tf-arrow.green { background: #DCFCE7; color: #15803D; }
+.km-tf-arrow.amber { background: #DBEAFE; color: #2563EB; }
+.km-tf-arrow.blue  { background: #E0E7FF; color: #3730A3; }
+.km-tf-arrow.red   { background: #FEE2E2; color: #DC2626; }
+
+/* Card Actions Footer */
+.km-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.km-flex-1 {
+    flex: 1;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.btn-km-outline {
+    flex: 1;
+    padding: 9px 10px;
+    border-radius: 9px;
+    border: 1.2px solid #14796B;
+    background: #FFFFFF;
+    color: #14796B;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-km-outline:hover {
+    background: #E6F4F1;
+}
+
+.btn-km-solid {
+    flex: 1;
+    padding: 9px 10px;
+    border-radius: 9px;
+    border: none;
+    background: #14796B;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-km-solid:hover {
+    background: #0F5E53;
+}
+
+.btn-km-danger {
+    padding: 9px 10px;
+    border-radius: 9px;
+    border: 1px solid #FECACA;
+    background: #FEF2F2;
+    color: #DC2626;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-km-danger:hover {
+    background: #FEE2E2;
+}
+
+/* Empty State */
+.km-empty-state {
+    grid-column: 1 / -1;
+    background: #FFFFFF;
+    border: 1px dashed #CBD5E1;
+    border-radius: 16px;
+    padding: 46px 20px;
+    text-align: center;
+    color: #64748B;
+}
+
+.km-empty-state i {
+    font-size: 28px;
+    color: #94A3B8;
+    margin-bottom: 10px;
+}
+
+/* ==================== 4. PAGINATION FOOTER ==================== */
+.km-pagination-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+    padding-top: 14px;
+}
+
+.km-pag-info {
+    font-size: 12.5px;
+    color: #64748B;
+}
+
+.km-pag-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.km-pag-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+}
+
+.km-pag-btn:hover {
+    background: #F8FAFC;
+    color: #0F172A;
+}
+
+.km-pag-btn.active {
+    background: #14796B;
+    border-color: #14796B;
+    color: #FFFFFF;
+}
+
+/* ==================== 5. MODAL ==================== */
+.km-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.km-modal-backdrop.open {
+    display: flex;
+}
+
+.km-modal-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    padding: 22px 24px;
+    box-shadow: 0 20px 35px -15px rgba(15, 23, 42, 0.25);
+}
+
+.km-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.km-modal-head h4 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.km-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #64748B;
+    cursor: pointer;
+}
+
+.km-form-group {
+    margin-bottom: 14px;
+}
+
+.km-form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.km-form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.km-form-group input,
+.km-form-group select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #0F172A;
+    outline: none;
+}
+
+.km-form-group input:focus,
+.km-form-group select:focus {
+    border-color: #14796B;
+}
+
+.km-sk-preview-box {
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.sk-prev-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+}
+
+.sk-prev-row span {
+    color: #64748B;
+}
+
+.sk-prev-row strong {
+    color: #0F172A;
+    text-align: right;
+}
+
+.km-modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1200px) {
+    .km-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .km-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .km-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .km-transfer-box {
+        grid-template-columns: 1fr;
+    }
+
+    .km-tf-arrow {
+        transform: rotate(90deg);
+    }
+
+    .km-form-row-2 {
+        grid-template-columns: 1fr;
+    }
+}

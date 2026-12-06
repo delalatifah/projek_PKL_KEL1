@@ -72,9 +72,7 @@
                                 @endif
                             </div>
 
-                            <div class="detail-description">
-                                {!! nl2br(e($detail->deskripsi ?? 'Belum ada deskripsi untuk prestasi ini.')) !!}
-                            </div>
+                        
                         </div>
                     </article>
                 @else

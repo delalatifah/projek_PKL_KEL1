@@ -10,6 +10,15 @@
 
 @section('content')
 
+@php
+    /*
+    |------------------------------------------------------------------
+    | $profil diambil dari controller (route index profil sekolah).
+    | Semua field di halaman EDIT harus ditampilkan di halaman INDEX.
+    |------------------------------------------------------------------
+    */
+@endphp
+
 <div class="school-profile-page">
 
     {{-- HEADER --}}
@@ -195,6 +204,5 @@
 @endsection
 
 @push('scripts')
-    {{-- Script disesuaikan jadi sekolah.js --}}
     <script src="{{ asset('js/sekolah.js') }}"></script>
 @endpush

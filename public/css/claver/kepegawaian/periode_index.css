@@ -1,0 +1,479 @@
+/* ==================== ANIMASI ==================== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.anim-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+/* ==================== ALERT ==================== */
+.kp-alert-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #DCFCE7;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+/* ==================== 1. BANNER PERIODE AKTIF ==================== */
+.kp-active-banner {
+    background: #FFFFFF;
+    border: 1.5px solid #14796B;
+    border-left: 6px solid #14796B;
+    border-radius: 16px;
+    padding: 22px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px -6px rgba(20, 121, 107, 0.14);
+}
+
+.kp-banner-meta-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.kp-badge-aktif {
+    background: #DCFCE7;
+    color: #15803D;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.kp-sk-number {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #64748B;
+}
+
+.kp-banner-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 4px;
+}
+
+.kp-banner-desc {
+    font-size: 13px;
+    color: #64748B;
+}
+
+.kp-banner-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-kp-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1.2px solid #14796B;
+    background: #FFFFFF;
+    color: #14796B;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-kp-outline:hover {
+    background: #E6F4F1;
+}
+
+.btn-kp-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    background: #14796B;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-kp-solid:hover {
+    background: #0F5E53;
+    transform: translateY(-1px);
+}
+
+/* ==================== 2. KARTU TABEL PERIODE ==================== */
+.kp-table-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.kp-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.kp-card-header h3 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.kp-card-header p {
+    font-size: 12.5px;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.kp-search-form input {
+    min-width: 220px;
+    padding: 9px 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0F172A;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.kp-search-form input:focus {
+    border-color: #14796B;
+    box-shadow: 0 0 0 3px rgba(20, 121, 107, 0.12);
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.kp-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.kp-table thead th {
+    background: #F8FAFC;
+    color: #64748B;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.kp-table thead th.text-center {
+    text-align: center;
+}
+
+.kp-table thead th.text-right {
+    text-align: right;
+}
+
+.kp-table tbody td {
+    padding: 18px 16px;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+}
+
+.kp-table tbody tr:hover {
+    background: #FAFDFC;
+}
+
+.kp-col-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.kp-col-sub {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 3px;
+}
+
+.kp-col-sub.text-teal {
+    color: #14796B;
+    font-weight: 600;
+}
+
+.kp-sk-cell {
+    font-size: 13px;
+    color: #334155;
+}
+
+.kp-sk-cell.muted {
+    color: #64748B;
+}
+
+.kp-sk-cell.bold {
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.kp-date-cell {
+    font-size: 13px;
+    color: #334155;
+}
+
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+
+/* Status Badges */
+.kp-status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 112px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.kp-status-pill.amber {
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+.kp-status-pill.green {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.kp-status-pill.gray {
+    background: #F1F5F9;
+    color: #475569;
+}
+
+/* Action Buttons in Row */
+.kp-action-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.btn-kp-activate {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: none;
+    background: #14796B;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-kp-activate:hover {
+    background: #0F5E53;
+}
+
+.kp-link-action {
+    background: none;
+    border: none;
+    color: #14796B;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.kp-link-action:hover {
+    text-decoration: underline;
+    color: #0F5E53;
+}
+
+.kp-empty-row {
+    text-align: center;
+    padding: 36px 16px !important;
+    color: #64748B;
+    font-size: 13px;
+}
+
+/* ==================== 3. TABLE FOOTER & PAGINATION ==================== */
+.kp-table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 20px;
+}
+
+.kp-footer-count {
+    font-size: 12.5px;
+    color: #64748B;
+}
+
+.kp-pag-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kp-pag-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+}
+
+.kp-pag-btn:hover {
+    background: #F8FAFC;
+    color: #0F172A;
+}
+
+.kp-pag-btn.active {
+    background: #14796B;
+    border-color: #14796B;
+    color: #FFFFFF;
+}
+
+/* ==================== 4. MODAL PERIODE ==================== */
+.kp-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.kp-modal-backdrop.open {
+    display: flex;
+}
+
+.kp-modal-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
+    padding: 22px 24px;
+    box-shadow: 0 20px 35px -15px rgba(15, 23, 42, 0.25);
+}
+
+.kp-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.kp-modal-head h4 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.kp-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #64748B;
+    cursor: pointer;
+}
+
+.kp-form-group {
+    margin-bottom: 14px;
+}
+
+.kp-form-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.kp-form-group input,
+.kp-form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #0F172A;
+    outline: none;
+}
+
+.kp-form-group input:focus,
+.kp-form-group select:focus {
+    border-color: #14796B;
+}
+
+.kp-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    margin: 14px 0 18px;
+    cursor: pointer;
+}
+
+.kp-modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}

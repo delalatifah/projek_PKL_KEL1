@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Website resmi profil SDN 8 Panjalu">
 
-    <title>{{ $profil->nama_sekolah ?? 'SDN 8 Panjalu' }} | Profil Sekolah</title>
+    <title>{{ $profil?->nama_sekolah ?? 'SDN 8 Panjalu' }} | Profil Sekolah</title>
 
     <link rel="stylesheet" href="{{ asset('css/profile-sekolah.css') }}">
 
@@ -32,23 +32,21 @@
             ? asset('storage/' . $profil->logo)
             : null;
 
-        // Google Maps
-        $alamatSekolah = $profil->alamat ?? 'Jl. Pendidikan No. 8, Panjalu';
-        $alamatMaps = urlencode($alamatSekolah);
-        $linkMaps = "https://www.google.com/maps/search/?api=1&query=" . $alamatMaps;
+        // ALAMAT SEKOLAH
+        $alamatSekolah = $profil?->alamat ?? 'Jl. Pendidikan No. 8, Panjalu';
 
-        // WhatsApp
-        $teleponAsli = $profil->telepon ?? '081234567890';
+        // WHATSAPP
+        $teleponAsli = $profil?->telepon ?? '081234567890';
         $waLink = preg_replace('/[^0-9]/', '', $teleponAsli);
 
         if (substr($waLink, 0, 1) === '0') {
             $waLink = '62' . substr($waLink, 1);
         }
 
-        $emailAdmin = $profil->email ?? 'sdn8panjalu@gmail.com';
+        $emailAdmin = $profil?->email ?? 'sdn8panjalu@gmail.com';
 
         $waText = urlencode(
-            'Halo Admin ' . ($profil->nama_sekolah ?? 'SDN 8 Panjalu') .
+            'Halo Admin ' . ($profil?->nama_sekolah ?? 'SDN 8 Panjalu') .
             ', saya ingin bertanya...'
         );
 
@@ -107,20 +105,20 @@
                 <div class="logo-icon">
                     @if($logoSekolah)
                         <img src="{{ $logoSekolah }}"
-                            alt="Logo {{ $profil->nama_sekolah ?? 'SDN 8 Panjalu' }}">
+                            alt="Logo {{ $profil?->nama_sekolah ?? 'SDN 8 Panjalu' }}">
                     @else
                         <i class="fa-solid fa-graduation-cap"></i>
                     @endif
                 </div>
 
                 <div class="logo-text">
-                    <h3>{{ $profil->nama_sekolah ?? 'SDN 8 Panjalu' }}</h3>
+                    <h3>{{ $profil?->nama_sekolah ?? 'SDN 8 Panjalu' }}</h3>
                     <small>SEKOLAH DASAR NEGERI</small>
                 </div>
             </a>
 
             <nav class="nav-links" id="navLinks">
-                <a href="#beranda" class="active">Beranda</a>
+                <a href="#beranda">Beranda</a>
                 <a href="#profil">Profil</a>
                 <a href="#struktur">Guru & Staff</a>
                 <a href="#fasilitas">Fasilitas</a>
@@ -132,7 +130,6 @@
 
             {{-- FITUR SEARCH --}}
             <form class="navbar-search" id="navbarSearch" role="search">
-
                 <input
                     type="search"
                     id="searchInput"
@@ -144,7 +141,6 @@
                 <button type="submit" aria-label="Cari informasi">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
-
             </form>
 
             {{-- TOMBOL HUBUNGI --}}
@@ -176,12 +172,12 @@
                 </span>
 
                 <h1>
-                    {{ $profil->nama_sekolah ?? 'SDN 8 Panjalu' }}<br>
+                    {{ $profil?->nama_sekolah ?? 'SDN 8 Panjalu' }}<br>
                     <span>Berprestasi & Berkarakter</span>
                 </h1>
 
                 <p>
-                    {{ $profil->deskripsi ?? 'Membentuk generasi cerdas, berkarakter, dan berprestasi dalam lingkungan belajar yang nyaman, aman, dan menyenangkan.' }}
+                    {{ $profil?->deskripsi ?? 'Membentuk generasi cerdas, berkarakter, dan berprestasi dalam lingkungan belajar yang nyaman, aman, dan menyenangkan.' }}
                 </p>
 
                 <div class="hero-buttons">
@@ -195,8 +191,9 @@
                     </a>
                 </div>
 
-                <a href="{{ $linkMaps }}" target="_blank" rel="noopener noreferrer"
-                    class="hero-info" style="text-decoration: none; color: inherit;">
+                <a href="#"
+                    class="hero-info"
+                    style="text-decoration: none; color: inherit;">
 
                     <div class="hero-info-icon">
                         <i class="fa-solid fa-location-dot"></i>
@@ -216,7 +213,7 @@
 
                 <div class="hero-bottom-item">
                     <i class="fa-solid fa-graduation-cap"></i>
-                    Akreditasi {{ $profil->akreditasi ?? 'A' }}
+                    Akreditasi {{ $profil?->akreditasi ?? 'A' }}
                 </div>
 
                 <div class="hero-bottom-item">
@@ -249,7 +246,7 @@
                         <i class="fa-solid fa-user-graduate"></i>
                     </div>
                     <div>
-                        <h2>{{ $profil->jumlah_siswa ?? 0 }}</h2>
+                        <h2>{{ $profil?->jumlah_siswa ?? 0 }}</h2>
                         <p>Siswa Aktif</p>
                     </div>
                 </div>
@@ -297,12 +294,12 @@
                 <div class="about-images">
                     <div class="about-main-image">
                         <img src="{{ $fotoSekolah }}"
-                            alt="Foto {{ $profil->nama_sekolah ?? 'Sekolah' }}">
+                            alt="Foto {{ $profil?->nama_sekolah ?? 'Sekolah' }}">
                     </div>
 
                     <div class="experience-box">
                         <i class="fa-solid fa-award"></i>
-                        <h3>{{ $profil->tahun_berdiri ?? '-' }}</h3>
+                        <h3>{{ $profil?->tahun_berdiri ?? '-' }}</h3>
                         <p>Tahun Berdiri</p>
                     </div>
                 </div>
@@ -312,11 +309,11 @@
 
                     <h2>
                         Profil
-                        <span>{{ $profil->nama_sekolah ?? 'SDN 8 Panjalu' }}</span>
+                        <span>{{ $profil?->nama_sekolah ?? 'SDN 8 Panjalu' }}</span>
                     </h2>
 
                     <p>
-                        {{ $profil->deskripsi ?? 'Sekolah dasar negeri yang berkomitmen mencetak generasi unggul, berkarakter, dan berprestasi.' }}
+                        {{ $profil?->deskripsi ?? 'Sekolah dasar negeri yang berkomitmen mencetak generasi unggul, berkarakter, dan berprestasi.' }}
                     </p>
 
                     <div class="about-features">
@@ -325,7 +322,7 @@
                             <div class="feature-icon">
                                 <i class="fa-solid fa-check"></i>
                             </div>
-                            Akreditasi {{ $profil->akreditasi ?? 'A' }}
+                            Akreditasi {{ $profil?->akreditasi ?? 'A' }}
                         </div>
 
                         <div class="about-feature">
@@ -367,7 +364,7 @@
                         <h3>Visi Kami</h3>
 
                         <p>
-                            {{ $profil->visi ?? 'Menjadi sekolah dasar yang unggul dalam prestasi, berkarakter mulia, berbudaya, dan berwawasan lingkungan.' }}
+                            {{ $profil?->visi ?? 'Menjadi sekolah dasar yang unggul dalam prestasi, berkarakter mulia, berbudaya, dan berwawasan lingkungan.' }}
                         </p>
                     </div>
                 </div>
@@ -382,7 +379,7 @@
                         <h3>Misi Kami</h3>
 
                         <p>
-                            {!! nl2br(e($profil->misi ?? "1. Menyelenggarakan pembelajaran aktif dan inovatif.\n2. Membentuk karakter religius dan disiplin.\n3. Mengembangkan bakat siswa melalui ekstrakurikuler.")) !!}
+                            {!! nl2br(e($profil?->misi ?? "1. Menyelenggarakan pembelajaran aktif dan inovatif.\n2. Membentuk karakter religius dan disiplin.\n3. Mengembangkan bakat siswa melalui ekstrakurikuler.")) !!}
                         </p>
                     </div>
                 </div>
@@ -397,7 +394,7 @@
                         <h3>Tujuan Kami</h3>
 
                         <p>
-                            {!! nl2br(e($profil->tujuan ?? "1. Meningkatkan mutu kelulusan siswa yang berakhlak mulia.\n2. Mengoptimalkan potensi akademik dan non-akademik siswa.")) !!}
+                            {!! nl2br(e($profil?->tujuan ?? "1. Meningkatkan mutu kelulusan siswa yang berakhlak mulia.\n2. Mengoptimalkan potensi akademik dan non-akademik siswa.")) !!}
                         </p>
                     </div>
                 </div>
@@ -420,7 +417,7 @@
 
                     <p>
                         Tenaga pendidik dan kependidikan
-                        {{ $profil->nama_sekolah ?? 'SDN 8 Panjalu' }}.
+                        {{ $profil?->nama_sekolah ?? 'SDN 8 Panjalu' }}.
                     </p>
                 </div>
             </div>
@@ -632,8 +629,7 @@
 
         </div>
     </section>
-
-    {{-- FASILITAS --}}
+        {{-- FASILITAS --}}
     <section class="section-padding" id="fasilitas">
         <div class="container">
 
@@ -1018,8 +1014,7 @@
             </div>
         </div>
     </section>
-
-    {{-- KONTAK --}}
+        {{-- KONTAK --}}
     <section class="contact-section" id="kontak">
         <div class="contact-container">
 
@@ -1053,9 +1048,7 @@
                     <div class="contact-list">
 
                         {{-- ALAMAT --}}
-                        <a href="{{ $linkMaps }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <a href="#"
                             class="contact-row"
                             style="text-decoration: none; color: inherit;">
 
@@ -1133,7 +1126,7 @@
 
                     <div class="social-list">
 
-                        <a href="{{ $profil->instagram ?? '#' }}"
+                        <a href="{{ $profil?->instagram ?? '#' }}"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="social-item">
@@ -1145,7 +1138,7 @@
                             <div>
                                 <small>INSTAGRAM</small>
                                 <p>
-                                    {{ $profil->instagram
+                                    {{ $profil?->instagram
                                         ? '@' . str_replace('@', '', basename($profil->instagram))
                                         : '@sdn8panjalu' }}
                                 </p>
@@ -1154,7 +1147,7 @@
                             <i class="fa-solid fa-arrow-right social-arrow"></i>
                         </a>
 
-                        <a href="{{ $profil->facebook ?? '#' }}"
+                        <a href="{{ $profil?->facebook ?? '#' }}"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="social-item">
@@ -1165,13 +1158,13 @@
 
                             <div>
                                 <small>FACEBOOK</small>
-                                <p>{{ $profil->nama_sekolah ?? 'SDN 8 Panjalu' }}</p>
+                                <p>{{ $profil?->nama_sekolah ?? 'SDN 8 Panjalu' }}</p>
                             </div>
 
                             <i class="fa-solid fa-arrow-right social-arrow"></i>
                         </a>
 
-                        <a href="{{ $profil->youtube ?? '#' }}"
+                        <a href="{{ $profil?->youtube ?? '#' }}"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="social-item">
@@ -1182,7 +1175,7 @@
 
                             <div>
                                 <small>YOUTUBE</small>
-                                <p>{{ $profil->nama_sekolah ?? 'SDN 8 Panjalu' }}</p>
+                                <p>{{ $profil?->nama_sekolah ?? 'SDN 8 Panjalu' }}</p>
                             </div>
 
                             <i class="fa-solid fa-arrow-right social-arrow"></i>
@@ -1217,7 +1210,7 @@
                             <div class="logo-icon">
                                 @if($logoSekolah)
                                     <img src="{{ $logoSekolah }}"
-                                        alt="Logo {{ $profil->nama_sekolah ?? 'SDN 8 Panjalu' }}">
+                                        alt="Logo {{ $profil?->nama_sekolah ?? 'SDN 8 Panjalu' }}">
                                 @else
                                     <i class="fa-solid fa-graduation-cap"></i>
                                 @endif
@@ -1225,7 +1218,7 @@
 
                             <div class="logo-text">
                                 <h3>
-                                    {{ $profil->nama_sekolah ?? 'SDN 8 Panjalu' }}
+                                    {{ $profil?->nama_sekolah ?? 'SDN 8 Panjalu' }}
                                 </h3>
 
                                 <small>SEKOLAH DASAR NEGERI</small>
@@ -1241,15 +1234,15 @@
 
                     <div class="social-links">
 
-                        <a href="{{ $profil->instagram ?? '#' }}" target="_blank" rel="noopener noreferrer">
+                        <a href="{{ $profil?->instagram ?? '#' }}" target="_blank" rel="noopener noreferrer">
                             <i class="fa-brands fa-instagram"></i>
                         </a>
 
-                        <a href="{{ $profil->facebook ?? '#' }}" target="_blank" rel="noopener noreferrer">
+                        <a href="{{ $profil?->facebook ?? '#' }}" target="_blank" rel="noopener noreferrer">
                             <i class="fa-brands fa-facebook-f"></i>
                         </a>
 
-                        <a href="{{ $profil->youtube ?? '#' }}" target="_blank" rel="noopener noreferrer">
+                        <a href="{{ $profil?->youtube ?? '#' }}" target="_blank" rel="noopener noreferrer">
                             <i class="fa-brands fa-youtube"></i>
                         </a>
 
@@ -1282,9 +1275,7 @@
                 <div class="footer-links">
                     <h3>Kontak</h3>
 
-                    <a href="{{ $linkMaps }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <a href="#"
                         style="text-decoration: none; display: flex; gap: 8px; margin-bottom: 10px; color: inherit;">
 
                         <i class="fa-solid fa-location-dot"></i>
@@ -1313,7 +1304,7 @@
             <div class="footer-bottom">
                 <p>
                     &copy; {{ date('Y') }}
-                    {{ $profil->nama_sekolah ?? 'SDN 8 Panjalu' }}.
+                    {{ $profil?->nama_sekolah ?? 'SDN 8 Panjalu' }}.
                     All rights reserved.
                 </p>
             </div>
@@ -1540,6 +1531,36 @@
                     }
                 });
             }
+
+            // =========================================
+            // PERBAIKAN: SCROLL SPY (PINDAH GARIS MERAH)
+            // =========================================
+
+            const sections = document.querySelectorAll('section[id]');
+            const navItems = document.querySelectorAll('.nav-links a');
+
+            function scrollSpy() {
+                const scrollY = window.pageYOffset;
+
+                sections.forEach(current => {
+                    const sectionHeight = current.offsetHeight;
+                    const sectionTop = current.offsetTop - 150;
+                    const sectionId = current.getAttribute('id');
+
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        navItems.forEach(item => {
+                            item.classList.remove('active');
+
+                            if (item.getAttribute('href') === '#' + sectionId) {
+                                item.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', scrollSpy);
+            scrollSpy();
 
         });
 

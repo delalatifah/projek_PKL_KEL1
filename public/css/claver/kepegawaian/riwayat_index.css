@@ -1,0 +1,622 @@
+/* ==================== ANIMASI ==================== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.anim-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+.kr-alert-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #DCFCE7;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+/* ==================== LAYOUT SPLIT 2 KOLOM ==================== */
+.kr-split-layout {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* ==================== PANEL KIRI: PILIH PROFIL PTK ==================== */
+.kr-left-panel {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.kr-left-head h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.kr-left-head p {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 2px;
+    margin-bottom: 14px;
+}
+
+.kr-search-box input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0F172A;
+    outline: none;
+    margin-bottom: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.kr-search-box input:focus {
+    border-color: #14796B;
+    box-shadow: 0 0 0 3px rgba(20, 121, 107, 0.12);
+}
+
+.kr-role-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.kr-rpill {
+    flex: 1;
+    padding: 7px 8px;
+    border-radius: 8px;
+    background: #F1F5F9;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.kr-rpill:hover {
+    background: #E2E8F0;
+    color: #0F172A;
+}
+
+.kr-rpill.active {
+    background: #14796B;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+/* Daftar Kartu Profil PTK Kiri */
+.kr-ptk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kr-ptk-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.kr-ptk-item:hover {
+    border-color: #CBD5E1;
+    background: #F8FAFC;
+}
+
+.kr-ptk-item.selected {
+    background: #E6F4F1;
+    border: 1.5px solid #14796B;
+}
+
+.kr-ptk-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kr-ptk-avatar.solid-teal { background: #14796B; color: #FFFFFF; }
+.kr-ptk-avatar.teal       { background: #CCFBF1; color: #0F766E; }
+.kr-ptk-avatar.blue       { background: #DBEAFE; color: #1D4ED8; }
+.kr-ptk-avatar.amber      { background: #FEF3C7; color: #D97706; }
+
+.kr-ptk-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.kr-ptk-meta strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kr-ptk-meta span {
+    display: block;
+    font-size: 11.5px;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.kr-ptk-meta span.text-teal {
+    color: #14796B;
+    font-weight: 600;
+}
+
+.kr-arrow-active {
+    color: #14796B;
+    font-size: 11px;
+}
+
+.kr-left-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #F1F5F9;
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+.kr-left-footer a {
+    color: #14796B;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.kr-left-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==================== PANEL KANAN: DETAIL TIMELINE SK ==================== */
+.kr-right-panel {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 22px 24px;
+}
+
+.kr-profile-banner {
+    background: #F8FAFC;
+    border: 1px solid #F1F5F9;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.kr-pb-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.kr-pb-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #14796B;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kr-pb-info h2 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.kr-pb-info p {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.kr-pb-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.pb-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.pb-badge.green { background: #DCFCE7; color: #15803D; }
+.pb-badge.blue  { background: #DBEAFE; color: #1D4ED8; }
+
+.btn-kr-add-sk {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    background: #14796B;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-kr-add-sk:hover {
+    background: #0F5E53;
+    transform: translateY(-1px);
+}
+
+/* Timeline Tabs */
+.kr-timeline-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.kr-ttab {
+    padding: 8px 16px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #64748B;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.kr-ttab:hover {
+    color: #0F172A;
+    background: #F8FAFC;
+}
+
+.kr-ttab.active {
+    background: #E6F4F1;
+    color: #14796B;
+    font-weight: 700;
+}
+
+/* Vertical Timeline */
+.kr-timeline-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-left: 8px;
+}
+
+.kr-timeline-wrapper::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: #E2E8F0;
+}
+
+.kr-timeline-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    position: relative;
+}
+
+.kr-tl-marker {
+    width: 18px;
+    padding-top: 14px;
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.kr-tl-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 0 0 2px #CBD5E1;
+}
+
+.kr-tl-dot.teal  { background: #14796B; box-shadow: 0 0 0 3px #CCFBF1; }
+.kr-tl-dot.blue  { background: #2563EB; box-shadow: 0 0 0 3px #DBEAFE; }
+.kr-tl-dot.amber { background: #F59E0B; box-shadow: 0 0 0 3px #FEF3C7; }
+
+.kr-tl-card {
+    flex: 1;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kr-tl-card:hover {
+    transform: translateX(2px);
+    box-shadow: 0 8px 18px -12px rgba(15, 23, 42, 0.14);
+}
+
+.kr-tl-card.latest-highlight {
+    background: #FFFFFF;
+    border: 1.5px solid #14796B;
+}
+
+.kr-tl-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.kr-tl-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.kr-tl-badge.teal  { background: #DCFCE7; color: #15803D; }
+.kr-tl-badge.blue  { background: #DBEAFE; color: #1D4ED8; }
+.kr-tl-badge.amber { background: #FEF3C7; color: #B45309; }
+
+.kr-tl-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+}
+
+.kr-tl-date.text-teal {
+    color: #14796B;
+    font-weight: 700;
+}
+
+.kr-tl-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 6px;
+}
+
+.kr-tl-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.kr-tl-desc {
+    font-size: 12px;
+    color: #64748B;
+}
+
+.kr-tl-link {
+    background: none;
+    border: none;
+    color: #14796B;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+}
+
+.kr-tl-link:hover {
+    text-decoration: underline;
+    color: #0F5E53;
+}
+
+/* Right Panel Footer */
+.kr-right-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #F1F5F9;
+    font-size: 12px;
+    color: #64748B;
+}
+
+.kr-drh-link {
+    background: none;
+    border: none;
+    color: #14796B;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kr-drh-link:hover {
+    text-decoration: underline;
+}
+
+/* ==================== MODAL ==================== */
+.kr-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.kr-modal-backdrop.open {
+    display: flex;
+}
+
+.kr-modal-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 470px;
+    padding: 22px 24px;
+    box-shadow: 0 20px 35px -15px rgba(15, 23, 42, 0.25);
+}
+
+.kr-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.kr-modal-head h4 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.kr-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #64748B;
+    cursor: pointer;
+}
+
+.kr-form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.kr-form-group {
+    margin-bottom: 14px;
+}
+
+.kr-form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.kr-form-group input,
+.kr-form-group select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #0F172A;
+    outline: none;
+}
+
+.kr-sk-box {
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.sk-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+}
+
+.sk-row span { color: #64748B; }
+.sk-row strong { color: #0F172A; text-align: right; }
+
+.btn-kr-outline {
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kr-modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+    .kr-split-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .kr-form-row-2 {
+        grid-template-columns: 1fr;
+    }
+}

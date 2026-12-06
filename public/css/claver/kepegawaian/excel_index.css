@@ -1,0 +1,567 @@
+/* ==================== ANIMASI ==================== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.anim-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+.ke-alert-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #DCFCE7;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.ke-alert-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FEE2E2;
+    border: 1px solid #FECACA;
+    color: #DC2626;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+/* ==================== 1. GRID ATAS (IMPORT KIRI & EXPORT KANAN) ==================== */
+.ke-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 22px;
+    margin-bottom: 24px;
+    align-items: stretch;
+}
+
+.ke-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.ke-pill-step {
+    align-self: flex-start;
+    background: #DCFCE7;
+    color: #15803D;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.ke-pill-export {
+    align-self: flex-start;
+    background: #DBEAFE;
+    color: #1D4ED8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.ke-card-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.ke-card-sub {
+    font-size: 12.5px;
+    color: #64748B;
+    margin-top: 3px;
+    margin-bottom: 18px;
+}
+
+/* Box Unduh Template Excel */
+.ke-template-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ke-tpl-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.ke-tpl-info span {
+    display: block;
+    font-size: 11.5px;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.ke-tpl-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-tpl-teal {
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1.2px solid #14796B;
+    background: #FFFFFF;
+    color: #14796B;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-tpl-teal:hover {
+    background: #E6F4F1;
+}
+
+.btn-tpl-blue {
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1.2px solid #2563EB;
+    background: #FFFFFF;
+    color: #2563EB;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-tpl-blue:hover {
+    background: #EFF6FF;
+}
+
+/* Dropzone Upload */
+.ke-dropzone {
+    background: #F1FAF8;
+    border: 1.5px dashed #14796B;
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background-color 0.2s, border-color 0.2s;
+    margin-bottom: 18px;
+}
+
+.ke-dropzone.dragover,
+.ke-dropzone.has-file {
+    background: #E2F5F1;
+    border-style: solid;
+}
+
+.dz-circle-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #14796B;
+    color: #FFFFFF;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.ke-dropzone h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 4px;
+}
+
+.ke-dropzone p {
+    font-size: 11.5px;
+    color: #64748B;
+    margin-bottom: 16px;
+}
+
+.btn-dz-select {
+    padding: 9px 18px;
+    border-radius: 9px;
+    border: none;
+    background: #14796B;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-dz-select:hover {
+    background: #0F5E53;
+}
+
+/* Footer Import */
+.ke-import-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.ke-target-text {
+    font-size: 12px;
+    color: #64748B;
+}
+
+.ke-target-text strong {
+    color: #0F172A;
+}
+
+.btn-ke-submit {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background: #CBD5E1;
+    color: #475569;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: not-allowed;
+    transition: all 0.2s ease;
+}
+
+.btn-ke-submit.ready {
+    background: #14796B;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.btn-ke-submit.ready:hover {
+    background: #0F5E53;
+}
+
+/* ==================== KOLOM KANAN: EXPORT DATABASE ==================== */
+.ke-export-box {
+    background: #F8FAFC;
+    border: 1px solid #F1F5F9;
+    border-radius: 12px;
+    padding: 15px 16px;
+    margin-bottom: 14px;
+}
+
+.ke-export-box:last-child {
+    margin-bottom: 0;
+}
+
+.ke-export-box.highlight-teal {
+    background: #F1FAF8;
+    border: 1.5px solid #14796B;
+}
+
+.ke-export-box h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.ke-export-box p {
+    font-size: 11.5px;
+    color: #64748B;
+    margin-top: 2px;
+    margin-bottom: 12px;
+}
+
+.ke-export-box p.text-teal {
+    color: #14796B;
+    font-weight: 600;
+}
+
+.ke-exp-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.btn-exp-solid {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #14796B;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-exp-solid:hover {
+    background: #0F5E53;
+}
+
+.btn-exp-outline {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-exp-outline:hover {
+    background: #F1F5F9;
+}
+
+.btn-exp-full {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: #14796B;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-exp-full:hover {
+    background: #0F5E53;
+}
+
+/* ==================== 2. TABEL RIWAYAT UNGGAHAN ==================== */
+.ke-history-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 22px 24px;
+}
+
+.ke-history-head {
+    margin-bottom: 18px;
+}
+
+.ke-history-head h3 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.ke-history-head p {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ke-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.ke-history-table thead th {
+    background: #F8FAFC;
+    color: #64748B;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.ke-history-table thead th.text-center { text-align: center; }
+.ke-history-table thead th.text-right  { text-align: right; }
+
+.ke-history-table tbody td {
+    padding: 16px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 13px;
+}
+
+.ke-history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ke-history-table tbody tr:hover {
+    background: #FAFDFC;
+}
+
+.file-title {
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.file-sub {
+    font-size: 11.5px;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.cat-cell {
+    color: #334155;
+}
+
+.val-text {
+    font-weight: 700;
+}
+
+.val-text.green { color: #15803D; }
+.val-text.amber { color: #D97706; }
+
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+
+.st-pill {
+    display: inline-block;
+    min-width: 82px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.st-pill.green { background: #DCFCE7; color: #15803D; }
+.st-pill.amber { background: #FEF3C7; color: #B45309; }
+
+.log-action-btn {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+}
+
+.log-action-btn.teal  { color: #14796B; }
+.log-action-btn.amber { color: #D97706; }
+
+.log-action-btn:hover {
+    text-decoration: underline;
+}
+
+/* ==================== 3. MODAL LOG ==================== */
+.ke-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.ke-modal-backdrop.open {
+    display: flex;
+}
+
+.ke-modal-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 460px;
+    padding: 22px 24px;
+    box-shadow: 0 20px 35px -15px rgba(15, 23, 42, 0.25);
+}
+
+.ke-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.ke-modal-head h4 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.ke-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #64748B;
+    cursor: pointer;
+}
+
+.ke-log-box {
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.log-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    margin-bottom: 8px;
+}
+
+.log-row span { color: #64748B; }
+.log-row strong { color: #0F172A; text-align: right; }
+
+.log-desc {
+    font-size: 12.5px;
+    color: #334155;
+    line-height: 1.5;
+    padding-top: 10px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.ke-modal-foot {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1080px) {
+    .ke-top-grid {
+        grid-template-columns: 1fr;
+    }
+}

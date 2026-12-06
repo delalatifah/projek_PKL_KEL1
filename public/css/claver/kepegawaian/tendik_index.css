@@ -1,0 +1,401 @@
+/* ==================== ANIMASI ==================== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.anim-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+/* ==================== 1. TOOLBAR FILTER ==================== */
+.kg-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.kg-filter-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex: 1;
+}
+
+.kg-search-box {
+    position: relative;
+    min-width: 240px;
+    max-width: 290px;
+    flex: 1;
+}
+
+.kg-search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    font-size: 13px;
+}
+
+.kg-search-box input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #FFFFFF;
+    font-size: 13px;
+    color: #1E293B;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.kg-search-box input:focus {
+    border-color: #14796B;
+    box-shadow: 0 0 0 3px rgba(20, 121, 107, 0.12);
+}
+
+.kg-select-wrap select {
+    padding: 10px 28px 10px 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.kg-select-wrap select:focus {
+    border-color: #14796B;
+}
+
+.btn-add-guru-solid {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: #14796B;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-add-guru-solid:hover {
+    background: #0F5E53;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -6px rgba(20, 121, 107, 0.55);
+}
+
+/* ==================== 2. GRID KARTU TENDIK ==================== */
+.kg-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.kg-profile-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.kg-profile-card:hover {
+    transform: translateY(-4px);
+    border-color: #CBD5E1;
+    box-shadow: 0 12px 24px -12px rgba(15, 23, 42, 0.14);
+}
+
+/* Top Colored Strip */
+.card-top-bar {
+    height: 9px;
+    width: 100%;
+}
+
+.card-top-bar.teal  { background: #14796B; }
+.card-top-bar.blue  { background: #2563EB; }
+.card-top-bar.amber { background: #F59E0B; }
+
+.card-inner {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Card Header */
+.kg-card-head {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 14px;
+}
+
+.kg-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kg-avatar.teal  { background: #CCFBF1; color: #0F766E; }
+.kg-avatar.blue  { background: #DBEAFE; color: #1D4ED8; }
+.kg-avatar.amber { background: #FEF3C7; color: #D97706; }
+
+.kg-identity {
+    min-width: 0;
+}
+
+.kg-identity h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kg-mapel {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.kg-mapel.teal  { color: #14796B; }
+.kg-mapel.blue  { color: #2563EB; }
+.kg-mapel.amber { color: #D97706; }
+
+/* Pills Row */
+.kg-badges-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.kg-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.kg-pill.teal       { background: #DCFCE7; color: #15803D; }
+.kg-pill.blue       { background: #DBEAFE; color: #1D4ED8; }
+.kg-pill.amber      { background: #FEF3C7; color: #B45309; }
+.kg-pill.serdik-yes { background: #E6F4F1; color: #14796B; }
+.kg-pill.serdik-no  { background: #F1F5F9; color: #64748B; }
+
+/* Spec Box */
+.kg-spec-box {
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 16px;
+}
+
+.spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.spec-row span {
+    color: #64748B;
+}
+
+.spec-row strong {
+    color: #0F172A;
+    font-weight: 700;
+    text-align: right;
+}
+
+.spec-row strong.text-green { color: #15803D; }
+.spec-row strong.text-amber { color: #D97706; }
+
+/* Action Buttons Footer */
+.kg-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.btn-kg-outline {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid #14796B;
+    background: #FFFFFF;
+    color: #14796B;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-kg-outline:hover {
+    background: #E6F4F1;
+}
+
+.btn-kg-solid {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: #14796B;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-kg-solid:hover {
+    background: #0F5E53;
+}
+
+.btn-kg-trash {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid #FECACA;
+    background: #FEF2F2;
+    color: #DC2626;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-kg-trash:hover {
+    background: #FEE2E2;
+    transform: translateY(-1px);
+}
+
+/* Empty State */
+.kg-empty-box {
+    grid-column: 1 / -1;
+    background: #FFFFFF;
+    border: 1px dashed #CBD5E1;
+    border-radius: 16px;
+    padding: 48px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #64748B;
+}
+
+.kg-empty-box i {
+    font-size: 32px;
+    color: #94A3B8;
+}
+
+/* ==================== 3. PAGINATION FOOTER ==================== */
+.kg-pagination-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+    padding-top: 16px;
+}
+
+.kg-pag-info {
+    font-size: 12.5px;
+    color: #64748B;
+}
+
+.kg-pag-info strong {
+    color: #0F172A;
+}
+
+.kg-pag-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kg-pag-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+}
+
+.kg-pag-btn:hover {
+    background: #F8FAFC;
+    color: #0F172A;
+}
+
+.kg-pag-btn.active {
+    background: #14796B;
+    border-color: #14796B;
+    color: #FFFFFF;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1200px) {
+    .kg-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .kg-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kg-search-box {
+        max-width: 100%;
+    }
+}

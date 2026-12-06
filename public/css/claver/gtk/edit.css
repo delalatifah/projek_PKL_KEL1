@@ -1,0 +1,122 @@
+/* =========================================
+   GTK EDIT / FORM PAGE STYLES
+   ========================================= */
+
+.gtk-form-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 24px;
+}
+
+.gtk-section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gtk-section-title i {
+    color: #3b82f6;
+}
+
+.gtk-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.gtk-form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gtk-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.gtk-field label .required {
+    color: #ef4444;
+}
+
+.gtk-field input,
+.gtk-field select,
+.gtk-field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #1e293b;
+    transition: all 0.2s;
+    background: #fff;
+}
+
+.gtk-field input:focus,
+.gtk-field select:focus,
+.gtk-field textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.gtk-field .error-text {
+    color: #ef4444;
+    font-size: 0.75rem;
+    margin-top: 5px;
+    display: block;
+}
+
+.gtk-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.gtk-btn-light {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+.gtk-btn-light:hover {
+    background: #e2e8f0;
+}
+
+.gtk-current-photo {
+    margin-bottom: 10px;
+}
+
+.gtk-current-photo img {
+    height: 100px;
+    border-radius: 8px;
+}
+
+.gtk-photo-hint {
+    color: #64748b;
+    font-size: 0.75rem;
+    margin-top: 5px;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .gtk-form-grid,
+    .gtk-form-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
