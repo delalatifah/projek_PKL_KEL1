@@ -1,0 +1,513 @@
+
+/* =========================================
+   DASHBOARD KESISWAAN - CLAVER
+========================================= */
+
+.kesiswaan-dashboard {
+    --primary: #249c9b;
+    --primary-dark: #126c70;
+    --primary-light: #dff6f3;
+    --coral: #f27670;
+    --coral-light: #fff0ed;
+    --dark: #192f37;
+    --text: #53666b;
+    --white: #ffffff;
+    --light: #f4fbfa;
+    --shadow: 0 12px 35px rgba(20, 80, 80, 0.09);
+
+    width: 100%;
+    min-width: 0;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+}
+
+/* =========================================
+   WELCOME BANNER
+========================================= */
+
+.kesiswaan-dashboard .welcome-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 220px;
+    padding: 30px 38px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #126c70, #249c9b);
+    box-shadow: var(--shadow);
+}
+
+.kesiswaan-dashboard .welcome-text {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.kesiswaan-dashboard .welcome-tag {
+    display: inline-block;
+    padding: 7px 13px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    color: #ffffff;
+    background: rgba(255,255,255,.13);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.kesiswaan-dashboard .welcome-text h2 {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.kesiswaan-dashboard .welcome-text p {
+    max-width: 540px;
+    margin: 0 0 22px;
+    color: rgba(255,255,255,.88);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.kesiswaan-dashboard .welcome-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.kesiswaan-dashboard .welcome-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0,0,0,.12);
+}
+
+.kesiswaan-dashboard .welcome-illustration {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 155px;
+    height: 155px;
+    margin-right: 35px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.15);
+    color: rgba(255,255,255,.95);
+    font-size: 78px;
+}
+
+.kesiswaan-dashboard .welcome-card::after {
+    position: absolute;
+    content: "";
+    width: 250px;
+    height: 250px;
+    top: -130px;
+    right: 120px;
+    border: 35px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.kesiswaan-dashboard .statistics-section {
+    margin-bottom: 30px;
+}
+
+.kesiswaan-dashboard .section-heading {
+    margin-bottom: 19px;
+}
+
+.kesiswaan-dashboard .section-subtitle {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.kesiswaan-dashboard .section-heading h2 {
+    margin: 0;
+    color: var(--dark);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.kesiswaan-dashboard .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.kesiswaan-dashboard .stat-card {
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid #edf3f2;
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0 5px 20px rgba(20,80,80,.045);
+    transition: .25s ease;
+}
+
+.kesiswaan-dashboard .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.kesiswaan-dashboard .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    margin-bottom: 17px;
+    border-radius: 13px;
+    font-size: 19px;
+}
+
+.kesiswaan-dashboard .stat-icon.purple,
+.kesiswaan-dashboard .quick-icon.purple {
+    color: #8063c9;
+    background: #f0ebff;
+}
+
+.kesiswaan-dashboard .stat-icon.blue,
+.kesiswaan-dashboard .quick-icon.blue {
+    color: #438bd4;
+    background: #eaf4ff;
+}
+
+.kesiswaan-dashboard .stat-icon.pink,
+.kesiswaan-dashboard .quick-icon.pink {
+    color: #dc729c;
+    background: #fff0f5;
+}
+
+.kesiswaan-dashboard .stat-icon.green,
+.kesiswaan-dashboard .quick-icon.green {
+    color: #35a77b;
+    background: #e8f8ef;
+}
+
+.kesiswaan-dashboard .stat-icon.orange,
+.kesiswaan-dashboard .quick-icon.orange {
+    color: #e69a43;
+    background: #fff4e7;
+}
+
+.kesiswaan-dashboard .stat-card h2 {
+    margin: 0 0 5px;
+    color: var(--dark);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.kesiswaan-dashboard .stat-card p {
+    margin: 0;
+    color: #89999d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   BOTTOM GRID
+========================================= */
+
+.kesiswaan-dashboard .bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.kesiswaan-dashboard .content-card {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid #edf3f2;
+    border-radius: 17px;
+    background: var(--white);
+    box-shadow: 0 5px 20px rgba(20,80,80,.045);
+}
+
+.kesiswaan-dashboard .card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.kesiswaan-dashboard .card-heading h3 {
+    margin: 0 0 6px;
+    color: var(--dark);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.kesiswaan-dashboard .card-heading p {
+    margin: 0;
+    color: #91a0a3;
+    font-size: 11px;
+}
+
+.kesiswaan-dashboard .quick-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   STUDENT TABLE
+========================================= */
+
+.kesiswaan-dashboard .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.kesiswaan-dashboard .student-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.kesiswaan-dashboard .student-table thead {
+    background: #f5faf9;
+}
+
+.kesiswaan-dashboard .student-table th {
+    padding: 13px 12px;
+    color: #819194;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.kesiswaan-dashboard .student-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #f0f4f3;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.kesiswaan-dashboard .student-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.kesiswaan-dashboard .student-table tbody tr:hover {
+    background: #fbfefd;
+}
+
+.kesiswaan-dashboard .status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #e8f8ef;
+    color: #35a77b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.kesiswaan-dashboard .empty-data {
+    padding: 30px 12px !important;
+    color: #9aa8aa !important;
+    text-align: center;
+}
+
+.kesiswaan-dashboard .see-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .2s ease;
+}
+
+.kesiswaan-dashboard .see-all:hover {
+    color: var(--primary-dark);
+    gap: 13px;
+}
+
+/* =========================================
+   QUICK ACCESS
+========================================= */
+
+.kesiswaan-dashboard .quick-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kesiswaan-dashboard .quick-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px;
+    border: 1px solid #f0f4f3;
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.kesiswaan-dashboard .quick-item:hover {
+    border-color: #bce5df;
+    background: #f8fdfc;
+    transform: translateX(3px);
+}
+
+.kesiswaan-dashboard .quick-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.kesiswaan-dashboard .quick-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.kesiswaan-dashboard .quick-info strong {
+    color: var(--dark);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.kesiswaan-dashboard .quick-info small {
+    color: #91a0a3;
+    font-size: 10px;
+}
+
+.kesiswaan-dashboard .quick-item .arrow {
+    color: #aab7b8;
+    font-size: 11px;
+    transition: .2s ease;
+}
+
+.kesiswaan-dashboard .quick-item:hover .arrow {
+    color: var(--primary);
+    transform: translateX(3px);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.kesiswaan-dashboard .dashboard-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 23px 5px 5px;
+    color: #91a0a3;
+    font-size: 11px;
+}
+
+.kesiswaan-dashboard .dashboard-footer p {
+    margin: 0;
+}
+
+.kesiswaan-dashboard .dashboard-footer span {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1250px) {
+    .kesiswaan-dashboard .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .kesiswaan-dashboard .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .kesiswaan-dashboard .welcome-card {
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .kesiswaan-dashboard .welcome-text h2 {
+        font-size: 22px;
+    }
+
+    .kesiswaan-dashboard .welcome-illustration {
+        width: 95px;
+        height: 95px;
+        margin-right: 0;
+        font-size: 48px;
+    }
+
+    .kesiswaan-dashboard .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .kesiswaan-dashboard .stat-card {
+        padding: 17px;
+    }
+
+    .kesiswaan-dashboard .content-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .kesiswaan-dashboard .welcome-card {
+        padding: 22px;
+    }
+
+    .kesiswaan-dashboard .welcome-illustration {
+        display: none;
+    }
+
+    .kesiswaan-dashboard .welcome-text h2 {
+        font-size: 20px;
+    }
+
+    .kesiswaan-dashboard .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kesiswaan-dashboard .dashboard-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

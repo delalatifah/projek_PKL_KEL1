@@ -1,0 +1,489 @@
+/* ==================== ANIMASI ==================== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.anim-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+/* ==================== 1. FASE SUMMARY CARDS ==================== */
+.fase-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.fase-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.fase-card:hover {
+    transform: translateY(-3px);
+    border-color: #CBD5E1;
+    box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.12);
+}
+
+.fase-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.fase-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.fase-badge.teal  { background: #E6F4F1; color: #14796B; }
+.fase-badge.blue  { background: #E0F2FE; color: #2563EB; }
+.fase-badge.amber { background: #FEF3C7; color: #D97706; }
+
+.fase-info h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.fase-info p {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.fase-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.fase-pill.teal  { background: #DCFCE7; color: #15803D; }
+.fase-pill.blue  { background: #DBEAFE; color: #1D4ED8; }
+.fase-pill.amber { background: #FEF3C7; color: #B45309; }
+
+/* ==================== 2. TOOLBAR & SEGMENTED TABS ==================== */
+.kelas-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.tingkat-tabs {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    background: #EEF2F6;
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+}
+
+.tab-item {
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #64748B;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.tab-item:hover {
+    color: #0F172A;
+}
+
+.tab-item.active {
+    background: #FFFFFF;
+    color: #14796B;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.kelas-search-box {
+    position: relative;
+    min-width: 210px;
+}
+
+.kelas-search-box i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    font-size: 12.5px;
+}
+
+.kelas-search-box input {
+    width: 100%;
+    padding: 9px 14px 9px 36px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #FFFFFF;
+    font-size: 13px;
+    color: #1E293B;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.kelas-search-box input:focus {
+    border-color: #14796B;
+    box-shadow: 0 0 0 3px rgba(20, 121, 107, 0.12);
+}
+
+.btn-denah {
+    padding: 9px 16px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-denah:hover {
+    background: #F8FAFC;
+    border-color: #CBD5E1;
+}
+
+.btn-buat-rombel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    background: #14796B;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-buat-rombel:hover {
+    background: #0F5E53;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -6px rgba(20, 121, 107, 0.55);
+}
+
+/* ==================== 3. ROMBEL CARDS GRID ==================== */
+.rombel-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.rombel-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.rombel-card:hover {
+    transform: translateY(-4px);
+    border-color: #CBD5E1;
+    box-shadow: 0 12px 24px -12px rgba(15, 23, 42, 0.14);
+}
+
+/* Top Row */
+.rc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.rc-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.kelas-pill {
+    padding: 6px 14px;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kelas-pill.teal  { background: #14796B; }
+.kelas-pill.blue  { background: #2563EB; }
+.kelas-pill.amber { background: #D97706; }
+
+.ruang-text {
+    font-size: 11.5px;
+    color: #64748B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.seat-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.seat-pill.full  { background: #DCFCE7; color: #15803D; }
+.seat-pill.teal  { background: #E6F4F1; color: #14796B; }
+.seat-pill.blue  { background: #DBEAFE; color: #1D4ED8; }
+.seat-pill.amber { background: #FEF3C7; color: #B45309; }
+
+/* Teacher Row */
+.rc-teacher {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.teacher-mini-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.teacher-mini-avatar.teal  { background: #CCFBF1; color: #0F766E; }
+.teacher-mini-avatar.blue  { background: #DBEAFE; color: #1D4ED8; }
+.teacher-mini-avatar.amber { background: #FFEDD5; color: #C2410C; }
+
+.teacher-mini-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.teacher-mini-info span {
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+.teacher-mini-info strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Capacity Row */
+.rc-capacity {
+    margin-bottom: 16px;
+}
+
+.cap-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    margin-bottom: 7px;
+}
+
+.cap-row span {
+    color: #64748B;
+}
+
+.cap-row strong {
+    font-weight: 700;
+}
+
+.cap-text-teal  { color: #14796B; }
+.cap-text-blue  { color: #2563EB; }
+.cap-text-amber { color: #0F172A; }
+
+.cap-track {
+    width: 100%;
+    height: 6px;
+    background: #F1F5F9;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.cap-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+
+.cap-fill.teal  { background: #14796B; }
+.cap-fill.blue  { background: #2563EB; }
+.cap-fill.amber { background: #D97706; }
+
+/* Card Footer */
+.rc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #F1F5F9;
+}
+
+.ketua-info {
+    font-size: 12px;
+    color: #64748B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ketua-info strong {
+    color: #0F172A;
+    font-weight: 700;
+}
+
+.btn-kelola-kelas {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #E6F4F1;
+    color: #14796B;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-kelola-kelas:hover {
+    background: #CCFBF1;
+    transform: translateY(-1px);
+}
+
+/* ==================== DASHED ADD ROMBEL CARD ==================== */
+.add-rombel-card {
+    background: #FFFFFF;
+    border: 1.5px dashed #CBD5E1;
+    border-radius: 16px;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    min-height: 220px;
+    transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+}
+
+.add-rombel-card:hover {
+    border-color: #14796B;
+    background: #F4FBF9;
+    transform: translateY(-4px);
+}
+
+.add-plus-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #E6F4F1;
+    color: #14796B;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+
+.add-rombel-card:hover .add-plus-circle {
+    background: #14796B;
+    color: #FFFFFF;
+    transform: scale(1.08);
+}
+
+.add-rombel-card h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 6px;
+}
+
+.add-rombel-card p {
+    font-size: 12px;
+    color: #64748B;
+    line-height: 1.5;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1240px) {
+    .rombel-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991px) {
+    .fase-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 640px) {
+    .rombel-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar-actions {
+        width: 100%;
+    }
+
+    .kelas-search-box {
+        flex: 1;
+    }
+}

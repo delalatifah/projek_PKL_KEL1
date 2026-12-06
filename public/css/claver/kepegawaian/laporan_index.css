@@ -1,0 +1,499 @@
+/* ==================== ANIMASI ==================== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.anim-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+/* ==================== 1. FILTER BAR ATAS ==================== */
+.kl-filter-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.kl-filter-fields {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.kl-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.kl-field label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #64748B;
+    text-transform: uppercase;
+}
+
+.kl-field select {
+    min-width: 195px;
+    padding: 9px 28px 9px 13px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0F172A;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.kl-field select:focus {
+    border-color: #14796B;
+}
+
+.btn-kl-zip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: #14796B;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-kl-zip:hover {
+    background: #0F5E53;
+    transform: translateY(-1px);
+}
+
+/* ==================== 2. GRID 4 KARTU LAPORAN (2x2) ==================== */
+.kl-reports-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.kl-report-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.kl-report-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.14);
+}
+
+.kl-rc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.kl-rc-head-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.kl-rc-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.kl-rc-icon.teal   { background: #CCFBF1; color: #0F766E; }
+.kl-rc-icon.blue   { background: #DBEAFE; color: #2563EB; }
+.kl-rc-icon.amber  { background: #FEF3C7; color: #D97706; }
+.kl-rc-icon.indigo { background: #E0E7FF; color: #4F46E5; }
+
+.kl-rc-head-left h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.kl-rc-head-left p {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 3px;
+    line-height: 1.45;
+}
+
+.kl-rc-badge {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    padding: 4px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.kl-rc-badge.teal   { background: #DCFCE7; color: #15803D; }
+.kl-rc-badge.blue   { background: #DBEAFE; color: #1D4ED8; }
+.kl-rc-badge.amber  { background: #FEF3C7; color: #B45309; }
+.kl-rc-badge.indigo { background: #E0E7FF; color: #4338CA; }
+
+/* Info Strip */
+.kl-rc-info-strip {
+    background: #F8FAFC;
+    border-radius: 10px;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.strip-left span {
+    color: #64748B;
+    margin-right: 4px;
+}
+
+.strip-left strong {
+    color: #0F172A;
+    font-weight: 700;
+}
+
+.strip-left strong.text-green {
+    color: #15803D;
+}
+
+.strip-status {
+    font-weight: 700;
+}
+
+.strip-status.teal   { color: #14796B; }
+.strip-status.amber  { color: #D97706; }
+.strip-status.indigo { color: #4F46E5; }
+
+/* Action Buttons Row */
+.kl-rc-actions {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.btn-kl-outline {
+    padding: 9px 10px;
+    border-radius: 9px;
+    border: 1.2px solid #14796B;
+    background: #FFFFFF;
+    color: #14796B;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-kl-outline:hover {
+    background: #E6F4F1;
+}
+
+.btn-kl-solid {
+    padding: 9px 10px;
+    border-radius: 9px;
+    border: none;
+    background: #14796B;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-kl-solid:hover {
+    background: #0F5E53;
+}
+
+.btn-kl-gray {
+    padding: 9px 10px;
+    border-radius: 9px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-kl-gray:hover {
+    background: #F8FAFC;
+    color: #0F172A;
+}
+
+/* ==================== 3. RIWAYAT DOKUMEN TERAKHIR ==================== */
+.kl-history-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 22px 24px;
+}
+
+.kl-history-head {
+    margin-bottom: 18px;
+}
+
+.kl-history-head h3 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.kl-history-head p {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.kl-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.kl-history-table thead th {
+    background: #F8FAFC;
+    color: #64748B;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.kl-history-table thead th.text-center { text-align: center; }
+.kl-history-table thead th.text-right  { text-align: right; }
+
+.kl-history-table tbody td {
+    padding: 16px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 13px;
+}
+
+.kl-history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.kl-history-table tbody tr:hover {
+    background: #FAFDFC;
+}
+
+.doc-name {
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.doc-period {
+    color: #334155;
+}
+
+.doc-time {
+    color: #64748B;
+}
+
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+
+.fmt-badge {
+    display: inline-block;
+    min-width: 54px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.fmt-badge.red   { background: #FEE2E2; color: #DC2626; }
+.fmt-badge.green { background: #DCFCE7; color: #15803D; }
+
+.doc-download-link {
+    color: #14796B;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.doc-download-link:hover {
+    text-decoration: underline;
+    color: #0F5E53;
+}
+
+/* ==================== 4. MODAL PRATINJAU LAPORAN ==================== */
+.kl-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.kl-modal-backdrop.open {
+    display: flex;
+}
+
+.kl-modal-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 680px;
+    padding: 22px 24px;
+    box-shadow: 0 20px 35px -15px rgba(15, 23, 42, 0.25);
+}
+
+.kl-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.kl-modal-head h4 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.kl-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #64748B;
+    cursor: pointer;
+}
+
+.kl-paper-preview {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.paper-kop {
+    text-align: center;
+    border-bottom: 2px solid #0F172A;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.paper-kop strong {
+    display: block;
+    font-size: 12px;
+    color: #334155;
+}
+
+.paper-kop span {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 2px 0;
+}
+
+.paper-kop small {
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+.paper-summary-line {
+    font-size: 12px;
+    font-weight: 700;
+    color: #14796B;
+    margin-bottom: 10px;
+}
+
+.paper-mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    font-size: 12px;
+}
+
+.paper-mini-table th,
+.paper-mini-table td {
+    border: 1px solid #CBD5E1;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+.paper-mini-table th {
+    background: #F1F5F9;
+    font-weight: 700;
+}
+
+.kl-modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1100px) {
+    .kl-reports-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .kl-rc-actions {
+        grid-template-columns: 1fr;
+    }
+}
