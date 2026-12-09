@@ -90,11 +90,13 @@
     gap: 8px;
     padding: 10px 18px;
     border-radius: 10px;
+    border: none;
     background: #14796B;
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
+    cursor: pointer;
     transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
@@ -265,6 +267,7 @@
     font-weight: 700;
     text-align: center;
     text-decoration: none;
+    cursor: pointer;
     transition: background 0.2s;
 }
 
@@ -276,12 +279,14 @@
     flex: 1;
     padding: 9px 12px;
     border-radius: 9px;
+    border: none;
     background: #14796B;
     color: #FFFFFF;
     font-size: 12px;
     font-weight: 700;
     text-align: center;
     text-decoration: none;
+    cursor: pointer;
     transition: background 0.2s;
 }
 
@@ -383,6 +388,222 @@
     color: #FFFFFF;
 }
 
+/* ==================== 4. MODAL TAMBAH, EDIT & DETAIL GURU ==================== */
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.kg-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 9999;
+    backdrop-filter: blur(2px);
+}
+
+.kg-modal-backdrop.show {
+    display: flex;
+}
+
+.kg-modal-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    animation: modalPop 0.2s ease-out;
+}
+
+.kg-modal-card.sm {
+    max-width: 480px;
+}
+
+.kg-modal-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.kg-modal-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+}
+
+.kg-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #64748B;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.kg-modal-close:hover {
+    color: #0F172A;
+}
+
+.kg-modal-body {
+    padding: 20px 24px;
+}
+
+.kg-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.kg-form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.kg-form-group {
+    margin-bottom: 14px;
+}
+
+.kg-form-group.no-mb {
+    margin-bottom: 0;
+}
+
+.kg-form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.kg-form-control {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #1E293B;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.kg-form-control:focus {
+    border-color: #14796B;
+    box-shadow: 0 0 0 3px rgba(20, 121, 107, 0.12);
+}
+
+.kg-modal-footer {
+    padding: 14px 24px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: #F8FAFC;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+
+.kg-modal-footer .btn-kg-outline,
+.kg-modal-footer .btn-kg-solid {
+    flex: 0 0 auto;
+    padding: 9px 20px;
+}
+
+/* ==================== 5. ALERT NOTIFIKASI & DETAIL LIST ==================== */
+.kg-alert {
+    padding: 13px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.kg-alert-success {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #065F46;
+}
+
+.kg-alert-error {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+}
+
+.kg-alert-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 18px;
+    color: inherit;
+    line-height: 1;
+}
+
+.kg-detail-list {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.kg-detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px dashed #E2E8F0;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.kg-detail-item:last-child {
+    border-bottom: none;
+}
+
+.kg-detail-item span {
+    color: #64748B;
+}
+
+.kg-detail-item strong {
+    color: #0F172A;
+    text-align: right;
+}
+
+.kg-detail-sk-wrap {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.kg-detail-sk-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+}
+
+.kg-detail-sk-empty {
+    font-size: 12.5px;
+    color: #94A3B8;
+}
+
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1200px) {
     .kg-cards-grid {
@@ -397,5 +618,10 @@
 
     .kg-search-box {
         max-width: 100%;
+    }
+
+    .kg-form-grid,
+    .kg-form-grid-3 {
+        grid-template-columns: 1fr;
     }
 }

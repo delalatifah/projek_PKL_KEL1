@@ -1,0 +1,215 @@
+.kg-form-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 24px 28px;
+    max-width: 860px;
+}
+
+.kg-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.kg-form-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+}
+
+.kg-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.kg-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.kg-field {
+    margin-bottom: 16px;
+}
+
+.kg-field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.kg-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: #0F172A;
+    background: #FFFFFF;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.kg-input:focus {
+    border-color: #14796B;
+    box-shadow: 0 0 0 3px rgba(20, 121, 107, 0.12);
+}
+
+.kg-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.kg-btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.kg-btn-back:hover {
+    background: #F8FAFC;
+}
+
+.kg-btn-save {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: none;
+    background: #14796B;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.kg-btn-save:hover {
+    background: #0F5E53;
+}
+
+/* Tabel Detail & SK */
+.kg-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.kg-detail-table tr {
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.kg-detail-table tr:last-child {
+    border-bottom: none;
+}
+
+.kg-detail-table th {
+    width: 34%;
+    text-align: left;
+    padding: 12px 10px;
+    color: #64748B;
+    font-weight: 600;
+}
+
+.kg-detail-table td {
+    padding: 12px 10px;
+    color: #0F172A;
+    font-weight: 600;
+}
+
+.kg-text-muted {
+    color: #94A3B8;
+    font-weight: 500;
+}
+
+@media (max-width: 720px) {
+    .kg-grid-2,
+    .kg-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Layout 2 Kolom Halaman Detail (Data di Kiri, Pas Foto Formal Guru di Kanan) */
+.kg-detail-card {
+    max-width: 960px;
+}
+
+.kg-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 28px;
+    align-items: start;
+}
+
+.kg-detail-media {
+    width: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.kg-detail-media a {
+    width: 100%;
+    display: block;
+}
+
+.kg-sk-preview-img {
+    width: 100%;
+    max-width: 240px;
+    height: 310px;
+    border-radius: 12px;
+    border: 1px solid #CBD5E1;
+    object-fit: cover;
+    object-position: top center;
+    background: #F8FAFC;
+    padding: 5px;
+    display: block;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    transition: transform 0.2s ease;
+}
+
+.kg-sk-preview-img:hover {
+    transform: scale(1.02);
+}
+
+.kg-sk-preview-pdf {
+    width: 100%;
+    height: 310px;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .kg-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .kg-detail-media {
+        width: 210px;
+        margin: 0 auto;
+    }
+}

@@ -25,6 +25,11 @@ class TahunAjaran extends Model
         'is_aktif' => 'boolean',
     ];
 
+    public function ptk()
+    {
+        return $this->hasMany(Guru::class, 'tahun_ajaran_id');
+    }
+
     public function kelas()
     {
         return $this->hasMany(Kelas::class, 'tahun_ajaran_id');

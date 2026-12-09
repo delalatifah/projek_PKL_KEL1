@@ -11,6 +11,21 @@
 @section('content')
 <div class="kpg-guru-page">
 
+    {{-- NOTIFIKASI SUKSES / VALIDASI --}}
+    @if(session('success'))
+        <div class="kg-alert kg-alert-success anim-fade-up">
+            <span><i class="fa-solid fa-circle-check"></i> {{ session('success') }}</span>
+            <button type="button" class="kg-alert-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="kg-alert kg-alert-error anim-fade-up">
+            <span><i class="fa-solid fa-triangle-exclamation"></i> {{ $errors->first() }}</span>
+            <button type="button" class="kg-alert-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    @endif
+
     {{-- ==================== 1. TOOLBAR FILTER & TAMBAH DATA ==================== --}}
     <section class="kg-toolbar anim-fade-up" style="--delay: 0.04s;">
         <form method="GET" action="{{ route('kepegawaian.tendik.index') }}" class="kg-filter-group" id="ktFilterForm">
@@ -28,11 +43,11 @@
             <div class="kg-select-wrap">
                 <select name="unit_kerja" onchange="document.getElementById('ktFilterForm').submit()">
                     <option value="">Semua Unit Kerja</option>
-                    <option value="Tata Usaha" {{ request('unit_kerja') === 'Tata Usaha' ? 'selected' : '' }}>Administrasi &amp; Tata Usaha</option>
+                    <option value="Tenaga Administrasi" {{ request('unit_kerja') === 'Tenaga Administrasi' ? 'selected' : '' }}>Administrasi &amp; Tata Usaha</option>
                     <option value="Pustakawan" {{ request('unit_kerja') === 'Pustakawan' ? 'selected' : '' }}>Perpustakaan Utama</option>
                     <option value="Laboran" {{ request('unit_kerja') === 'Laboran' ? 'selected' : '' }}>Lab TIK &amp; IPA</option>
-                    <option value="Keuangan" {{ request('unit_kerja') === 'Keuangan' ? 'selected' : '' }}>Keuangan &amp; Aset</option>
-                    <option value="Sarpras" {{ request('unit_kerja') === 'Sarpras' ? 'selected' : '' }}>Sarana &amp; Prasarana</option>
+                    <option value="Teknisi" {{ request('unit_kerja') === 'Teknisi' ? 'selected' : '' }}>Teknisi / Operator IT</option>
+                    <option value="Petugas Layanan Khusus" {{ request('unit_kerja') === 'Petugas Layanan Khusus' ? 'selected' : '' }}>Petugas Layanan Khusus</option>
                 </select>
             </div>
 
@@ -47,8 +62,7 @@
             </div>
         </form>
 
-        <a href="{{ Route::has('adminclaver.gtk.create') ? route('adminclaver.gtk.create', ['kategori' => 'tendik']) : '#' }}"
-           class="btn-add-guru-solid">
+        <a href="{{ route('kepegawaian.tendik.create') }}" class="btn-add-guru-solid">
             <i class="fa-solid fa-plus"></i>
             <span>Tambah Data Tendik</span>
         </a>
@@ -84,9 +98,9 @@
                 $specBadge = $item->tugas_tambahan ?: match(true) {
                     str_contains(strtolower($jabatanText), 'pustaka') => 'Sertifikat Perpus',
                     str_contains(strtolower($jabatanText), 'laboran') => 'Teknisi ANBK',
-                    str_contains(strtolower($jabatanText), 'bendahara') => 'SK Bendahara',
-                    str_contains(strtolower($jabatanText), 'tata usaha') => 'Operator Dapodik',
-                    default => 'Shift Pagi',
+                    str_contains(strtolower($jabatanText), 'teknisi') => 'Operator IT',
+                    str_contains(strtolower($jabatanText), 'administrasi') => 'Staf Tata Usaha',
+                    default => 'Layanan Sekolah',
                 };
                 $hasSpecialCert = $theme !== 'amber' || str_contains(strtolower($jabatanText), 'laboran');
 
@@ -103,19 +117,15 @@
                 }
 
                 // Baris 2: Unit Kerja
-                $unitKerja = match(true) {
-                    str_contains(strtolower($jabatanText), 'tata usaha') => 'Administrasi & Umum',
-                    str_contains(strtolower($jabatanText), 'pustaka')    => 'Perpustakaan Utama',
-                    str_contains(strtolower($jabatanText), 'laboran')    => 'Lab TIK 1 & Server',
-                    str_contains(strtolower($jabatanText), 'bendahara')  => 'Keuangan & Aset',
-                    str_contains(strtolower($jabatanText), 'sarpras')    => 'Sarana & Prasarana',
+                $unitKerja = $item->tugas_tambahan ?: match(true) {
+                    str_contains(strtolower($jabatanText), 'administrasi') => 'Administrasi & Tata Usaha',
+                    str_contains(strtolower($jabatanText), 'pustaka')      => 'Perpustakaan Utama',
+                    str_contains(strtolower($jabatanText), 'laboran')      => 'Lab TIK & IPA',
+                    str_contains(strtolower($jabatanText), 'teknisi')      => 'Sarana & Prasarana IT',
                     default => 'Layanan Sekolah',
                 };
 
-                // Baris 3: Jam Kerja Efektif
-                $jamKerja = ($item->beban_jp ?: '37.5') . ' Jam / Minggu';
-
-                // Baris 4: TMT / Masa Kontrak
+                // Baris 3: TMT / Masa Kontrak
                 $tmtLabel = match($theme) {
                     'teal'  => 'TMT Pengangkatan',
                     'blue'  => 'TMT Jabatan',
@@ -159,11 +169,6 @@
                         </div>
 
                         <div class="spec-row">
-                            <span>Jam Kerja Efektif</span>
-                            <strong class="text-green">{{ $jamKerja }}</strong>
-                        </div>
-
-                        <div class="spec-row">
                             <span>{{ $tmtLabel }}</span>
                             <strong>{{ $tmtValue }}</strong>
                         </div>
@@ -171,18 +176,16 @@
 
                     {{-- ACTION BUTTONS FOOTER --}}
                     <div class="kg-card-actions">
-                        <a href="{{ Route::has('adminclaver.gtk.show') ? route('adminclaver.gtk.show', $item->id) : '#' }}"
-                           class="btn-kg-outline">
+                        <a href="{{ route('kepegawaian.tendik.show', $item->id) }}" class="btn-kg-outline">
                             Detail &amp; SK
                         </a>
 
-                        <a href="{{ Route::has('adminclaver.gtk.edit') ? route('adminclaver.gtk.edit', $item->id) : '#' }}"
-                           class="btn-kg-solid">
+                        <a href="{{ route('kepegawaian.tendik.edit', $item->id) }}" class="btn-kg-solid">
                             Edit Data
                         </a>
 
                         <form method="POST"
-                              action="{{ Route::has('adminclaver.gtk.destroy') ? route('adminclaver.gtk.destroy', $item->id) : '#' }}"
+                              action="{{ route('kepegawaian.tendik.destroy', $item->id) }}"
                               onsubmit="return confirm('Hapus data Tendik {{ $item->nama_lengkap }}?')">
                             @csrf
                             @method('DELETE')
@@ -197,8 +200,7 @@
             <div class="kg-empty-box">
                 <i class="fa-solid fa-users-gear"></i>
                 <p>Belum ada data Tenaga Kependidikan yang sesuai dengan filter pencarian.</p>
-                <a href="{{ Route::has('adminclaver.gtk.create') ? route('adminclaver.gtk.create', ['kategori' => 'tendik']) : '#' }}"
-                   class="btn-add-guru-solid">
+                <a href="{{ route('kepegawaian.tendik.create') }}" class="btn-add-guru-solid">
                     + Tambah Data Tendik
                 </a>
             </div>

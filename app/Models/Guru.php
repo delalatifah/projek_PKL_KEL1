@@ -14,6 +14,7 @@ class Guru extends Model
 
     protected $fillable = [
         'user_id',
+        'tahun_ajaran_id',
         // Identitas Utama PTK
         'nama_lengkap', 'nuptk', 'nip', 'nik', 'no_kk',
         'id_jenis_kelamin', 'id_agama', 'tempat_lahir', 'tanggal_lahir',
@@ -61,6 +62,11 @@ class Guru extends Model
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function tahun_ajaran()
+    {
+        return $this->belongsTo(TahunAjaran::class, 'tahun_ajaran_id');
     }
 
     public function jenis_kelamin()

@@ -6,6 +6,19 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/claver/kepegawaian/excel_index.css') }}">
+    <style>
+        .ke-target-select {
+            margin-left: 6px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
 @endpush
 
 @section('content')
@@ -15,6 +28,13 @@
         <div class="ke-alert-success anim-fade-up">
             <i class="fa-solid fa-circle-check"></i>
             <span>{{ session('success') }}</span>
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="ke-alert-error anim-fade-up">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>{{ session('error') }}</span>
         </div>
     @endif
 
@@ -37,15 +57,19 @@
             {{-- BOX 1: UNDUH TEMPLATE EXCEL RESMI --}}
             <div class="ke-template-box">
                 <div class="ke-tpl-info">
-                    <strong>1. Unduh Template Excel Resmi (.xlsx)</strong>
+                    <strong>1. Unduh Template Excel Resmi (.xlsx / .csv)</strong>
                     <span>Format baku kolom NIP, NUPTK, Golongan, Serdik, &amp; JTM</span>
                 </div>
 
                 <div class="ke-tpl-buttons">
-                    <a href="{{ route('kepegawaian.excel.template', 'guru') }}" class="btn-tpl-teal">
+                    <a href="{{ route('kepegawaian.excel.template', 'guru') }}"
+                       class="btn-tpl-teal"
+                       onclick="setTargetImport('guru')">
                         Template Guru &darr;
                     </a>
-                    <a href="{{ route('kepegawaian.excel.template', 'tendik') }}" class="btn-tpl-blue">
+                    <a href="{{ route('kepegawaian.excel.template', 'tendik') }}"
+                       class="btn-tpl-blue"
+                       onclick="setTargetImport('tendik')">
                         Template Tendik &darr;
                     </a>
                 </div>
@@ -62,7 +86,7 @@
                     <input type="file"
                            name="file_import"
                            id="fileImportInput"
-                           accept=".xlsx,.xls,.csv,.pdf"
+                           accept=".xlsx,.xls,.csv,.txt,.pdf"
                            hidden>
 
                     <div class="dz-circle-icon">
@@ -82,7 +106,15 @@
                 {{-- FOOTER TARGET & TOMBOL VALIDASI --}}
                 <div class="ke-import-footer">
                     <div class="ke-target-text">
-                        Target Import: <strong>Master Data Guru (TA 2026/2027)</strong>
+                        <label for="targetImportSelect">Target Import:</label>
+                        <select name="kategori" id="targetImportSelect" class="ke-target-select">
+                            <option value="guru" {{ old('kategori', 'guru') === 'guru' ? 'selected' : '' }}>
+                                Master Data Guru
+                            </option>
+                            <option value="tendik" {{ old('kategori') === 'tendik' ? 'selected' : '' }}>
+                                Tenaga Kependidikan
+                            </option>
+                        </select>
                     </div>
 
                     <button type="submit" class="btn-ke-submit" id="btnSubmitImport" disabled>
@@ -105,7 +137,7 @@
 
                 <div class="ke-exp-btns">
                     <a href="{{ route('kepegawaian.excel.export', 'guru') }}" class="btn-exp-solid">
-                        Export Excel (.xlsx)
+                        Export Excel (.xml)
                     </a>
                     <button type="button" class="btn-exp-outline" onclick="window.print()">
                         Export PDF
@@ -120,7 +152,7 @@
 
                 <div class="ke-exp-btns">
                     <a href="{{ route('kepegawaian.excel.export', 'tendik') }}" class="btn-exp-solid">
-                        Export Excel (.xlsx)
+                        Export Excel (.xml)
                     </a>
                     <button type="button" class="btn-exp-outline" onclick="window.print()">
                         Export PDF
@@ -134,7 +166,7 @@
                 <p class="text-teal">{{ $totalPtk }} PTK + Log Mutasi + Riwayat Golongan</p>
 
                 <a href="{{ route('kepegawaian.excel.export', 'semua') }}" class="btn-exp-full">
-                    Unduh Paket Backup Lengkap (.xlsx)
+                    Unduh Paket Backup Lengkap (.xml)
                 </a>
             </div>
         </aside>
@@ -222,9 +254,23 @@
     const submitBtn = document.getElementById('btnSubmitImport');
     const dzTitle = document.getElementById('dzMainTitle');
     const dzSub = document.getElementById('dzSubTitle');
+    const targetSelect = document.getElementById('targetImportSelect');
+
+    function setTargetImport(val) {
+        if (targetSelect) {
+            targetSelect.value = val;
+        }
+    }
 
     function handleSelectedFile(file) {
         if (!file) return;
+        const lowerName = file.name.toLowerCase();
+        if (lowerName.includes('tendik')) {
+            setTargetImport('tendik');
+        } else if (lowerName.includes('guru')) {
+            setTargetImport('guru');
+        }
+
         const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
         dzTitle.textContent = 'File Terpilih: ' + file.name;
         dzSub.textContent = `Ukuran file: ${sizeMb} MB • Siap divalidasi & disimpan ke database`;

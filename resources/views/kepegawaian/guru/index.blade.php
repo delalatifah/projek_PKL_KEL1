@@ -2,7 +2,7 @@
 
 @section('title', 'Direktori Kartu Data Guru')
 @section('page_title', 'Direktori Kartu Data Guru')
-@section('page_subtitle', 'Kelola profil pendidik, golongan pangkat, sertifikasi (Serdik), dan beban JTM')
+@section('page_subtitle', 'Kelola profil pendidik, golongan pangkat, dan status sertifikasi (Serdik)')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/claver/kepegawaian/guru_index.css') }}">
@@ -11,10 +11,24 @@
 @section('content')
 <div class="kpg-guru-page">
 
+    {{-- NOTIFIKASI SUKSES / VALIDASI --}}
+    @if(session('success'))
+        <div class="kg-alert kg-alert-success anim-fade-up">
+            <span><i class="fa-solid fa-circle-check"></i> {{ session('success') }}</span>
+            <button type="button" class="kg-alert-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="kg-alert kg-alert-error anim-fade-up">
+            <span><i class="fa-solid fa-triangle-exclamation"></i> {{ $errors->first() }}</span>
+            <button type="button" class="kg-alert-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    @endif
+
     {{-- ==================== 1. TOOLBAR FILTER & TAMBAH DATA ==================== --}}
     <section class="kg-toolbar anim-fade-up" style="--delay: 0.04s;">
         <form method="GET" action="{{ route('kepegawaian.guru.index') }}" class="kg-filter-group" id="kgFilterForm">
-            {{-- SEARCH INPUT --}}
             <div class="kg-search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="text"
@@ -24,7 +38,6 @@
                        autocomplete="off">
             </div>
 
-            {{-- FILTER GOLONGAN --}}
             <div class="kg-select-wrap">
                 <select name="golongan" onchange="document.getElementById('kgFilterForm').submit()">
                     <option value="">Semua Golongan</option>
@@ -34,7 +47,6 @@
                 </select>
             </div>
 
-            {{-- FILTER STATUS SERDIK --}}
             <div class="kg-select-wrap">
                 <select name="serdik" onchange="document.getElementById('kgFilterForm').submit()">
                     <option value="">Status Serdik</option>
@@ -44,7 +56,7 @@
             </div>
         </form>
 
-        <a href="{{ Route::has('adminclaver.gtk.create') ? route('adminclaver.gtk.create') : '#' }}" class="btn-add-guru-solid">
+        <a href="{{ route('kepegawaian.guru.create') }}" class="btn-add-guru-solid">
             <i class="fa-solid fa-plus"></i>
             <span>Tambah Data Guru</span>
         </a>
@@ -54,7 +66,6 @@
     <section class="kg-cards-grid">
         @forelse($guru as $index => $item)
             @php
-                // Tentukan tema warna kartu berdasarkan status kepegawaian
                 $statusKepeg = strtoupper($item->status_kepegawaian ?? 'HONORER');
                 $theme = match(true) {
                     str_contains($statusKepeg, 'PNS')  => 'teal',
@@ -62,64 +73,44 @@
                     default                            => 'amber',
                 };
 
-                // Inisial Nama
-                $inisial = collect(explode(' ', preg_replace('/,.*$/', '', $item->nama_lengkap)))
+                $inisial = collect(explode(' ', preg_replace('/,.*$/', '', $item->nama_lengkap ?? 'GR')))
                     ->filter()->take(2)->map(fn($w) => strtoupper(substr($w, 0, 1)))->implode('') ?: 'GR';
 
-                // Mata Pelajaran / Jabatan Ampu
-                $mapelText = $item->mapel
+                $mapelText = !empty($item->mapel)
                     ? 'Guru ' . $item->mapel
-                    : ($item->jenis_ptk === 'Kepala Sekolah' ? 'Kepala Sekolah' : 'Guru Kelas SD');
+                    : (($item->jenis_ptk ?? '') === 'Kepala Sekolah' ? 'Kepala Sekolah' : 'Guru Kelas SD');
 
-                // Badge Pangkat / Golongan
                 $golBadge = match($theme) {
                     'teal'  => 'PNS • ' . ($item->pangkat_golongan ?: 'IV/a'),
                     'blue'  => 'PPPK • ' . ($item->pangkat_golongan ?: 'IX'),
                     default => 'GTY / Honor',
                 };
 
-                // Status Serdik
                 $isSerdik = !empty($item->tunjangan);
 
-                // Baris 1: NIP / NUPTK
-                $idLabel = $item->nip ? 'NIP' : 'NUPTK';
+                $idLabel = !empty($item->nip) ? 'NIP' : 'NUPTK';
                 $idValue = $item->nip ?: ($item->nuptk ?: ($item->nik ?: '-'));
 
-                // Baris 2: Beban Mengajar (JTM)
-                $jtm       = $item->beban_jp ?? 24;
-                $isJtmValid = $jtm >= 24;
-                $jtmText   = $isJtmValid
-                    ? "{$jtm} JTM / Minggu (Valid)"
-                    : "{$jtm} JTM (Kurang " . (24 - $jtm) . " JTM)";
+                $tugasText = !empty($item->tugas_tambahan) ? $item->tugas_tambahan : 'Guru Mata Pelajaran';
 
-                // Baris 3: Tugas Tambahan / Wali Kelas
-                $waliKelas = $item->kelas_diampu?->first()?->nama_kelas;
-                $tugasText = $waliKelas
-                    ? 'Wali Kelas ' . $waliKelas
-                    : ($item->tugas_tambahan ?: 'Guru Mata Pelajaran');
-
-                // Baris 4: TMT Pengangkatan / Masa Kontrak
                 $tmtLabel = $theme === 'blue' ? 'Masa Kontrak SK' : 'TMT Pengangkatan';
-                $tmtValue = $item->tmt_pengangkatan
+                $tmtValue = !empty($item->tmt_pengangkatan)
                     ? \Carbon\Carbon::parse($item->tmt_pengangkatan)->translatedFormat('d M Y')
                     : ($theme === 'blue' ? '2024 – 2029' : '01 Jul 2021');
             @endphp
 
             <article class="kg-profile-card anim-fade-up" style="--delay: {{ 0.08 + ($index * 0.05) }}s;">
-                {{-- TOP ACCENT LINE --}}
                 <div class="card-top-bar {{ $theme }}"></div>
 
                 <div class="card-inner">
-                    {{-- HEADER PROFIL --}}
                     <div class="kg-card-head">
                         <div class="kg-avatar {{ $theme }}">{{ $inisial }}</div>
                         <div class="kg-identity">
-                            <h3 title="{{ $item->nama_lengkap }}">{{ $item->nama_lengkap }}</h3>
+                            <h3 title="{{ $item->nama_lengkap ?? '-' }}">{{ $item->nama_lengkap ?? '-' }}</h3>
                             <span class="kg-mapel {{ $theme }}">{{ $mapelText }}</span>
                         </div>
                     </div>
 
-                    {{-- PILLS: GOLONGAN & SERDIK --}}
                     <div class="kg-badges-row">
                         <span class="kg-pill {{ $theme }}">{{ $golBadge }}</span>
 
@@ -130,16 +121,10 @@
                         @endif
                     </div>
 
-                    {{-- BOX RINCIAN KEPEGAWAIAN --}}
                     <div class="kg-spec-box">
                         <div class="spec-row">
                             <span>{{ $idLabel }}</span>
                             <strong>{{ $idValue }}</strong>
-                        </div>
-
-                        <div class="spec-row">
-                            <span>Beban Mengajar</span>
-                            <strong class="{{ $isJtmValid ? 'text-green' : 'text-amber' }}">{{ $jtmText }}</strong>
                         </div>
 
                         <div class="spec-row">
@@ -153,21 +138,18 @@
                         </div>
                     </div>
 
-                    {{-- ACTION BUTTONS FOOTER --}}
                     <div class="kg-card-actions">
-                        <a href="{{ Route::has('adminclaver.gtk.show') ? route('adminclaver.gtk.show', $item->id) : '#' }}"
-                           class="btn-kg-outline">
+                        <a href="{{ route('kepegawaian.guru.show', $item->id) }}" class="btn-kg-outline">
                             Detail &amp; SK
                         </a>
 
-                        <a href="{{ Route::has('adminclaver.gtk.edit') ? route('adminclaver.gtk.edit', $item->id) : '#' }}"
-                           class="btn-kg-solid">
+                        <a href="{{ route('kepegawaian.guru.edit', $item->id) }}" class="btn-kg-solid">
                             Edit Data
                         </a>
 
                         <form method="POST"
-                              action="{{ Route::has('adminclaver.gtk.destroy') ? route('adminclaver.gtk.destroy', $item->id) : '#' }}"
-                              onsubmit="return confirm('Hapus data guru {{ $item->nama_lengkap }}?')">
+                              action="{{ route('kepegawaian.guru.destroy', $item->id) }}"
+                              onsubmit="return confirm('Hapus data guru {{ $item->nama_lengkap ?? '' }}?')">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn-kg-trash" title="Hapus Data Guru">
@@ -181,7 +163,7 @@
             <div class="kg-empty-box">
                 <i class="fa-solid fa-chalkboard-user"></i>
                 <p>Belum ada data guru yang sesuai dengan filter pencarian.</p>
-                <a href="{{ Route::has('adminclaver.gtk.create') ? route('adminclaver.gtk.create') : '#' }}" class="btn-add-guru-solid">
+                <a href="{{ route('kepegawaian.guru.create') }}" class="btn-add-guru-solid">
                     + Tambah Data Guru
                 </a>
             </div>
@@ -189,7 +171,7 @@
     </section>
 
     {{-- ==================== 3. PAGINATION FOOTER ==================== --}}
-    @if($guru->total() > 0)
+    @if(method_exists($guru, 'total') && $guru->total() > 0)
         <div class="kg-pagination-footer anim-fade-up" style="--delay: 0.25s;">
             <div class="kg-pag-info">
                 Menampilkan <strong>{{ $guru->firstItem() }} – {{ $guru->lastItem() }}</strong>

@@ -133,29 +133,69 @@ Route::middleware(['auth', 'role:kepegawaian,staff_kepegawaian,operator_tu,super
     ->controller(KepegawaianController::class)
     ->group(function () {
         Route::get('/', 'index')->name('dashboard');
-        Route::get('/guru', 'guruIndex')->name('guru.index');
-        Route::get('/tendik', 'tendikIndex')->name('tendik.index');
 
-        // Periode Tugas & SK Semester
-        Route::get('/periode-tugas', 'periodeIndex')->name('periode.index');
-        Route::post('/periode-tugas', 'periodeStore')->name('periode.store');
-        Route::put('/periode-tugas/{id}', 'periodeUpdate')->name('periode.update');
-        Route::patch('/periode-tugas/{id}/aktifkan', 'periodeAktifkan')->name('periode.aktifkan');
+        // Data Master Guru (CRUD Terpisah)
+        Route::prefix('guru')->name('guru.')->group(function () {
+            Route::get('/', 'guruIndex')->name('index');
+            Route::get('/create', 'guruCreate')->name('create');
+            Route::post('/', 'guruStore')->name('store');
+            Route::get('/{id}', 'guruShow')->name('show');
+            Route::get('/{id}/edit', 'guruEdit')->name('edit');
+            Route::put('/{id}', 'guruUpdate')->name('update');
+            Route::delete('/{id}', 'guruDestroy')->name('destroy');
+        });
+
+        // Data Master Tenaga Kependidikan / Tendik (CRUD Terpisah)
+        Route::prefix('tendik')->name('tendik.')->group(function () {
+            Route::get('/', 'tendikIndex')->name('index');
+            Route::get('/create', 'tendikCreate')->name('create');
+            Route::post('/', 'tendikStore')->name('store');
+            Route::get('/{id}', 'tendikShow')->name('show');
+            Route::get('/{id}/edit', 'tendikEdit')->name('edit');
+            Route::put('/{id}', 'tendikUpdate')->name('update');
+            Route::delete('/{id}', 'tendikDestroy')->name('destroy');
+        });
+
+        // Periode Tugas & SK Semester (Sinkron Read-Only dari Tahun Ajaran Admin Claver)
+        Route::prefix('periode-tugas')->name('periode.')->group(function () {
+            Route::get('/', 'periodeIndex')->name('index');
+            Route::get('/{id}', 'periodeShow')->name('show');
+            Route::post('/{id}/tambah-guru', 'periodeTambahGuru')->name('tambah_guru');
+        });
 
         // Mutasi & Penugasan PTK
-        Route::get('/mutasi-penugasan', 'mutasiIndex')->name('mutasi.index');
-        Route::post('/mutasi-penugasan', 'mutasiStore')->name('mutasi.store');
-        Route::put('/mutasi-penugasan/{id}', 'mutasiUpdate')->name('mutasi.update');
-        Route::patch('/mutasi-penugasan/{id}/sahkan', 'mutasiSahkan')->name('mutasi.sahkan');
-        Route::delete('/mutasi-penugasan/{id}', 'mutasiDestroy')->name('mutasi.destroy');
+        Route::prefix('mutasi-penugasan')->name('mutasi.')->group(function () {
+            Route::get('/', 'mutasiIndex')->name('index');
+            Route::get('/create', 'mutasiCreate')->name('create');
+            Route::post('/', 'mutasiStore')->name('store');
+            Route::get('/{id}', 'mutasiShow')->name('show');
+            Route::get('/{id}/edit', 'mutasiEdit')->name('edit');
+            Route::put('/{id}', 'mutasiUpdate')->name('update');
+            Route::patch('/{id}/sahkan', 'mutasiSahkan')->name('sahkan');
+            Route::delete('/{id}', 'mutasiDestroy')->name('destroy');
+        });
 
         // Riwayat Kepegawaian & Jejak Karir PTK
-        Route::get('/riwayat-kepegawaian', 'riwayatIndex')->name('riwayat.index');
-        Route::post('/riwayat-kepegawaian', 'riwayatStore')->name('riwayat.store');
+        Route::prefix('riwayat-kepegawaian')->name('riwayat.')->group(function () {
+            Route::get('/', 'riwayatIndex')->name('index');
+            Route::get('/create', 'riwayatCreate')->name('create');
+            Route::post('/', 'riwayatStore')->name('store');
+            Route::get('/drh', 'riwayatDrh')->name('drh');
+            Route::get('/{id}/dokumen', 'riwayatDokumen')->name('dokumen');
+            Route::delete('/{id}', 'riwayatDestroy')->name('destroy');
+        });
 
         // Laporan & Rekapitulasi Kepegawaian
-        Route::get('/laporan-kepegawaian', 'laporanIndex')->name('laporan.index');
-        Route::get('/laporan-kepegawaian/export/{jenis}', 'laporanExport')->name('laporan.export');
+        Route::prefix('laporan-kepegawaian')->name('laporan.')->group(function () {
+            Route::get('/', 'laporanIndex')->name('index');
+            Route::get('/unduh-paket', function () {
+                return redirect()->route('kepegawaian.laporan.export', 'paket-lengkap');
+            })->name('zip');
+            Route::get('/{jenis}/pratinjau', 'laporanPratinjau')->name('pratinjau');
+            Route::get('/{jenis}/pdf', 'laporanPdf')->name('pdf');
+            Route::get('/{jenis}/excel', 'laporanExcel')->name('excel');
+            Route::get('/export/{jenis}', 'laporanExport')->name('export');
+        });
 
         // Import & Export Data Master PTK
         Route::get('/import-export-excel', 'excelIndex')->name('excel.index');
@@ -163,7 +203,6 @@ Route::middleware(['auth', 'role:kepegawaian,staff_kepegawaian,operator_tu,super
         Route::get('/import-export-excel/template/{jenis}', 'excelTemplate')->name('excel.template');
         Route::get('/import-export-excel/export/{jenis}', 'excelExport')->name('excel.export');
     });
-
 
 // ==========================================
 // 3. STAF KESISWAAN (kesiswaan, admin_claver, admin)
