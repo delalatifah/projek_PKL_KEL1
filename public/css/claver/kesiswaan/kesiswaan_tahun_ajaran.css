@@ -1,0 +1,586 @@
+/* ==========================================================================
+   ANIMASI KEYFRAMES HALUS & INTERAKTIF
+   ========================================================================== */
+@keyframes taFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes taScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes taRowSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes taPulseDot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.28); }
+    50%      { box-shadow: 0 0 0 6px rgba(15, 118, 110, 0); }
+}
+
+/* ==========================================================================
+   1. BANNER TAHUN AJARAN AKTIF SAAT INI (KARTU HIJAU ATAS)
+   ========================================================================== */
+.ta-active-hero {
+    background: linear-gradient(135deg, #F0FDFA 0%, #E6F7F4 100%);
+    border: 1.5px solid #99F6E4;
+    border-radius: 18px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.05);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    animation: taFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ta-active-hero:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 118, 110, 0.09);
+}
+
+.ta-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #0F766E;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.ta-hero-eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0F766E;
+    animation: taPulseDot 2s infinite;
+}
+
+.ta-hero-title {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.ta-hero-period {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    color: #334155;
+    line-height: 1.45;
+}
+
+.ta-hero-period strong {
+    color: #0F172A;
+    font-weight: 700;
+}
+
+.ta-hero-sync {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0F766E;
+    line-height: 1.45;
+}
+
+.ta-hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 225px;
+}
+
+.ta-btn-primary {
+    padding: 10.5px 18px;
+    border-radius: 11px;
+    background: #0F766E;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.ta-btn-primary:hover {
+    background: #0D5E58;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.26);
+}
+
+.ta-btn-primary:active {
+    transform: translateY(0);
+}
+
+.ta-btn-outline {
+    padding: 9.5px 18px;
+    border-radius: 11px;
+    background: #FFFFFF;
+    color: #0F766E;
+    border: 1.5px solid #99F6E4;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.ta-btn-outline:hover {
+    background: #F0FDFA;
+    border-color: #0F766E;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   2. PANEL TABEL DAFTAR TAHUN PELAJARAN & RIWAYAT SEMESTER
+   ========================================================================== */
+.ta-main-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+    animation: taFadeUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.ta-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.ta-card-header h2 {
+    margin: 0 0 3px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.ta-card-header p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748B;
+}
+
+.ta-search-input {
+    min-width: 230px;
+    padding: 10px 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 11px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #0F172A;
+    background: #F8FAFC;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ta-search-input:hover {
+    border-color: #94A3B8;
+}
+
+.ta-search-input:focus {
+    outline: none;
+    background: #FFFFFF;
+    border-color: #0F766E;
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+}
+
+.ta-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ta-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+}
+
+.ta-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #64748B;
+    background: #F8FAFC;
+    padding: 12px 14px;
+    border-bottom: 1px solid #E2E8F0;
+    white-space: nowrap;
+}
+
+.ta-table th:nth-child(5),
+.ta-table td:nth-child(5) {
+    text-align: center;
+}
+
+.ta-table th:last-child,
+.ta-table td:last-child {
+    text-align: right;
+}
+
+.ta-table tbody tr {
+    animation: taRowSlide 0.35s ease both;
+}
+
+.ta-table tbody tr:nth-child(1) { animation-delay: 0.05s; }
+.ta-table tbody tr:nth-child(2) { animation-delay: 0.09s; }
+.ta-table tbody tr:nth-child(3) { animation-delay: 0.13s; }
+.ta-table tbody tr:nth-child(4) { animation-delay: 0.17s; }
+.ta-table tbody tr:nth-child(5) { animation-delay: 0.21s; }
+
+.ta-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 13px;
+    vertical-align: middle;
+    transition: background-color 0.16s ease;
+}
+
+.ta-table tbody tr.is-active td {
+    background: #F4FBF9;
+}
+
+.ta-table tbody tr:hover td {
+    background: #F8FAFC;
+}
+
+.ta-year-cell strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 2px;
+}
+
+.ta-year-cell strong.active-teal {
+    color: #0F766E;
+}
+
+.ta-year-cell span {
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+.ta-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ta-badge.terjadwal { background: #FEF3C7; color: #B45309; }
+.ta-badge.aktif     { background: #DCFCE7; color: #15803D; }
+.ta-badge.arsip     { background: #F1F5F9; color: #64748B; }
+
+.ta-btn-activate {
+    padding: 7px 16px;
+    border-radius: 9px;
+    background: #0F766E;
+    color: #FFFFFF;
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ta-btn-activate:hover {
+    background: #0D5E58;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.24);
+}
+
+.ta-link-teal {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0F766E;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.ta-link-teal:hover {
+    color: #0D5E58;
+    text-decoration: underline;
+}
+
+.ta-link-muted {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #475569;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.ta-link-muted:hover {
+    color: #0F172A;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   3. KOTAK CATATAN PENGELOLAAN TAHUN AJARAN BARU (BAWAH)
+   ========================================================================== */
+.ta-note-box {
+    margin-top: 20px;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 14px;
+    padding: 15px 18px;
+    animation: taFadeUp 0.56s ease 0.2s both;
+}
+
+.ta-note-box strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #B45309;
+    margin-bottom: 3px;
+}
+
+.ta-note-box p {
+    margin: 0;
+    font-size: 12px;
+    color: #92400E;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   4. HALAMAN CREATE, EDIT, PENGATURAN & ARSIP (RESPONSIVE SUBPAGES)
+   ========================================================================== */
+.ta-subpage-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    animation: taFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ta-subpage-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.ta-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.ta-back-link:hover {
+    border-color: #0F766E;
+    color: #0F766E;
+    transform: translateX(-3px);
+}
+
+.ta-form-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.ta-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.ta-panel-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #E6F4F1;
+    color: #0F766E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.ta-panel-head h2 {
+    margin: 0 0 2px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.ta-panel-head p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748B;
+}
+
+.ta-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.ta-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.ta-check-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ta-check-card:hover {
+    background: #F0FDFA;
+    border-color: #0F766E;
+}
+
+.ta-check-card input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: #0F766E;
+    flex-shrink: 0;
+}
+
+.ta-preview-card {
+    background: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 100%);
+    border: 1.5px solid #99F6E4;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.05);
+    animation: taScaleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.ta-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #F1F5F9;
+    padding-top: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 960px) {
+    .ta-form-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .ta-active-hero {
+        padding: 18px;
+    }
+
+    .ta-hero-title {
+        font-size: 18px;
+    }
+
+    .ta-hero-actions {
+        width: 100%;
+    }
+
+    .ta-search-input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ta-main-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    .ta-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .ta-btn-primary,
+    .ta-btn-outline {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .ta-form-actions {
+        flex-direction: column-reverse;
+    }
+}

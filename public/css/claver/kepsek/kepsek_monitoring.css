@@ -1,0 +1,426 @@
+/* ==========================================================================
+   MONITORING SEKOLAH & DETAIL ROMBEL — PORTAL KEPALA SEKOLAH
+   ========================================================================== */
+@keyframes kpMonFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.kp-mon-main-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+    animation: kpMonFadeUp 0.35s ease both;
+}
+
+.kp-mon-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.kp-mon-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.kp-mon-select {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #334155;
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.kp-mon-summary-pill {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 9px;
+    background: #F0FDFA;
+    border: 1px solid #99F6E4;
+    color: #0F766E;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.kp-mon-btn-export {
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 9px;
+    background: #0F766E;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.kp-mon-btn-export:hover {
+    background: #0D5E58;
+    transform: translateY(-1px);
+}
+
+/* Grid 6 Kartu Tingkat */
+.kp-mon-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.kp-mon-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kp-mon-card:hover {
+    transform: translateY(-2px);
+    border-color: #CBD5E1;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+}
+
+.kp-mon-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.kp-mon-kls-tag {
+    display: inline-block;
+    width: fit-content;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #CCFBF1;
+    color: #0F766E;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.kp-mon-valid-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kp-mon-valid-badge.ok   { background: #DCFCE7; color: #15803D; }
+.kp-mon-valid-badge.warn { background: #FEF3C7; color: #B45309; }
+
+.kp-mon-card-title {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.kp-mon-card-sub {
+    margin: 0 0 12px;
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+.kp-mon-student-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+.kp-mon-student-box small {
+    display: block;
+    font-size: 10.5px;
+    color: #64748B;
+    margin-bottom: 4px;
+}
+
+.kp-mon-student-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.kp-mon-student-row strong {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.kp-mon-lp {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1D4ED8;
+    background: #EFF6FF;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.kp-mon-wali-box {
+    margin-bottom: 14px;
+}
+
+.kp-mon-wali-box small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    margin-bottom: 5px;
+}
+
+.kp-mon-wali-box ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kp-mon-wali-box li {
+    font-size: 12px;
+    color: #334155;
+    line-height: 1.45;
+}
+
+.kp-mon-btn-detail {
+    margin-top: auto;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid #99F6E4;
+    background: #F0FDFA;
+    color: #0F766E;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+}
+
+.kp-mon-btn-detail:hover {
+    background: #0F766E;
+    border-color: #0F766E;
+    color: #FFFFFF;
+}
+
+/* Halaman Detail Rombel */
+.kp-mon-detail-top {
+    margin-bottom: 14px;
+}
+
+.kp-mon-btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.kp-mon-btn-back:hover {
+    border-color: #0F766E;
+    color: #0F766E;
+    background: #F0FDFA;
+}
+
+.kp-mon-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.kp-mon-stat-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 15px 18px;
+}
+
+.kp-mon-stat-card span {
+    display: block;
+    font-size: 11.5px;
+    color: #64748B;
+    margin-bottom: 5px;
+}
+
+.kp-mon-stat-card strong {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.kp-mon-sec-title {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.kp-mon-wali-chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.kp-mon-wali-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #334155;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.kp-mon-wali-chip.active {
+    border-color: #0F766E;
+    background: #F0FDFA;
+    color: #0F766E;
+    font-weight: 700;
+}
+
+.kp-mon-search-input {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    font-size: 12px;
+    min-width: 210px;
+}
+
+.kp-mon-btn-filter {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #0F766E;
+    border-radius: 9px;
+    background: #F0FDFA;
+    color: #0F766E;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kp-mon-btn-reset {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.kp-mon-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.kp-mon-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+}
+
+.kp-mon-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    background: #F8FAFC;
+    padding: 10px 12px;
+    border-top: 1px solid #E2E8F0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.kp-mon-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 12.5px;
+    color: #0F172A;
+}
+
+.kp-mon-table td.mono {
+    font-variant-numeric: tabular-nums;
+}
+
+.kp-mon-kls-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+    .kp-mon-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 860px) {
+    .kp-mon-detail-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .kp-mon-main-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .kp-mon-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kp-mon-filters,
+    .kp-mon-select,
+    .kp-mon-search-input,
+    .kp-mon-btn-export {
+        width: 100%;
+    }
+}

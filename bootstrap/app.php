@@ -11,9 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // TAMBAHKAN BARIS INI UNTUK MENDAFTARKAN ROLE MIDDLEWARE
+        // TAMBAHKAN BARIS INI UNTUK MENDAFTARKAN ROLE & RBAC MIDDLEWARE
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'rbac' => \App\Http\Middleware\CheckRbacPermission::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

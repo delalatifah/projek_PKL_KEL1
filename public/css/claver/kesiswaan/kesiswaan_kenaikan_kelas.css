@@ -1,0 +1,382 @@
+/* ==========================================================================
+   ANIMASI KEYFRAMES HALUS
+   ========================================================================== */
+@keyframes kkFadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kkRowReveal {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ==========================================================================
+   1. PANEL PEMETAAN ROMBEL ASAL -> ROMBEL TUJUAN (TOP BAR CARD)
+   ========================================================================== */
+.kk-mapper-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+    animation: kkFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kk-route-group {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.kk-select-box {
+    min-width: 215px;
+    flex: 1;
+    max-width: 260px;
+}
+
+.kk-eyebrow {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #64748B;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.kk-eyebrow.teal {
+    color: #0F766E;
+}
+
+.kk-select {
+    width: 100%;
+    padding: 10.5px 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    font-family: inherit;
+    color: #0F172A;
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kk-select.teal-outline {
+    border: 1.5px solid #5EEAD4;
+    background: #F0FDFA;
+    color: #0F766E;
+}
+
+.kk-select:focus {
+    outline: none;
+    border-color: #0F766E;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.kk-arrow-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #F1F5F9;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    margin-bottom: 3px;
+    flex-shrink: 0;
+}
+
+.kk-action-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.kk-summary-pill {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    padding: 8px 14px;
+    text-align: right;
+}
+
+.kk-summary-pill span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748B;
+}
+
+.kk-summary-pill strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #0F766E;
+}
+
+.kk-btn-process {
+    padding: 11px 20px;
+    border-radius: 11px;
+    background: #0F766E;
+    color: #FFFFFF;
+    border: none;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kk-btn-process:hover {
+    background: #0D5E58;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
+}
+
+/* ==========================================================================
+   2. PANEL TABEL PENETAPAN KENAIKAN PESERTA DIDIK
+   ========================================================================== */
+.kk-main-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+    animation: kkFadeUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.kk-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.kk-card-header h2 {
+    margin: 0 0 3px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.kk-card-header p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748B;
+}
+
+.kk-btn-select-all {
+    padding: 8.5px 15px;
+    border-radius: 10px;
+    border: 1.5px solid #99F6E4;
+    background: #F0FDFA;
+    color: #0F766E;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+}
+
+.kk-btn-select-all:hover {
+    background: #CCFBF1;
+    border-color: #0F766E;
+}
+
+.kk-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.kk-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+}
+
+.kk-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #64748B;
+    background: #F8FAFC;
+    padding: 12px 14px;
+    border-bottom: 1px solid #E2E8F0;
+    white-space: nowrap;
+}
+
+.kk-table th:last-child,
+.kk-table td:last-child {
+    text-align: right;
+}
+
+.kk-table tbody tr {
+    transition: background-color 0.2s ease;
+    animation: kkRowReveal 0.35s ease both;
+}
+
+.kk-table tbody tr:hover td {
+    background: #F8FAFC;
+}
+
+.kk-table tbody tr.is-tinggal td {
+    background: #FFFBEB;
+}
+
+.kk-table td {
+    padding: 14px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.kk-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #0F766E;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.kk-student-info strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 2px;
+}
+
+.kk-student-info span {
+    display: block;
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+.kk-tinggal-note-wrap {
+    margin-top: 6px;
+}
+
+.kk-tinggal-input {
+    width: 100%;
+    max-width: 340px;
+    padding: 6px 10px;
+    border: 1px solid #FCD34D;
+    border-radius: 8px;
+    background: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #B45309;
+    font-family: inherit;
+}
+
+.kk-pill-asal {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: #EEF2FF;
+    color: #4F46E5;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.kk-pill-asal.amber {
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+.kk-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.kk-status-pill.naik {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.kk-status-pill.tinggal {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.kk-row-select {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #99F6E4;
+    background: #F0FDFA;
+    color: #0F766E;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.kk-row-select.tinggal {
+    border-color: #FCD34D;
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+/* ==========================================================================
+   3. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 900px) {
+    .kk-select-box {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .kk-arrow-circle {
+        display: none;
+    }
+
+    .kk-action-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 640px) {
+    .kk-mapper-card,
+    .kk-main-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .kk-action-right,
+    .kk-btn-process,
+    .kk-btn-select-all,
+    .kk-summary-pill {
+        width: 100%;
+        text-align: center;
+    }
+}

@@ -1137,11 +1137,7 @@ class AdminClaverController extends Controller
         return redirect()->route('adminclaver.kelas.index')
             ->with('success', "{$jumlahDiproses} peserta didik dari {$kelasAsal->nama_kelas} berhasil {$labelAksi} ke {$kelasTujuan->nama_kelas}.");
     }
-
-   // =========================================================================
-    // TAHUN AJARAN & KALENDER AKADEMIK
-    // =========================================================================
-    public function tahunAjaranIndex()
+public function tahunAjaranIndex()
     {
         $tahunAjaran = TahunAjaran::orderByDesc('is_aktif')
             ->orderByDesc('tahun')
@@ -1150,7 +1146,7 @@ class AdminClaverController extends Controller
 
         $taAktif = $tahunAjaran->firstWhere('is_aktif', true) ?? $tahunAjaran->first();
 
-        // Hitung otomatis periode tahun ajaran berikutnya dari periode aktif/terbaru
+        // Hitung otomatis periode tahun ajaran berikutnya
         $nextPeriode = $this->hitungPeriodeBerikutnya($taAktif);
 
         // Ambil nama kepala sekolah dari pengaturan sistem
@@ -1158,7 +1154,7 @@ class AdminClaverController extends Controller
         $sysSettings   = File::exists($settingsPath) ? (json_decode(File::get($settingsPath), true) ?? []) : [];
         $kepalaSekolah = !empty($sysSettings['kepala_sekolah']) ? $sysSettings['kepala_sekolah'] : 'Rani Noviawati';
 
-        // Baca konfigurasi semester aktif (jika sudah diatur di Pengaturan Semester)
+        // Baca konfigurasi semester aktif
         $semConfigPath = storage_path('app/semester_config.json');
         $semConfig     = File::exists($semConfigPath) ? (json_decode(File::get($semConfigPath), true) ?? []) : [];
 
@@ -1179,9 +1175,42 @@ class AdminClaverController extends Controller
             $pekanBerjalan = max(1, min($totalPekan, (int) ceil(($persenPekan / 100) * $totalPekan)));
         }
 
+        // Ambil data global langsung dari tabel Siswa, Kelas, dan Guru
         $totalSiswaAktif  = Siswa::where('status', 'Aktif')->count();
         $totalRombelAktif = Kelas::count();
-        $totalGuruAktif   = Guru::count();
+        $totalGuruAktif   = class_exists(Guru::class) ? Guru::count() : (Schema::hasTable('guru') ? DB::table('guru')->count() : 0);
+
+        // Sinkronisasi data riwayat kelas dari modul Kesiswaan secara presisi per Tahun Ajaran
+        $hasRiwayat   = Schema::hasTable('riwayat_kelas');
+        $hasRiwayatTa = $hasRiwayat && Schema::hasColumn('riwayat_kelas', 'tahun_ajaran_id');
+        $riwayatAll   = $hasRiwayat ? \App\Models\RiwayatKelas::all() : collect();
+
+        foreach ($tahunAjaran as $taItem) {
+            $rombelTerkait = (int) ($taItem->jumlah_rombel ?? 0);
+            $siswaTerkait  = (int) ($taItem->jumlah_siswa ?? 0);
+
+            if ($hasRiwayatTa) {
+                // Ambil data dari riwayat kelas yang terhubung ke tahun ajaran ini
+                $rowsRiwayat = $riwayatAll->where('tahun_ajaran_id', $taItem->id);
+                if ($rowsRiwayat->isNotEmpty()) {
+                    $rombelTerkait = $rowsRiwayat->pluck('kelas_id')->filter()->unique()->count();
+                    $siswaTerkait  = $rowsRiwayat->pluck('siswa_id')->filter()->unique()->count();
+                }
+            }
+
+            // Jika untuk tahun ajaran aktif belum ada di riwayat, gunakan total keseluruhan data Kesiswaan saat ini
+            if ((bool) $taItem->is_aktif) {
+                if ($siswaTerkait <= 0) {
+                    $siswaTerkait = $totalSiswaAktif;
+                }
+                if ($rombelTerkait <= 0) {
+                    $rombelTerkait = $totalRombelAktif;
+                }
+            }
+
+            $taItem->setAttribute('jumlah_rombel', $rombelTerkait);
+            $taItem->setAttribute('jumlah_siswa', $siswaTerkait);
+        }
 
         // Agenda Kalender Akademik
         $agendaPath = storage_path('app/agenda_kalender.json');
@@ -1239,8 +1268,8 @@ class AdminClaverController extends Controller
 
         if ($taTerbaru && strcasecmp($taTerbaru->semester, 'Ganjil') === 0) {
             preg_match('/(\d{4})\s*\/\s*(\d{4})/', $taTerbaru->tahun, $m);
-            $nextYearStr = isset($m[2]) ? "{$m[2]}/" . ((int)$m[2] + 1) : $nextPeriode['tahun'];
-            if (!in_array($nextYearStr, $allowedYears)) {
+            $nextYearStr = isset($m[2]) ? "{$m[2]}/" . ((int) $m[2] + 1) : $nextPeriode['tahun'];
+            if (!in_array($nextYearStr, $allowedYears, true)) {
                 $allowedYears[] = $nextYearStr;
             }
         }
@@ -1259,8 +1288,8 @@ class AdminClaverController extends Controller
 
         if ($taTerbaru && strcasecmp($taTerbaru->semester, 'Ganjil') === 0) {
             preg_match('/(\d{4})\s*\/\s*(\d{4})/', $taTerbaru->tahun, $m);
-            $nextYearStr = isset($m[2]) ? "{$m[2]}/" . ((int)$m[2] + 1) : $nextPeriode['tahun'];
-            if (!in_array($nextYearStr, $allowedYears)) {
+            $nextYearStr = isset($m[2]) ? "{$m[2]}/" . ((int) $m[2] + 1) : $nextPeriode['tahun'];
+            if (!in_array($nextYearStr, $allowedYears, true)) {
                 $allowedYears[] = $nextYearStr;
             }
         }
@@ -1297,8 +1326,8 @@ class AdminClaverController extends Controller
             'semester'        => $request->semester,
             'tanggal_mulai'   => $request->tanggal_mulai,
             'tanggal_selesai' => $request->tanggal_selesai,
-            'jumlah_siswa'    => $request->input('jumlah_siswa', Siswa::where('status', 'Aktif')->count()),
-            'jumlah_rombel'   => $request->input('jumlah_rombel', Kelas::count()),
+            'jumlah_siswa'    => $request->filled('jumlah_siswa') ? (int) $request->input('jumlah_siswa') : ($isAktif ? Siswa::where('status', 'Aktif')->count() : 0),
+            'jumlah_rombel'   => $request->filled('jumlah_rombel') ? (int) $request->input('jumlah_rombel') : ($isAktif ? Kelas::count() : 0),
             'is_aktif'        => $isAktif,
         ]);
 
@@ -1444,7 +1473,7 @@ class AdminClaverController extends Controller
             'tema'       => $request->input('tema', 'teal'),
         ];
 
-        usort($existing, fn($a, $b) => strcmp($a['tanggal'], $b['tanggal']));
+        usort($existing, fn ($a, $b) => strcmp($a['tanggal'], $b['tanggal']));
         File::put($agendaPath, json_encode($existing, JSON_PRETTY_PRINT));
 
         return redirect()->route('adminclaver.tahun_ajaran.index')
@@ -1456,7 +1485,7 @@ class AdminClaverController extends Controller
         $agendaPath = storage_path('app/agenda_kalender.json');
         if (File::exists($agendaPath)) {
             $existing = json_decode(File::get($agendaPath), true) ?? [];
-            $filtered = array_values(array_filter($existing, fn($item) => (string) ($item['id'] ?? '') !== (string) $agendaId));
+            $filtered = array_values(array_filter($existing, fn ($item) => (string) ($item['id'] ?? '') !== (string) $agendaId));
             File::put($agendaPath, json_encode($filtered, JSON_PRETTY_PRINT));
         }
 
@@ -1499,7 +1528,6 @@ class AdminClaverController extends Controller
             'tanggal_selesai' => "{$nextAwal}-12-18",
         ];
     }
-
     // =========================================================================
     // MANAJEMEN PENGGUNA (USERS) & AKUN SISTEM
     // =========================================================================
@@ -1926,9 +1954,26 @@ class AdminClaverController extends Controller
             ->with('success', 'Akun pengguna berhasil dihapus.');
     }
 
-// =========================================================================
+/// =========================================================================
     // HAK AKSES & MATRIX ROLE
     // =========================================================================
+    private function normalizeMatrixPermissions(array $rawPermissions): array
+    {
+        $normalized = [];
+
+        foreach ($rawPermissions as $modKey => $acts) {
+            if (!is_array($acts)) {
+                continue;
+            }
+
+            foreach ($acts as $actKey => $val) {
+                $normalized[(string) $modKey][(string) $actKey] = filter_var($val, FILTER_VALIDATE_BOOLEAN);
+            }
+        }
+
+        return $normalized;
+    }
+
     public function hakAksesIndex(Request $request)
     {
         $rolesDb    = Role::withCount('users')->get();
@@ -2045,7 +2090,8 @@ class AdminClaverController extends Controller
                 if ($m['allowed'][$act] === null) {
                     $actions[$act] = null;
                 } elseif (!empty($savedPerms)) {
-                    $actions[$act] = isset($savedPerms[$m['key']][$act]);
+                    $rawSaved      = $savedPerms[$m['key']][$act] ?? false;
+                    $actions[$act] = filter_var($rawSaved, FILTER_VALIDATE_BOOLEAN);
                 } else {
                     $actions[$act] = $isAdminRole ? true : ($act === 'read');
                 }
@@ -2151,15 +2197,23 @@ class AdminClaverController extends Controller
 
         // Simpan matriks izin & warna tema role baru ke JSON
         $matrixPath = storage_path('app/hak_akses_matrix.json');
-        $existing   = File::exists($matrixPath) ? (json_decode(File::get($matrixPath), true) ?? []) : [];
+        $dir        = dirname($matrixPath);
+        if (!File::exists($dir)) {
+            File::makeDirectory($dir, 0755, true);
+        }
 
-        $existing[$slug] = $request->input('permissions', []);
+        $existing = File::exists($matrixPath) ? (json_decode(File::get($matrixPath), true) ?? []) : [];
+        if (!is_array($existing)) {
+            $existing = [];
+        }
+
+        $existing[$slug] = $this->normalizeMatrixPermissions($request->input('permissions', []));
         $existing['_meta'][$slug] = [
             'theme'     => $request->input('theme', 'teal'),
             'is_active' => $request->boolean('is_active', true),
         ];
 
-        File::put($matrixPath, json_encode($existing, JSON_PRETTY_PRINT));
+        File::put($matrixPath, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
         return redirect()->route('adminclaver.hak_akses.index', ['role' => $slug])
             ->with('success', 'Role baru "' . $request->display_name . '" berhasil ditambahkan beserta hak aksesnya.');
@@ -2168,15 +2222,30 @@ class AdminClaverController extends Controller
     public function hakAksesUpdate(Request $request, $roleKey = null)
     {
         $matrixPath = storage_path('app/hak_akses_matrix.json');
-        $existing   = File::exists($matrixPath) ? (json_decode(File::get($matrixPath), true) ?? []) : [];
-
-        if ($roleKey) {
-            $existing[$roleKey] = $request->input('permissions', []);
-        } else {
-            $existing = $request->input('permissions', []);
+        $dir        = dirname($matrixPath);
+        if (!File::exists($dir)) {
+            File::makeDirectory($dir, 0755, true);
         }
 
-        File::put($matrixPath, json_encode($existing, JSON_PRETTY_PRINT));
+        $existing = File::exists($matrixPath) ? (json_decode(File::get($matrixPath), true) ?? []) : [];
+        if (!is_array($existing)) {
+            $existing = [];
+        }
+
+        $metaBackup = $existing['_meta'] ?? null;
+        $normalized = $this->normalizeMatrixPermissions($request->input('permissions', []));
+
+        if ($roleKey) {
+            $existing[$roleKey] = $normalized;
+        } else {
+            $existing = $normalized;
+        }
+
+        if ($metaBackup !== null) {
+            $existing['_meta'] = $metaBackup;
+        }
+
+        File::put($matrixPath, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
         return redirect()->route('adminclaver.hak_akses.index', ['role' => $roleKey])
             ->with('success', 'Konfigurasi matriks hak akses berhasil disimpan.');

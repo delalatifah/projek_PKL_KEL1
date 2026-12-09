@@ -76,10 +76,6 @@
                        autocomplete="off">
             </form>
 
-            <a href="{{ route('adminclaver.kenaikan_kelas.index') }}" class="btn-denah" title="Kenaikan & Mutasi Kelas">
-                Kenaikan
-            </a>
-
             <a href="{{ route('adminclaver.kelas.create') }}" class="btn-buat-rombel">
                 <i class="fa-solid fa-plus"></i>
                 <span>Buat Rombel</span>

@@ -57,7 +57,7 @@
             </a>
         @endforeach
 
-        {{-- KARTU TAMBAH ROLE BARU (LANGSUNG KE HALAMAN CREATE) --}}
+        {{-- KARTU TAMBAH ROLE BARU --}}
         <a href="{{ route('adminclaver.hak_akses.create') }}"
            class="add-role-card"
            style="text-decoration: none;">
@@ -140,6 +140,9 @@
                                         <span class="dash-na">—</span>
                                     @else
                                         <label class="rbac-checkbox">
+                                            <input type="hidden"
+                                                   name="permissions[{{ $mod['key'] }}][{{ $action }}]"
+                                                   value="0">
                                             <input type="checkbox"
                                                    name="permissions[{{ $mod['key'] }}][{{ $action }}]"
                                                    value="1"
@@ -163,7 +166,7 @@
         <div class="rbac-warning-box">
             <span class="warn-icon"><i class="fa-solid fa-exclamation"></i></span>
             <p>
-                Perubahan hak akses pada peran <strong>{{ $activeRole['nama'] }}</strong> akan langsung berlaku pada sesi login berikutnya bagi {{ $activeRole['pengguna'] }} pengguna terkait.
+                Perubahan hak akses pada peran <strong>{{ $activeRole['nama'] }}</strong> akan langsung berlaku bagi {{ $activeRole['pengguna'] }} pengguna terkait.
             </p>
         </div>
 
@@ -195,19 +198,16 @@
 document.addEventListener('DOMContentLoaded', function () {
     const checkboxes = document.querySelectorAll('#rbacMatrixForm input[type="checkbox"]');
 
-    // Preset 1: Pilih Semua Izin
     document.getElementById('presetAll')?.addEventListener('click', () => {
         checkboxes.forEach(cb => cb.checked = true);
     });
 
-    // Preset 2: Hanya Mode Baca (Read-Only)
     document.getElementById('presetReadOnly')?.addEventListener('click', () => {
         checkboxes.forEach(cb => {
             cb.checked = (cb.dataset.action === 'read');
         });
     });
 
-    // Preset 3: Reset ke Default
     document.getElementById('presetDefault')?.addEventListener('click', () => {
         checkboxes.forEach(cb => {
             cb.checked = (cb.dataset.default === '1');
