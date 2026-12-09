@@ -1,0 +1,281 @@
+/* ==========================================================================
+   DETAIL GURU & PEGAWAI (PTK) — PORTAL KEPALA SEKOLAH
+   ========================================================================== */
+@keyframes kpDetFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.kp-det-topbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.kp-det-btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.kp-det-btn-back:hover {
+    border-color: #0F766E;
+    color: #0F766E;
+    background: #F0FDFA;
+}
+
+/* Hero Profil */
+.kp-det-hero-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    animation: kpDetFadeUp 0.35s ease both;
+}
+
+.kp-det-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    flex: 1;
+}
+
+.kp-det-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.kp-det-avatar.teal   { background: #CCFBF1; color: #0F766E; }
+.kp-det-avatar.indigo { background: #E0E7FF; color: #4338CA; }
+.kp-det-avatar.amber  { background: #FEF3C7; color: #B45309; }
+
+.kp-det-hero-meta {
+    min-width: 0;
+}
+
+.kp-det-badges {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.kp-det-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.kp-det-badge.status.pns     { background: #CCFBF1; color: #0F766E; }
+.kp-det-badge.status.pppk    { background: #DBEAFE; color: #1D4ED8; }
+.kp-det-badge.status.honorer { background: #FEF3C7; color: #B45309; }
+
+.kp-det-badge.sert.serdik { background: #DCFCE7; color: #15803D; }
+.kp-det-badge.sert.tendik { background: #E0F2FE; color: #0369A1; }
+.kp-det-badge.sert.belum  { background: #F1F5F9; color: #475569; }
+
+.kp-det-badge.role { background: #F8FAFC; color: #475569; border: 1px solid #E2E8F0; }
+
+.kp-det-hero-meta h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.25;
+}
+
+.kp-det-hero-meta p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748B;
+}
+
+.kp-det-hero-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.kp-det-mini-stat {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    min-width: 145px;
+}
+
+.kp-det-mini-stat span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748B;
+    margin-bottom: 3px;
+}
+
+.kp-det-mini-stat strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+    font-variant-numeric: tabular-nums;
+    word-break: break-word;
+}
+
+/* Grid 2 Kolom */
+.kp-det-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    animation: kpDetFadeUp 0.42s ease both;
+}
+
+.kp-det-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+}
+
+.kp-det-card-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.kp-det-card-head i {
+    color: #0F766E;
+    font-size: 15px;
+}
+
+.kp-det-card-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.kp-det-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.kp-det-row {
+    display: grid;
+    grid-template-columns: 165px minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #F1F5F9;
+    align-items: start;
+}
+
+.kp-det-row:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+}
+
+.kp-det-row dt {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+}
+
+.kp-det-row dd {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0F172A;
+    text-align: right;
+    word-break: break-word;
+}
+
+.kp-det-row dd.mono {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .kp-det-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kp-det-hero-right {
+        width: 100%;
+    }
+
+    .kp-det-mini-stat {
+        flex: 1;
+        min-width: 130px;
+    }
+}
+
+@media (max-width: 640px) {
+    .kp-det-hero-card,
+    .kp-det-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .kp-det-hero-left {
+        align-items: flex-start;
+    }
+
+    .kp-det-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        font-size: 15px;
+    }
+
+    .kp-det-hero-meta h2 {
+        font-size: 17px;
+    }
+
+    .kp-det-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 9px 0;
+    }
+
+    .kp-det-row dd {
+        text-align: left;
+    }
+}

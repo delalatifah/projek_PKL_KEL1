@@ -1,0 +1,415 @@
+/* ==========================================================================
+   ANIMASI KEYFRAMES HALUS
+   ========================================================================== */
+@keyframes mtFadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mtRowSlide {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ==========================================================================
+1. 3 KARTU KPI ATAS
+   ========================================================================== */
+.mt-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.mt-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
+    animation: mtFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mt-kpi-card:nth-child(1) { animation-delay: 0.04s; }
+.mt-kpi-card:nth-child(2) { animation-delay: 0.1s; }
+.mt-kpi-card:nth-child(3) { animation-delay: 0.16s; }
+
+.mt-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.05);
+}
+
+.mt-kpi-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+    margin-bottom: 5px;
+}
+
+.mt-kpi-value {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.mt-kpi-value.green { color: #059669; }
+.mt-kpi-value.red   { color: #DC2626; }
+.mt-kpi-value.dark  { color: #0F172A; }
+
+.mt-kpi-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.mt-kpi-pill.green { background: #DCFCE7; color: #15803D; }
+.mt-kpi-pill.amber { background: #FEF3C7; color: #B45309; }
+.mt-kpi-pill.teal  { background: #F0FDFA; color: #0F766E; }
+
+/* ==========================================================================
+2. PANEL TABEL UTAMA MUTASI SISWA
+   ========================================================================== */
+.mt-main-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+    animation: mtFadeUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+3. CARD TENGAH UNTUK HALAMAN CATAT MUTASI & DETAIL MUTASI
+   ========================================================================== */
+.mt-center-card {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 26px 28px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.035);
+    animation: mtFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mt-center-card--detail {
+    max-width: 780px;
+}
+
+.mt-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.mt-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.mt-search-input {
+    min-width: 240px;
+    flex: 1;
+    max-width: 310px;
+    padding: 9.5px 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #0F172A;
+    background: #FFFFFF;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mt-search-input:focus {
+    outline: none;
+    border-color: #0F766E;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+.mt-select {
+    padding: 9.5px 13px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #334155;
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.mt-btn-add {
+    padding: 10px 18px;
+    border-radius: 11px;
+    background: #0F766E;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mt-btn-add:hover {
+    background: #0D5E58;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.22);
+}
+
+.mt-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mt-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+}
+
+.mt-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #64748B;
+    background: #F8FAFC;
+    padding: 12px 14px;
+    border-bottom: 1px solid #E2E8F0;
+    white-space: nowrap;
+}
+
+.mt-table th:last-child,
+.mt-table td:last-child {
+    text-align: right;
+}
+
+.mt-table tbody tr {
+    transition: background-color 0.2s ease;
+    animation: mtRowSlide 0.35s ease both;
+}
+
+.mt-table tbody tr:hover td {
+    background: #F8FAFC;
+}
+
+.mt-table td {
+    padding: 14px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.mt-student-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.mt-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.mt-avatar.masuk     { background: #CCFBF1; color: #0F766E; }
+.mt-avatar.pindah    { background: #FCE7F3; color: #BE185D; }
+.mt-avatar.mundur    { background: #FEF3C7; color: #B45309; }
+.mt-avatar.keluar    { background: #FEE2E2; color: #B91C1C; }
+.mt-avatar.meninggal { background: #F1F5F9; color: #475569; }
+.mt-avatar.lulus     { background: #E0E7FF; color: #4338CA; }
+
+.mt-student-meta strong,
+.mt-nisn-cell strong,
+.mt-ket-cell strong,
+.mt-date-cell strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 2px;
+}
+
+.mt-student-meta span,
+.mt-ket-cell span,
+.mt-date-cell span {
+    display: block;
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+.mt-nisn-cell span {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0F766E;
+}
+
+.mt-nisn-cell span.eks {
+    color: #64748B;
+    font-weight: 600;
+}
+
+.mt-type-badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.mt-type-badge.masuk     { background: #DCFCE7; color: #15803D; }
+.mt-type-badge.pindah    { background: #FEE2E2; color: #B91C1C; }
+.mt-type-badge.mundur    { background: #FEF3C7; color: #B45309; }
+.mt-type-badge.keluar    { background: #FEE2E2; color: #DC2626; }
+.mt-type-badge.meninggal { background: #F1F5F9; color: #334155; }
+.mt-type-badge.lulus     { background: #E0E7FF; color: #4338CA; }
+
+.mt-action-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.mt-action-links a {
+    color: #0F766E;
+    text-decoration: none;
+}
+
+.mt-action-links a:hover {
+    text-decoration: underline;
+}
+
+.mt-action-links span.sep {
+    color: #CBD5E1;
+}
+
+/* ==========================================================================
+3B. PAGINATION RAPI & PENGAMAN SVG
+   ========================================================================== */
+.mt-pagination-bar {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mt-pagination-info {
+    font-size: 12.5px;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.mt-pagination-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.mt-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.mt-page-btn:hover:not(.disabled):not(.active) {
+    border-color: #0F766E;
+    color: #0F766E;
+    background: #F0FDFA;
+}
+
+.mt-page-btn.active {
+    background: #0F766E;
+    border-color: #0F766E;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.mt-page-btn.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: #F8FAFC;
+}
+
+.mt-main-card nav[role="navigation"] svg {
+    width: 16px !important;
+    height: 16px !important;
+    max-width: 16px !important;
+    max-height: 16px !important;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+4. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 960px) {
+    .mt-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .mt-main-card,
+    .mt-center-card {
+        padding: 18px 16px;
+        border-radius: 14px;
+    }
+
+    .mt-filter-group,
+    .mt-search-input,
+    .mt-select,
+    .mt-btn-add {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+    }
+}

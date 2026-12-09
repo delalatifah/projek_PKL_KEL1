@@ -1,0 +1,387 @@
+/* ==========================================================================
+   LAPORAN KEPEGAWAIAN & PEMBAGIAN TUGAS (SKBM) — PORTAL KEPALA SEKOLAH
+   ========================================================================== */
+@keyframes kpLapFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 1. 3 KARTU RINGKASAN ATAS */
+.kp-lap-top-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.kp-lap-top-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
+    animation: kpLapFadeUp 0.32s ease both;
+}
+
+.kp-lap-top-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748B;
+    margin-bottom: 8px;
+}
+
+.kp-lap-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.kp-lap-top-value {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.2;
+}
+
+.kp-lap-top-value.teal  { color: #0F766E; }
+.kp-lap-top-value.blue  { color: #1D4ED8; }
+.kp-lap-top-value.green { color: #15803D; }
+
+.kp-lap-chip {
+    display: inline-block;
+    width: fit-content;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kp-lap-chip.teal   { background: #CCFBF1; color: #0F766E; }
+.kp-lap-chip.indigo { background: #E0E7FF; color: #3730A3; }
+.kp-lap-chip.mint   { background: #DCFCE7; color: #15803D; }
+
+/* 2. PANEL UTAMA & FILTER */
+.kp-lap-main-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+    animation: kpLapFadeUp 0.4s ease both;
+}
+
+.kp-lap-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.kp-lap-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.kp-lap-select {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #334155;
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.kp-lap-select:hover,
+.kp-lap-select:focus {
+    outline: none;
+    border-color: #0F766E;
+}
+
+.kp-lap-btn-paket {
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 9px;
+    background: #0F766E;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.kp-lap-btn-paket:hover {
+    background: #0D5E58;
+    transform: translateY(-1px);
+}
+
+/* 3. GRID 6 KARTU DOKUMEN */
+.kp-lap-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.kp-lap-doc-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.kp-lap-doc-card:hover {
+    border-color: #CBD5E1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+}
+
+.kp-lap-doc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.kp-lap-tag {
+    display: inline-block;
+    width: fit-content;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+.kp-lap-tag.teal   { background: #CCFBF1; color: #0F766E; }
+.kp-lap-tag.blue   { background: #DBEAFE; color: #1D4ED8; }
+.kp-lap-tag.amber  { background: #FEF3C7; color: #B45309; }
+.kp-lap-tag.green  { background: #DCFCE7; color: #15803D; }
+.kp-lap-tag.purple { background: #EDE9FE; color: #6D28D9; }
+.kp-lap-tag.rose   { background: #FFE4E6; color: #BE123C; }
+
+.kp-lap-status-pill {
+    display: inline-block;
+    width: fit-content;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kp-lap-status-pill.teal   { background: #F0FDFA; color: #0F766E; border: 1px solid #99F6E4; }
+.kp-lap-status-pill.blue   { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+.kp-lap-status-pill.amber  { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+.kp-lap-status-pill.green  { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
+.kp-lap-status-pill.purple { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+.kp-lap-status-pill.rose   { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+
+.kp-lap-doc-card h3 {
+    margin: 0 0 4px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.3;
+}
+
+.kp-lap-doc-sub {
+    margin: 0 0 12px;
+    font-size: 11.5px;
+    color: #64748B;
+    line-height: 1.35;
+}
+
+.kp-lap-info-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-bottom: 10px;
+}
+
+.kp-lap-info-box small {
+    display: block;
+    font-size: 10.5px;
+    color: #64748B;
+    margin-bottom: 2px;
+}
+
+.kp-lap-info-box strong {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.35;
+}
+
+.kp-lap-note-green,
+.kp-lap-note-amber {
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-bottom: 14px;
+}
+
+.kp-lap-note-green {
+    background: #F0FDF4;
+    border: 1px solid #DCFCE7;
+}
+
+.kp-lap-note-green strong {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #15803D;
+    line-height: 1.35;
+}
+
+.kp-lap-note-green span {
+    display: block;
+    font-size: 11px;
+    color: #16A34A;
+    margin-top: 2px;
+}
+
+.kp-lap-note-amber {
+    background: #FFFBEB;
+    border: 1px solid #FEF3C7;
+}
+
+.kp-lap-note-amber strong {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #B45309;
+    line-height: 1.35;
+}
+
+.kp-lap-note-amber span {
+    display: block;
+    font-size: 11px;
+    color: #D97706;
+    margin-top: 2px;
+}
+
+.kp-lap-actions {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.kp-lap-btn-pdf {
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: #0F766E;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+}
+
+.kp-lap-btn-pdf:hover {
+    background: #0D5E58;
+}
+
+.kp-lap-btn-excel {
+    height: 34px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+}
+
+.kp-lap-btn-excel:hover {
+    border-color: #0F766E;
+    color: #0F766E;
+    background: #F0FDFA;
+}
+
+.kp-lap-footer-note {
+    margin: 16px 0 0;
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .kp-lap-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .kp-lap-top-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .kp-lap-main-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .kp-lap-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kp-lap-filters,
+    .kp-lap-select,
+    .kp-lap-btn-paket {
+        width: 100%;
+    }
+}
+.kp-lap-doc-card.is-selected {
+    border-color: #0F766E;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.kp-lap-btn-pdf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+@media print {
+    .ks-sidebar,
+    .ks-topbar,
+    .kp-lap-toolbar,
+    .kp-lap-actions {
+        display: none !important;
+    }
+    .kp-lap-main-card,
+    .kp-lap-top-card,
+    .kp-lap-doc-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+}

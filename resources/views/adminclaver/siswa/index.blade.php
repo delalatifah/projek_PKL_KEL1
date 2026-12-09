@@ -62,6 +62,17 @@
         .btn-bulk-delete:hover {
             background: #B91C1C;
         }
+        .class-badge-graduated {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+        }
         @keyframes fadeInBulk {
             from { opacity: 0; transform: translateY(-4px); }
             to   { opacity: 1; transform: translateY(0); }
@@ -79,10 +90,7 @@
         </div>
     @endif
 
-    {{-- ==================== 1. KPI SUMMARY CARDS ==================== --}}
     <section class="siswa-kpi-grid anim-fade-up" style="--delay: 0.05s;">
-
-        {{-- KARTU 1: TOTAL SISWA TERDAFTAR --}}
         <div class="siswa-kpi-card">
             <div class="kpi-header-row">
                 <div class="kpi-mini-icon teal">
@@ -96,7 +104,6 @@
             </div>
         </div>
 
-        {{-- KARTU 2: SISWA LAKI-LAKI --}}
         <div class="siswa-kpi-card">
             <div class="kpi-header-row">
                 <div class="kpi-mini-icon blue">
@@ -110,7 +117,6 @@
             </div>
         </div>
 
-        {{-- KARTU 3: SISWA PEREMPUAN --}}
         <div class="siswa-kpi-card">
             <div class="kpi-header-row">
                 <div class="kpi-mini-icon pink">
@@ -124,7 +130,6 @@
             </div>
         </div>
 
-        {{-- KARTU 4: SISWA BARU --}}
         <div class="siswa-kpi-card">
             <div class="kpi-header-row">
                 <div class="kpi-mini-icon yellow">
@@ -137,16 +142,11 @@
                 <span class="kpi-pill amber">Kelas 1</span>
             </div>
         </div>
-
     </section>
 
-    {{-- ==================== 2. MAIN TABLE CARD ==================== --}}
     <section class="siswa-table-card anim-fade-up" style="--delay: 0.14s;">
-
-        {{-- FILTER & TOOLBAR --}}
         <form method="GET" action="{{ route('adminclaver.siswa.index') }}" class="table-toolbar" id="filterForm">
             <div class="toolbar-left">
-                {{-- SEARCH INPUT --}}
                 <div class="search-box">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input type="text"
@@ -156,7 +156,6 @@
                            autocomplete="off">
                 </div>
 
-                {{-- FILTER KELAS --}}
                 <div class="select-wrapper">
                     <select name="kelas_id" onchange="document.getElementById('filterForm').submit()">
                         <option value="">Semua Kelas</option>
@@ -168,7 +167,6 @@
                     </select>
                 </div>
 
-                {{-- FILTER STATUS --}}
                 <div class="select-wrapper">
                     <select name="status" onchange="document.getElementById('filterForm').submit()">
                         <option value="">Status: Semua</option>
@@ -182,13 +180,11 @@
             </div>
 
             <div class="toolbar-right">
-                {{-- TOMBOL EXPORT --}}
                 <a href="{{ url('/web-claver/admin/export?type=siswa') }}" class="btn-export">
                     <i class="fa-solid fa-download"></i>
                     <span>Export</span>
                 </a>
 
-                {{-- TOMBOL TAMBAH SISWA --}}
                 <a href="{{ route('adminclaver.siswa.create') }}" class="btn-add-siswa">
                     <i class="fa-solid fa-plus"></i>
                     <span>Tambah Siswa</span>
@@ -196,7 +192,6 @@
             </div>
         </form>
 
-        {{-- BAR HAPUS MASSAL (OTOMATIS MUNCUL SAAT ADA CHECKBOX DICENTANG) --}}
         <div class="bulk-action-bar" id="bulkActionBar">
             <div class="bulk-info">
                 <i class="fa-solid fa-circle-check"></i>
@@ -214,14 +209,12 @@
             </div>
         </div>
 
-        {{-- FORM TERSEMBUNYI UNTUK BULK DELETE --}}
         <form id="bulkDeleteForm" method="POST" action="{{ route('adminclaver.siswa.bulk_destroy') }}" hidden>
             @csrf
             @method('DELETE')
             <div id="bulkHiddenInputs"></div>
         </form>
 
-        {{-- RESPONSIVE TABLE --}}
         <div class="table-responsive">
             <table class="claver-table">
                 <thead>
@@ -253,6 +246,10 @@
 
                             $theme = $avatarThemes[$index % count($avatarThemes)];
 
+                            $statusLower = strtolower(trim((string) $item->status));
+                            $isLulus     = $statusLower === 'lulus';
+                            $isNonAktif  = in_array($statusLower, ['keluar', 'meninggal', 'pindah'], true);
+
                             $riwayatAktif = $item->riwayat_kelas?->sortByDesc('id')->first();
                             $namaKelas    = $riwayatAktif?->kelas?->nama_kelas ?? '-';
 
@@ -274,13 +271,11 @@
                                 <input type="checkbox" class="row-check" value="{{ $item->id }}">
                             </td>
 
-                            {{-- NIS / NISN --}}
                             <td>
                                 <div class="nis-primary">{{ $item->nis ?? '-' }}</div>
                                 <div class="nisn-secondary">{{ $item->nisn ?? '-' }}</div>
                             </td>
 
-                            {{-- NAMA LENGKAP + AVATAR INISIAL --}}
                             <td>
                                 <div class="student-identity">
                                     <div class="student-avatar {{ $theme }}">
@@ -293,23 +288,23 @@
                                 </div>
                             </td>
 
-                            {{-- KELAS --}}
                             <td>
-                                <span class="class-badge">{{ $namaKelas }}</span>
+                                @if($isLulus)
+                                    <span class="class-badge-graduated">Lulus (Alumni)</span>
+                                @elseif($isNonAktif)
+                                    <span class="class-badge">-</span>
+                                @else
+                                    <span class="class-badge">{{ $namaKelas }}</span>
+                                @endif
                             </td>
 
-                            {{-- JENIS KELAMIN --}}
                             <td class="text-slate">{{ $jkText }}</td>
-
-                            {{-- NO. TELEPON WALI --}}
                             <td class="text-slate">{{ $noTelp }}</td>
 
-                            {{-- STATUS --}}
                             <td>
                                 <span class="status-badge {{ $statusClass }}">{{ $item->status }}</span>
                             </td>
 
-                            {{-- AKSI --}}
                             <td>
                                 <div class="action-buttons">
                                     <a href="{{ route('adminclaver.siswa.show', $item->id) }}"
@@ -354,7 +349,6 @@
             </table>
         </div>
 
-        {{-- TABLE FOOTER & PAGINATION --}}
         @if($siswa->total() > 0)
             @php
                 $startPage = max(1, $siswa->currentPage() - 1);
@@ -369,14 +363,12 @@
                 </div>
 
                 <div class="pagination-controls">
-                    {{-- PREV --}}
                     @if($siswa->onFirstPage())
                         <span class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i></span>
                     @else
                         <a href="{{ $siswa->previousPageUrl() }}" class="page-btn"><i class="fa-solid fa-chevron-left"></i></a>
                     @endif
 
-                    {{-- PAGE NUMBERS --}}
                     @foreach($pageUrls as $page => $url)
                         <a href="{{ $url }}" class="page-btn {{ $page == $siswa->currentPage() ? 'active' : '' }}">
                             {{ $page }}
@@ -387,7 +379,6 @@
                         <span class="page-dots">...</span>
                     @endif
 
-                    {{-- NEXT --}}
                     @if($siswa->hasMorePages())
                         <a href="{{ $siswa->nextPageUrl() }}" class="page-btn"><i class="fa-solid fa-chevron-right"></i></a>
                     @else
@@ -396,7 +387,6 @@
                 </div>
             </div>
         @endif
-
     </section>
 
 </div>

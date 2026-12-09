@@ -1,0 +1,348 @@
+/* ==========================================================================
+   DASHBOARD KEPALA SEKOLAH — CLAVER
+   ========================================================================== */
+@keyframes kpFadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.ks-kepsek-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.ks-kepsek-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
+    animation: kpFadeUp 0.4s ease both;
+}
+
+.ks-kepsek-kpi-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+    margin-bottom: 6px;
+}
+
+.ks-kepsek-kpi-value {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.2;
+}
+
+.ks-kepsek-kpi-value.teal { color: #0F766E; }
+
+.ks-kepsek-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ks-kepsek-pill.blue      { background: #EFF6FF; color: #1D4ED8; }
+.ks-kepsek-pill.green     { background: #DCFCE7; color: #15803D; }
+.ks-kepsek-pill.soft-teal { background: #F0FDFA; color: #0F766E; }
+
+/* ==========================================================================
+   GRID TENGAH (2 KOLOM)
+   ========================================================================== */
+.ks-kepsek-mid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.ks-kepsek-panel {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
+    animation: kpFadeUp 0.48s ease both;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ks-kepsek-panel-head {
+    margin-bottom: 16px;
+}
+
+.ks-kepsek-panel-head h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.ks-kepsek-panel-head p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #64748B;
+}
+
+/* Rekap Status PTK */
+.ks-kepsek-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.ks-kepsek-status-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+}
+
+.ks-kepsek-status-box span {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748B;
+    margin-bottom: 4px;
+}
+
+.ks-kepsek-status-box strong {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.ks-kepsek-status-box strong.teal  { color: #0F766E; }
+.ks-kepsek-status-box strong.blue  { color: #2563EB; }
+.ks-kepsek-status-box strong.amber { color: #D97706; }
+
+.ks-kepsek-meta-list {
+    border-top: 1px solid #F1F5F9;
+    padding-top: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ks-kepsek-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+}
+
+.ks-kepsek-meta-row span {
+    color: #475569;
+}
+
+.ks-kepsek-meta-row strong {
+    color: #0F172A;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* Dokumen Kepegawaian */
+.ks-kepsek-doc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ks-kepsek-doc-item {
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #FFFFFF;
+}
+
+.ks-kepsek-doc-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 2px;
+}
+
+.ks-kepsek-doc-info span {
+    display: block;
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+.ks-kepsek-btn-pdf {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #F0FDFA;
+    border: 1px solid #99F6E4;
+    color: #0F766E;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+}
+
+.ks-kepsek-btn-pdf:hover {
+    background: #0F766E;
+    color: #FFFFFF;
+}
+
+/* Tombol Bawah Panel */
+.ks-kepsek-btn-outline {
+    display: block;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1px solid #99F6E4;
+    background: #F0FDFA;
+    color: #0F766E;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.ks-kepsek-btn-outline:hover {
+    background: #CCFBF1;
+}
+
+.ks-kepsek-btn-solid {
+    display: block;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 11px;
+    background: #0F766E;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.ks-kepsek-btn-solid:hover {
+    background: #0D5E58;
+}
+
+/* ==========================================================================
+   PANEL MONITORING SEKOLAH
+   ========================================================================== */
+.ks-kepsek-monitor-panel {
+    display: block;
+}
+
+.ks-kepsek-monitor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.ks-kepsek-monitor-head h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.ks-kepsek-monitor-head p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #64748B;
+}
+
+.ks-kepsek-btn-pill {
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.ks-kepsek-btn-pill:hover {
+    border-color: #0F766E;
+    color: #0F766E;
+    background: #F0FDFA;
+}
+
+.ks-kepsek-monitor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.ks-kepsek-monitor-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 15px 16px;
+}
+
+.ks-kepsek-monitor-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.ks-kepsek-monitor-tag.teal  { background: #CCFBF1; color: #0F766E; }
+.ks-kepsek-monitor-tag.blue  { background: #DBEAFE; color: #1D4ED8; }
+.ks-kepsek-monitor-tag.amber { background: #FEF3C7; color: #B45309; }
+
+.ks-kepsek-monitor-val {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.ks-kepsek-monitor-desc {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.ks-kepsek-monitor-foot {
+    display: block;
+    font-size: 11.5px;
+    color: #64748B;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 960px) {
+    .ks-kepsek-kpi-grid,
+    .ks-kepsek-mid-grid,
+    .ks-kepsek-monitor-grid {
+        grid-template-columns: 1fr;
+    }
+}

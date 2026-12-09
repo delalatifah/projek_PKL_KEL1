@@ -132,36 +132,36 @@ Route::middleware(['auth', 'role:kepegawaian,staff_kepegawaian,operator_tu,super
     ->name('kepegawaian.')
     ->controller(KepegawaianController::class)
     ->group(function () {
-        Route::get('/', 'index')->name('dashboard');
-        Route::get('/guru', 'guruIndex')->name('guru.index');
-        Route::get('/tendik', 'tendikIndex')->name('tendik.index');
+        Route::get('/', 'index')->name('dashboard')->middleware('rbac:dashboard,read');
+        Route::get('/guru', 'guruIndex')->name('guru.index')->middleware('rbac:gtk,read');
+        Route::get('/tendik', 'tendikIndex')->name('tendik.index')->middleware('rbac:gtk,read');
 
         // Periode Tugas & SK Semester
-        Route::get('/periode-tugas', 'periodeIndex')->name('periode.index');
-        Route::post('/periode-tugas', 'periodeStore')->name('periode.store');
-        Route::put('/periode-tugas/{id}', 'periodeUpdate')->name('periode.update');
-        Route::patch('/periode-tugas/{id}/aktifkan', 'periodeAktifkan')->name('periode.aktifkan');
+        Route::get('/periode-tugas', 'periodeIndex')->name('periode.index')->middleware('rbac:gtk,read');
+        Route::post('/periode-tugas', 'periodeStore')->name('periode.store')->middleware('rbac:gtk,create');
+        Route::put('/periode-tugas/{id}', 'periodeUpdate')->name('periode.update')->middleware('rbac:gtk,update');
+        Route::patch('/periode-tugas/{id}/aktifkan', 'periodeAktifkan')->name('periode.aktifkan')->middleware('rbac:gtk,update');
 
         // Mutasi & Penugasan PTK
-        Route::get('/mutasi-penugasan', 'mutasiIndex')->name('mutasi.index');
-        Route::post('/mutasi-penugasan', 'mutasiStore')->name('mutasi.store');
-        Route::put('/mutasi-penugasan/{id}', 'mutasiUpdate')->name('mutasi.update');
-        Route::patch('/mutasi-penugasan/{id}/sahkan', 'mutasiSahkan')->name('mutasi.sahkan');
-        Route::delete('/mutasi-penugasan/{id}', 'mutasiDestroy')->name('mutasi.destroy');
+        Route::get('/mutasi-penugasan', 'mutasiIndex')->name('mutasi.index')->middleware('rbac:gtk,read');
+        Route::post('/mutasi-penugasan', 'mutasiStore')->name('mutasi.store')->middleware('rbac:gtk,create');
+        Route::put('/mutasi-penugasan/{id}', 'mutasiUpdate')->name('mutasi.update')->middleware('rbac:gtk,update');
+        Route::patch('/mutasi-penugasan/{id}/sahkan', 'mutasiSahkan')->name('mutasi.sahkan')->middleware('rbac:gtk,update');
+        Route::delete('/mutasi-penugasan/{id}', 'mutasiDestroy')->name('mutasi.destroy')->middleware('rbac:gtk,delete');
 
         // Riwayat Kepegawaian & Jejak Karir PTK
-        Route::get('/riwayat-kepegawaian', 'riwayatIndex')->name('riwayat.index');
-        Route::post('/riwayat-kepegawaian', 'riwayatStore')->name('riwayat.store');
+        Route::get('/riwayat-kepegawaian', 'riwayatIndex')->name('riwayat.index')->middleware('rbac:gtk,read');
+        Route::post('/riwayat-kepegawaian', 'riwayatStore')->name('riwayat.store')->middleware('rbac:gtk,create');
 
         // Laporan & Rekapitulasi Kepegawaian
-        Route::get('/laporan-kepegawaian', 'laporanIndex')->name('laporan.index');
-        Route::get('/laporan-kepegawaian/export/{jenis}', 'laporanExport')->name('laporan.export');
+        Route::get('/laporan-kepegawaian', 'laporanIndex')->name('laporan.index')->middleware('rbac:gtk,read');
+        Route::get('/laporan-kepegawaian/export/{jenis}', 'laporanExport')->name('laporan.export')->middleware('rbac:gtk,export');
 
         // Import & Export Data Master PTK
-        Route::get('/import-export-excel', 'excelIndex')->name('excel.index');
-        Route::post('/import-export-excel/import', 'excelImport')->name('excel.import');
-        Route::get('/import-export-excel/template/{jenis}', 'excelTemplate')->name('excel.template');
-        Route::get('/import-export-excel/export/{jenis}', 'excelExport')->name('excel.export');
+        Route::get('/import-export-excel', 'excelIndex')->name('excel.index')->middleware('rbac:gtk,read');
+        Route::post('/import-export-excel/import', 'excelImport')->name('excel.import')->middleware('rbac:gtk,create');
+        Route::get('/import-export-excel/template/{jenis}', 'excelTemplate')->name('excel.template')->middleware('rbac:gtk,read');
+        Route::get('/import-export-excel/export/{jenis}', 'excelExport')->name('excel.export')->middleware('rbac:gtk,export');
     });
 
 
@@ -173,17 +173,107 @@ Route::middleware(['auth', 'role:kesiswaan,admin_claver,admin'])
     ->name('kesiswaan.')
     ->controller(KesiswaanController::class)
     ->group(function () {
-        Route::get('/', 'index')->name('dashboard');
+        Route::get('/', 'index')->name('dashboard')->middleware('rbac:dashboard,read');
+
+        // Bantuan Kesiswaan (Kirim ke Email Support)
+        Route::post('/bantuan/kirim', 'kirimBantuan')->name('bantuan.kirim')->middleware('rbac:dashboard,read');
+
+        // Data Master & Rombel (Formulir F-PD)
+        Route::get('/siswa', 'siswaIndex')->name('siswa.index')->middleware('rbac:siswa,read');
+        Route::get('/siswa/create', 'siswaCreate')->name('siswa.create')->middleware('rbac:siswa,create');
+        Route::post('/siswa', 'siswaStore')->name('siswa.store')->middleware('rbac:siswa,create');
+        Route::get('/siswa/{id}', 'siswaShow')->name('siswa.show')->middleware('rbac:siswa,read');
+        Route::get('/siswa/{id}/edit', 'siswaEdit')->name('siswa.edit')->middleware('rbac:siswa,update');
+        Route::put('/siswa/{id}', 'siswaUpdate')->name('siswa.update')->middleware('rbac:siswa,update');
+        Route::delete('/siswa/{id}', 'siswaDestroy')->name('siswa.destroy')->middleware('rbac:siswa,delete');
+
+        // Data Kelas / Rombel (CRUD + Kelola Anggota Rombel)
+        Route::prefix('kelas')->name('kelas.')->group(function () {
+            Route::get('/', 'kelasIndex')->name('index')->middleware('rbac:kelas,read');
+            Route::get('/create', 'kelasCreate')->name('create')->middleware('rbac:kelas,create');
+            Route::post('/', 'kelasStore')->name('store')->middleware('rbac:kelas,create');
+            Route::get('/{id}', 'kelasShow')->name('show')->middleware('rbac:kelas,read');
+            Route::get('/{id}/edit', 'kelasEdit')->name('edit')->middleware('rbac:kelas,update');
+            Route::put('/{id}', 'kelasUpdate')->name('update')->middleware('rbac:kelas,update');
+            Route::delete('/{id}', 'kelasDestroy')->name('destroy')->middleware('rbac:kelas,delete');
+            Route::post('/{id}/anggota', 'kelasAnggotaStore')->name('anggota.store')->middleware('rbac:kelas,update');
+            Route::delete('/{id}/anggota/{riwayatId}', 'kelasAnggotaDestroy')->name('anggota.destroy')->middleware('rbac:kelas,update');
+        });
+
+        // Tahun Ajaran & Semester SD (Terintegrasi Admin & Kepegawaian)
+        Route::prefix('tahun-ajaran')->name('tahun_ajaran.')->group(function () {
+            Route::get('/', 'tahunAjaranIndex')->name('index')->middleware('rbac:tahun_ajaran,read');
+            Route::get('/create', 'tahunAjaranCreate')->name('create')->middleware('rbac:tahun_ajaran,create');
+            Route::post('/', 'tahunAjaranStore')->name('store')->middleware('rbac:tahun_ajaran,create');
+            Route::get('/pengaturan-semester', 'tahunAjaranPengaturan')->name('pengaturan')->middleware('rbac:tahun_ajaran,update');
+            Route::post('/pengaturan-semester', 'tahunAjaranPengaturanUpdate')->name('pengaturan.update')->middleware('rbac:tahun_ajaran,update');
+            Route::get('/{id}/edit', 'tahunAjaranEdit')->name('edit')->middleware('rbac:tahun_ajaran,update');
+            Route::put('/{id}', 'tahunAjaranUpdate')->name('update')->middleware('rbac:tahun_ajaran,update');
+            Route::patch('/{id}/aktifkan', 'tahunAjaranAktifkan')->name('aktifkan')->middleware('rbac:tahun_ajaran,update');
+            Route::get('/{id}/arsip', 'tahunAjaranArsip')->name('arsip')->middleware('rbac:tahun_ajaran,read');
+        });
+
+        // Pergerakan & Riwayat
+        Route::prefix('kenaikan-kelas')->name('kenaikan_kelas.')->group(function () {
+            Route::get('/', 'kenaikanKelasIndex')->name('index')->middleware('rbac:kenaikan,read');
+            Route::post('/proses', 'kenaikanKelasProses')->name('proses')->middleware('rbac:kenaikan,update');
+        });
+
+        Route::prefix('mutasi-siswa')->name('mutasi.')->group(function () {
+            Route::get('/', 'mutasiIndex')->name('index')->middleware('rbac:siswa,read');
+            Route::get('/create', 'mutasiCreate')->name('create')->middleware('rbac:siswa,create');
+            Route::post('/', 'mutasiStore')->name('store')->middleware('rbac:siswa,create');
+            Route::get('/{id}', 'mutasiShow')->name('show')->middleware('rbac:siswa,read');
+            Route::get('/{id}/surat', 'mutasiSurat')->name('surat')->middleware('rbac:siswa,read');
+        });
+
+        Route::prefix('kelulusan-alumni')->name('kelulusan.')->group(function () {
+            Route::get('/', 'kelulusanIndex')->name('index')->middleware('rbac:kenaikan,read');
+            Route::get('/proses', 'kelulusanProsesForm')->name('proses')->middleware('rbac:kenaikan,update');
+            Route::post('/proses', 'kelulusanProsesStore')->name('proses.store')->middleware('rbac:kenaikan,update');
+            Route::get('/{id}', 'kelulusanShow')->name('show')->middleware('rbac:kenaikan,read');
+            Route::put('/{id}', 'kelulusanUpdate')->name('update')->middleware('rbac:kenaikan,update');
+            Route::get('/{id}/dokumen', 'kelulusanDokumen')->name('dokumen')->middleware('rbac:kenaikan,export');
+        });
+
+        // Arsip dan Riwayat Siswa (Retensi & Auto-Purge 5 Tahun)
+        Route::prefix('riwayat-siswa')->name('riwayat.')->group(function () {
+            Route::get('/', 'riwayatIndex')->name('index')->middleware('rbac:siswa,read');
+            Route::post('/retensi', 'riwayatRetensiUpdate')->name('retensi.update')->middleware('rbac:siswa,update');
+            Route::get('/backup-semua', 'riwayatBackupSemua')->name('backup.semua')->middleware('rbac:siswa,export');
+            Route::get('/{tahun}', 'riwayatShow')->name('show')->middleware('rbac:siswa,read');
+            Route::get('/{tahun}/excel', 'riwayatExportExcel')->name('excel')->middleware('rbac:siswa,export');
+            Route::post('/{tahun}/backup', 'riwayatBackupTahun')->name('backup')->middleware('rbac:siswa,export');
+            Route::post('/{tahun}/hapus-sekarang', 'riwayatHapusSekarang')->name('hapus_sekarang')->middleware('rbac:siswa,delete');
+            Route::delete('/{tahun}/hapus-permanen', 'riwayatHapusPermanen')->name('hapus_permanen')->middleware('rbac:siswa,delete');
+        });
+
+        // Laporan & Statistik Kesiswaan
+        Route::prefix('laporan-kesiswaan')->name('laporan.')->group(function () {
+            Route::get('/', 'laporanIndex')->name('index')->middleware('rbac:siswa,read');
+            Route::get('/paket-lpb', 'laporanPaketLpb')->name('paket_lpb')->middleware('rbac:siswa,export');
+            Route::get('/{jenis}/pdf', 'laporanPdf')->name('pdf')->middleware('rbac:siswa,export');
+            Route::get('/{jenis}/excel', 'laporanExcel')->name('excel')->middleware('rbac:siswa,export');
+        });
+
+        // Import & Export Data Master Siswa via Template Excel
+        Route::get('/import-export-excel', 'excelIndex')->name('excel.index')->middleware('rbac:siswa,read');
+        Route::get('/import-export-excel/template', 'excelTemplate')->name('excel.template')->middleware('rbac:siswa,read');
+        Route::get('/import-export-excel/export', 'excelExport')->name('excel.export')->middleware('rbac:siswa,export');
+        Route::post('/import-export-excel/import', 'excelImport')->name('excel.import')->middleware('rbac:siswa,create');
+        Route::get('/import-export-excel/log/{id}', 'excelLogDownload')->name('excel.log')->middleware('rbac:siswa,read');
     });
 
 
-// ==========================================
-// 4. KEPALA SEKOLAH (kepsek, kepala_sekolah, admin_claver, admin)
-// ==========================================
 Route::middleware(['auth', 'role:kepsek,kepala_sekolah,admin_claver,admin'])
     ->prefix('web-claver/kepsek')
     ->name('kepsek.')
     ->controller(KepsekController::class)
     ->group(function () {
-        Route::get('/', 'index')->name('dashboard');
+        Route::get('/', 'index')->name('dashboard')->middleware('rbac:dashboard,read');
+        Route::get('/rekap-ptk', 'rekapPtk')->name('rekap_ptk')->middleware('rbac:gtk,read');
+        Route::get('/rekap-ptk/{id}', 'rekapPtkShow')->name('rekap_ptk.show')->middleware('rbac:gtk,read');
+        Route::get('/laporan-kepegawaian', 'laporan')->name('laporan')->middleware('rbac:gtk,read');
+        Route::get('/monitoring-sekolah', 'monitoring')->name('monitoring')->middleware('rbac:dashboard,read');
+        Route::get('/monitoring-sekolah/tingkat/{tingkat}', 'monitoringShow')->name('monitoring.show')->middleware('rbac:dashboard,read');
     });

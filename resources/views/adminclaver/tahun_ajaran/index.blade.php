@@ -2,10 +2,211 @@
 
 @section('title', 'Tahun Ajaran & Kalender Akademik')
 @section('page_title', 'Tahun Ajaran & Kalender Akademik')
-@section('page_subtitle', 'Konfigurasi periode semester aktif, progres pekan efektif, dan arsip tahun pelajaran')
+@section('page_subtitle', 'Tetapkan tahun pelajaran aktif, rentang kalender akademik, dan sinkronisasi lintas modul')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/claver/tahun_ajaran/tahun_ajaran_index.css') }}">
+    <style>
+        .ta-sync-banner {
+            background: #F0FDFA;
+            border: 1px solid #99F6E4;
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .ta-sync-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #0F766E;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ta-sync-title {
+            margin: 0 0 4px;
+            font-size: 20px;
+            font-weight: 800;
+            color: #0F172A;
+        }
+        .ta-sync-sub {
+            margin: 0 0 6px;
+            font-size: 13px;
+            color: #334155;
+        }
+        .ta-sync-meta {
+            margin: 0;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #0F766E;
+        }
+        .ta-sync-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 190px;
+        }
+        .ta-btn-teal {
+            background: #0F766E;
+            color: #FFFFFF;
+            border: 1px solid #0F766E;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .ta-btn-teal:hover {
+            background: #115E59;
+            color: #FFFFFF;
+        }
+        .ta-btn-light {
+            background: #FFFFFF;
+            color: #0F766E;
+            border: 1px solid #CBD5E1;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .ta-btn-light:hover {
+            background: #F8FAFC;
+        }
+        .ta-list-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+        }
+        .ta-list-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .ta-list-head h2 {
+            margin: 0 0 2px;
+            font-size: 16px;
+            font-weight: 800;
+            color: #0F172A;
+        }
+        .ta-list-head p {
+            margin: 0;
+            font-size: 12.5px;
+            color: #64748B;
+        }
+        .ta-search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .ta-search-input {
+            padding: 8px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 13px;
+            min-width: 210px;
+            color: #0F172A;
+        }
+        .ta-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        .ta-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .ta-table th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #64748B;
+            padding: 10px 12px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .ta-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #F1F5F9;
+            vertical-align: middle;
+            color: #1E293B;
+        }
+        .ta-badge-aktif {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #DCFCE7;
+            color: #15803D;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .ta-badge-terjadwal {
+            display: inline-flex;
+            align-items: center;
+            background: #FEF3C7;
+            color: #B45309;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .ta-badge-selesai {
+            display: inline-flex;
+            align-items: center;
+            background: #F1F5F9;
+            color: #475569;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .ta-note-amber {
+            margin-top: 14px;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            color: #92400E;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .ta-bottom-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 900px) {
+            .ta-bottom-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 @endpush
 
 @section('content')
@@ -37,212 +238,221 @@
         </div>
     @endif
 
-    {{-- ==================== 1. HERO ACTIVE PERIOD BANNER ==================== --}}
-    <section class="ta-hero-banner anim-fade-up" style="--delay: 0.04s;">
-        <div class="hero-left">
-            <div class="active-period-pill">
+    @php
+        $tglMulaiAktif   = $taAktif?->tanggal_mulai ? \Carbon\Carbon::parse($taAktif->tanggal_mulai)->translatedFormat('d M Y') : '28 Jul 2026';
+        $tglSelesaiAktif = $taAktif?->tanggal_selesai ? \Carbon\Carbon::parse($taAktif->tanggal_selesai)->translatedFormat('d M Y') : '26 Jul 2027';
+        $jumlahGtkAktif  = \Illuminate\Support\Facades\Schema::hasTable('guru') ? \Illuminate\Support\Facades\DB::table('guru')->count() : 0;
+    @endphp
+
+    {{-- 1. BANNER TAHUN AJARAN AKTIF (SELARAS DENGAN KESISWAAN) --}}
+    <section class="ta-sync-banner">
+        <div>
+            <div class="ta-sync-eyebrow">
                 <span class="dot-pulse"></span>
-                <span>PERIODE AKTIF</span>
+                <span>TAHUN AJARAN AKTIF SAAT INI</span>
             </div>
 
-            <h1>
-                Tahun Ajaran {{ $taAktif->tahun ?? '2026/2027' }} — Semester {{ $taAktif->semester ?? 'Ganjil' }}
+            <h1 class="ta-sync-title">
+                Tahun Pelajaran {{ $taAktif->tahun ?? '2026/2027' }} — Semester {{ $taAktif->semester ?? 'Ganjil' }}
             </h1>
 
-            <p class="hero-meta">
-                Masa Pembelajaran:
-                {{ $taAktif?->tanggal_mulai ? \Carbon\Carbon::parse($taAktif->tanggal_mulai)->translatedFormat('d F Y') : '13 Juli 2026' }}
-                s.d.
-                {{ $taAktif?->tanggal_selesai ? \Carbon\Carbon::parse($taAktif->tanggal_selesai)->translatedFormat('d F Y') : '19 Desember 2026' }}
-                • Kepala Sekolah: {{ $kepalaSekolah ?? 'Rani Noviawati' }}
+            <p class="ta-sync-sub">
+                Periode Efektif: <strong>{{ $tglMulaiAktif }} – {{ $tglSelesaiAktif }}</strong> • Kurikulum Merdeka (Fase A, B, C) • Kepala Sekolah: {{ $kepalaSekolah ?? 'Rani Noviawati' }}
             </p>
 
-            {{-- PROGRES KALENDER SEMESTER --}}
-            <div class="hero-progress-wrap">
-                <div class="progress-text-row">
-                    <span>Progres Kalender Semester: Pekan ke-{{ $pekanBerjalan ?? 1 }} dari {{ $totalPekan ?? 23 }} Pekan Efektif</span>
-                    <strong>{{ $persenPekan ?? 0 }}%</strong>
+            <p class="ta-sync-meta">
+                Terhubung dengan {{ $totalRombelAktif ?? 6 }} Rombongan Belajar SD, {{ number_format($totalSiswaAktif ?? 0, 0, ',', '.') }} Peserta Didik Aktif, dan {{ $jumlahGtkAktif }} GTK (Kesiswaan, Kepegawaian &amp; Admin)
+            </p>
+
+            <div style="margin-top:12px; max-width:520px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; color:#0F766E; font-weight:600; margin-bottom:4px;">
+                    <span>Progres Kalender: Pekan ke-{{ $pekanBerjalan ?? 1 }} dari {{ $totalPekan ?? 23 }} Pekan Efektif</span>
+                    <span>{{ $persenPekan ?? 0 }}%</span>
                 </div>
-                <div class="hero-progress-track">
-                    <div class="hero-progress-fill" style="width: {{ $persenPekan ?? 0 }}%;"></div>
+                <div style="height:6px; background:#CCFBF1; border-radius:999px; overflow:hidden;">
+                    <div style="height:100%; width:{{ $persenPekan ?? 0 }}%; background:#0F766E; border-radius:999px;"></div>
                 </div>
             </div>
         </div>
 
-        <div class="hero-right-actions">
-            <a href="{{ route('adminclaver.tahun_ajaran.create') }}" class="btn-ta-white">
+        <div class="ta-sync-actions">
+            <a href="{{ route('adminclaver.tahun_ajaran.create') }}" class="ta-btn-teal">
                 <i class="fa-solid fa-plus"></i>
-                <span>Tahun Ajaran Baru</span>
+                <span>Buat Tahun Ajaran Baru</span>
             </a>
 
             @if($taAktif)
-                <a href="{{ route('adminclaver.tahun_ajaran.pengaturan') }}" class="btn-ta-outline">
-                    Pengaturan Semester
+                <a href="{{ route('adminclaver.tahun_ajaran.pengaturan') }}" class="ta-btn-light">
+                    Ubah Pengaturan Semester
                 </a>
             @endif
         </div>
     </section>
 
-    {{-- ==================== 2. WORKSPACE 2 KOLOM ==================== --}}
-    <div class="ta-workspace">
-
-        {{-- KOLOM KIRI: DAFTAR PERIODE TAHUN PELAJARAN --}}
-        <div class="ta-left-column">
-            <div class="section-bar anim-fade-up" style="--delay: 0.08s;">
-                <h2>Daftar Periode Tahun Pelajaran</h2>
-                <span>{{ $tahunAjaran->count() }} Periode Tersimpan</span>
+    {{-- 2. DAFTAR TAHUN PELAJARAN & RIWAYAT SEMESTER --}}
+    <section class="ta-list-card">
+        <div class="ta-list-head">
+            <div>
+                <h2>Daftar Tahun Pelajaran &amp; Riwayat Semester SD</h2>
+                <p>Hanya satu semester yang dapat berstatus Aktif. Perubahan di sini otomatis tersinkron ke modul Kesiswaan.</p>
             </div>
 
-            <div class="period-cards-list">
-                @forelse($tahunAjaran as $index => $ta)
-                    @php
-                        $shortYear  = preg_replace('/20(\d{2})\/20(\d{2})/', '$1/$2', $ta->tahun);
-                        $isAktif    = (bool) $ta->is_aktif;
-                        $isUpcoming = !$isAktif && $ta->tanggal_mulai && \Carbon\Carbon::parse($ta->tanggal_mulai)->isFuture();
-
-                        $cardState  = $isAktif ? 'active' : ($isUpcoming ? 'upcoming' : 'finished');
-
-                        $tglMulai   = $ta->tanggal_mulai ? \Carbon\Carbon::parse($ta->tanggal_mulai)->translatedFormat('d F Y') : '-';
-                        $tglSelesai = $ta->tanggal_selesai ? \Carbon\Carbon::parse($ta->tanggal_selesai)->translatedFormat('d F Y') : '-';
-                    @endphp
-
-                    <article class="period-card {{ $cardState }} anim-fade-up" style="--delay: {{ 0.12 + ($index * 0.05) }}s;">
-                        <div class="pc-top">
-                            <div class="pc-left">
-                                <div class="year-box {{ $cardState }}">
-                                    <strong>{{ $shortYear }}</strong>
-                                    <span>{{ strtoupper($ta->semester) }}</span>
-                                </div>
-
-                                <div class="pc-title-box">
-                                    <div class="title-and-badge">
-                                        <h3>Tahun Ajaran {{ $ta->tahun }} — Semester {{ $ta->semester }}</h3>
-
-                                        @if($isAktif)
-                                            <span class="state-pill active">Sedang Aktif</span>
-                                        @elseif($isUpcoming)
-                                            <span class="state-pill upcoming">Akan Datang</span>
-                                        @else
-                                            <span class="state-pill finished">Selesai</span>
-                                        @endif
-                                    </div>
-
-                                    <p>
-                                        {{ $tglMulai }} – {{ $tglSelesai }} •
-                                        {{ $isAktif ? 'Kurikulum Merdeka' : ($isUpcoming ? 'Persiapan Jadwal & Rombel' : 'Arsip Semester ' . $ta->semester) }}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pc-footer">
-                            <div class="pc-metrics">
-                                @if($isAktif)
-                                    <span>Siswa Aktif: <strong>{{ number_format($ta->jumlah_siswa ?: $totalSiswaAktif, 0, ',', '.') }}</strong></span>
-                                    <span>Rombel: <strong>{{ $ta->jumlah_rombel ?: $totalRombelAktif }} Kelas</strong></span>
-                                    <span>Pembagian Rapor: <strong class="text-teal">{{ $tglSelesai }}</strong></span>
-                                @elseif($isUpcoming)
-                                    <span>Estimasi Siswa: <strong>{{ number_format($totalSiswaAktif, 0, ',', '.') }}</strong></span>
-                                    <span>Rombel: <strong>{{ $ta->jumlah_rombel ?: $totalRombelAktif }} Kelas</strong></span>
-                                    <span>Status: <strong class="text-amber">Siap Diaktifkan</strong></span>
-                                @else
-                                    <span>Total Siswa: <strong>{{ number_format($ta->jumlah_siswa ?: $totalSiswaAktif, 0, ',', '.') }}</strong></span>
-                                    <span>Rombel: <strong>{{ $ta->jumlah_rombel ?: $totalRombelAktif }} Kelas</strong></span>
-                                    <span>Arsip Nilai: <strong>Terkunci</strong></span>
-                                @endif
-                            </div>
-
-                            <div class="pc-action" style="display:flex; align-items:center; gap:8px;">
-                                @if($isAktif)
-                                    <a href="{{ route('adminclaver.tahun_ajaran.edit', $ta->id) }}" class="btn-pc teal">
-                                        Kelola
-                                    </a>
-                                @elseif($isUpcoming)
-                                    <form method="POST" action="{{ route('adminclaver.tahun_ajaran.aktifkan', $ta->id) }}" style="margin:0;">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit" class="btn-pc amber"
-                                                onclick="return confirm('Aktifkan Tahun Ajaran {{ $ta->tahun }} Semester {{ $ta->semester }}?')">
-                                            Aktifkan
-                                        </button>
-                                    </form>
-                                    <a href="{{ route('adminclaver.tahun_ajaran.edit', $ta->id) }}" class="btn-pc neutral">
-                                        Edit
-                                    </a>
-                                @else
-                                    <a href="{{ route('adminclaver.tahun_ajaran.edit', $ta->id) }}" class="btn-pc neutral">
-                                        Lihat Arsip
-                                    </a>
-                                @endif
-                            </div>
-                        </div>
-                    </article>
-                @empty
-                    <div class="ta-empty-card">
-                        <i class="fa-regular fa-calendar-xmark"></i>
-                        <p>Belum ada data Tahun Ajaran yang tersimpan.</p>
-                        <a href="{{ route('adminclaver.tahun_ajaran.create') }}" class="btn-pc teal">
-                            + Tambah Tahun Ajaran
-                        </a>
-                    </div>
-                @endforelse
+            <div class="ta-search-box">
+                <input type="text" id="taSearchInput" class="ta-search-input" placeholder="Cari tahun pelajaran..." onkeyup="filterTaTable()">
+                <button type="button" class="ta-btn-light" onclick="resetTaTable()">Reset</button>
             </div>
         </div>
 
-        {{-- KOLOM KANAN: AGENDA AKADEMIK TERDEKAT --}}
-        <aside class="ta-right-column anim-fade-up" style="--delay: 0.16s;">
-
-            <div class="side-card">
-                <div class="side-card-head">
-                    <h3>Agenda Akademik Terdekat</h3>
-                    <p>Jadwal evaluasi & akhir semester aktif</p>
-                </div>
-
-                <div class="agenda-list">
-                    @foreach($agendaList as $ag)
+        <div class="ta-table-wrap">
+            <table class="ta-table" id="taDaftarTable">
+                <thead>
+                    <tr>
+                        <th>TAHUN PELAJARAN</th>
+                        <th>SEMESTER</th>
+                        <th>RENTANG TANGGAL</th>
+                        <th>DATA TERKAIT</th>
+                        <th>STATUS</th>
+                        <th style="text-align:right;">AKSI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($tahunAjaran as $ta)
                         @php
-                            $tglAg = \Carbon\Carbon::parse($ag['tanggal']);
-                            $tema  = $ag['tema'] ?? 'teal';
+                            $isAktif    = (bool) $ta->is_aktif;
+                            $isUpcoming = !$isAktif && $ta->tanggal_mulai && \Carbon\Carbon::parse($ta->tanggal_mulai)->isFuture();
+                            $tglMulai   = $ta->tanggal_mulai ? \Carbon\Carbon::parse($ta->tanggal_mulai)->translatedFormat('d M Y') : '-';
+                            $tglSelesai = $ta->tanggal_selesai ? \Carbon\Carbon::parse($ta->tanggal_selesai)->translatedFormat('d M Y') : '-';
+                            $jmlSiswa   = $ta->jumlah_siswa ?: ($totalSiswaAktif ?? 0);
+                            $jmlRombel  = $ta->jumlah_rombel ?: ($totalRombelAktif ?? 0);
+                            $semNum     = strtolower((string) $ta->semester) === 'genap' ? '2' : '1';
                         @endphp
-                        <div class="agenda-item {{ $tema }}" style="position:relative; padding-right:28px;">
-                            <div class="date-badge {{ $tema }}">
-                                <strong>{{ $tglAg->format('d') }}</strong>
-                                <span>{{ strtoupper($tglAg->translatedFormat('M')) }}</span>
-                            </div>
-                            <div class="agenda-text">
-                                <h4>{{ $ag['judul'] }}</h4>
-                                <p>{{ $ag['keterangan'] }}</p>
-                            </div>
-
-                            <form method="POST"
-                                  action="{{ route('adminclaver.tahun_ajaran.agenda.destroy', $ag['id']) }}"
-                                  style="position:absolute; top:10px; right:10px; margin:0;"
-                                  onsubmit="return confirm('Hapus agenda {{ $ag['judul'] }}?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" title="Hapus Agenda" style="border:none; background:none; color:#94A3B8; cursor:pointer; font-size:13px; padding:2px 4px;">
-                                    <i class="fa-solid fa-xmark"></i>
-                                </button>
-                            </form>
-                        </div>
-                    @endforeach
-                </div>
-
-                <button type="button"
-                        class="btn-add-agenda"
-                        id="openAgendaModalBtn"
-                        style="width:100%; cursor:pointer;">
-                    + Tambah Agenda Kalender
+                        <tr class="ta-row" data-search="{{ strtolower($ta->tahun . ' ' . $ta->semester) }}">
+                            <td>
+                                <strong style="color:#0F172A; font-size:13.5px;">TA {{ $ta->tahun }}</strong><br>
+                                <span style="font-size:11.5px; color:#64748B;">Semester {{ $ta->semester }}</span>
+                            </td>
+                            <td style="font-weight:600;">
+                                {{ $ta->semester }} ({{ $semNum }})
+                            </td>
+                            <td>
+                                {{ $tglMulai }} – {{ $tglSelesai }}
+                            </td>
+                            <td style="font-weight:600; color:#334155;">
+                                {{ $jmlRombel }} Rombel • {{ number_format($jmlSiswa, 0, ',', '.') }} Siswa
+                            </td>
+                            <td>
+                                @if($isAktif)
+                                    <span class="ta-badge-aktif">Aktif &#10003;</span>
+                                @elseif($isUpcoming)
+                                    <span class="ta-badge-terjadwal">Terjadwal</span>
+                                @else
+                                    <span class="ta-badge-selesai">Selesai / Arsip</span>
+                                @endif
+                            </td>
+                           <td style="text-align:right;">
+    <div style="display:inline-flex; align-items:center; gap:8px;">
+        @if(!$isAktif)
+            {{-- Jika belum aktif: Hanya tampilkan tombol Aktifkan saja --}}
+            <form method="POST" action="{{ route('adminclaver.tahun_ajaran.aktifkan', $ta->id) }}" style="margin:0;">
+                @csrf
+                @method('PATCH')
+                <button type="submit"
+                        class="ta-btn-teal"
+                        style="padding:6px 12px; font-size:12px;"
+                        onclick="return confirm('Aktifkan Tahun Ajaran {{ $ta->tahun }} Semester {{ $ta->semester }}?')">
+                    Aktifkan
                 </button>
+            </form>
+        @else
+            {{-- Jika sedang aktif: Tampilkan tombol Edit • Kelola --}}
+            <a href="{{ route('adminclaver.tahun_ajaran.edit', $ta->id) }}"
+               style="color:#0F766E; font-weight:700; font-size:12.5px; text-decoration:none;">
+                Edit • Kelola
+            </a>
+        @endif
+    </div>
+</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" style="text-align:center; padding:28px; color:#64748B;">
+                                Belum ada data Tahun Ajaran yang tersimpan. Klik <strong>Buat Tahun Ajaran Baru</strong> untuk menambahkan.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div class="ta-note-amber">
+            <strong>Catatan Pengelolaan Tahun Ajaran Baru:</strong> Saat beralih dari Semester Genap ke Tahun Ajaran baru (misal TA 2027/2028 Ganjil), pastikan proses Kelulusan Kelas 6 dan Kenaikan Kelas 1–5 telah dijalankan pada modul Kesiswaan agar perpindahan rombel siswa tercatat rapi.
+        </div>
+    </section>
+
+    {{-- 3. RINGKASAN & AGENDA AKADEMIK TERDEKAT --}}
+    <div class="ta-bottom-grid">
+        <section class="ta-list-card" style="margin-bottom:0;">
+            <div class="ta-list-head" style="margin-bottom:10px;">
+                <div>
+                    <h2>Integrasi Data Lintas Modul</h2>
+                    <p>Sumber data tunggal Tahun Ajaran untuk Admin, Kesiswaan, dan Kepegawaian</p>
+                </div>
+            </div>
+            <ul style="margin:0; padding-left:18px; color:#334155; font-size:13px; line-height:1.7;">
+                <li><strong>Modul Kesiswaan:</strong> Membaca tahun ajaran aktif secara otomatis untuk rekap rombel, kenaikan kelas, mutasi, dan laporan bulanan.</li>
+                <li><strong>Modul Kepegawaian:</strong> Menyelaraskan periode tugas wali kelas dan kalender semester berjalan.</li>
+                <li><strong>Penguncian Semester Lama:</strong> Semester sebelumnya tetap tersimpan sebagai arsip saat periode baru diaktifkan.</li>
+            </ul>
+        </section>
+
+        <aside class="side-card" style="margin:0;">
+            <div class="side-card-head">
+                <h3>Agenda Akademik Terdekat</h3>
+                <p>Jadwal evaluasi &amp; akhir semester aktif</p>
             </div>
 
-        </aside>
+            <div class="agenda-list">
+                @foreach($agendaList as $ag)
+                    @php
+                        $tglAg = \Carbon\Carbon::parse($ag['tanggal']);
+                        $tema  = $ag['tema'] ?? 'teal';
+                    @endphp
+                    <div class="agenda-item {{ $tema }}" style="position:relative; padding-right:28px;">
+                        <div class="date-badge {{ $tema }}">
+                            <strong>{{ $tglAg->format('d') }}</strong>
+                            <span>{{ strtoupper($tglAg->translatedFormat('M')) }}</span>
+                        </div>
+                        <div class="agenda-text">
+                            <h4>{{ $ag['judul'] }}</h4>
+                            <p>{{ $ag['keterangan'] }}</p>
+                        </div>
 
+                        <form method="POST"
+                              action="{{ route('adminclaver.tahun_ajaran.agenda.destroy', $ag['id']) }}"
+                              style="position:absolute; top:10px; right:10px; margin:0;"
+                              onsubmit="return confirm('Hapus agenda {{ $ag['judul'] }}?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" title="Hapus Agenda" style="border:none; background:none; color:#94A3B8; cursor:pointer; font-size:13px; padding:2px 4px;">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </form>
+                    </div>
+                @endforeach
+            </div>
+
+            <button type="button"
+                    class="btn-add-agenda"
+                    id="openAgendaModalBtn"
+                    style="width:100%; cursor:pointer;">
+                + Tambah Agenda Kalender
+            </button>
+        </aside>
     </div>
 
 </div>
 
-{{-- ==================== MODAL TAMBAH AGENDA KALENDER ==================== --}}
+{{-- MODAL TAMBAH AGENDA KALENDER --}}
 <div id="agendaModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.52); backdrop-filter:blur(2px); z-index:9999; align-items:center; justify-content:center; padding:16px;">
     <div style="background:#ffffff; width:100%; max-width:450px; border-radius:16px; box-shadow:0 20px 45px rgba(15,23,42,0.18); overflow:hidden;">
         <div style="padding:18px 22px; border-bottom:1px solid #E2E8F0; display:flex; align-items:center; justify-content:space-between;">
@@ -281,9 +491,9 @@
                             Kategori Warna
                         </label>
                         <select name="tema" style="width:100%; padding:10px 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13.5px; background:#fff;">
-                            <option value="teal">Hijau / Teal (Ujian & PAS)</option>
-                            <option value="blue">Biru (Input Nilai & Rapat)</option>
-                            <option value="amber">Kuning / Amber (Rapor & Libur)</option>
+                            <option value="teal">Hijau / Teal (Ujian &amp; PAS)</option>
+                            <option value="blue">Biru (Input Nilai &amp; Rapat)</option>
+                            <option value="amber">Kuning / Amber (Rapor &amp; Libur)</option>
                         </select>
                     </div>
                 </div>
@@ -294,7 +504,7 @@
                     </label>
                     <input type="text"
                            name="keterangan"
-                           placeholder="Contoh: Seluruh Guru & Wali Kelas • Pukul 08.00 WIB"
+                           placeholder="Contoh: Seluruh Guru &amp; Wali Kelas • Pukul 08.00 WIB"
                            style="width:100%; padding:10px 12px; border:1px solid #CBD5E1; border-radius:10px; font-size:13.5px;">
                 </div>
             </div>
@@ -314,6 +524,20 @@
 
 @push('scripts')
 <script>
+function filterTaTable() {
+    const q = (document.getElementById('taSearchInput')?.value || '').toLowerCase().trim();
+    document.querySelectorAll('#taDaftarTable tbody tr.ta-row').forEach(tr => {
+        const hay = tr.getAttribute('data-search') || '';
+        tr.style.display = (!q || hay.includes(q)) ? '' : 'none';
+    });
+}
+
+function resetTaTable() {
+    const input = document.getElementById('taSearchInput');
+    if (input) input.value = '';
+    filterTaTable();
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     const modal     = document.getElementById('agendaModal');
     const openBtn   = document.getElementById('openAgendaModalBtn');
