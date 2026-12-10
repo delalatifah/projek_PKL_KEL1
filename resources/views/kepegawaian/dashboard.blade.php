@@ -2,7 +2,7 @@
 
 @section('title', 'Dashboard Kepegawaian & SDM')
 @section('page_title', 'Dashboard Kepegawaian & SDM')
-@section('page_subtitle', 'Ringkasan PTK aktif, komposisi status kepegawaian, dan pengingat jatuh tempo administrasi')
+@section('page_subtitle', 'Ringkasan PTK aktif, komposisi status kepegawaian, dan data guru')
 
 @section('topbar_extra')
     <div class="active-period-pill">
@@ -28,7 +28,7 @@
             <div class="kkpi-body">
                 <span class="kkpi-label">Total PTK Aktif</span>
                 <strong class="kkpi-value">{{ $totalPtk }} PTK</strong>
-                <span class="kkpi-note teal">+2 PTK baru semester ini</span>
+                <span class="kkpi-note teal">{{ $ptkBaruNote ?? ($totalPtk . ' PTK terdata aktif') }}</span>
             </div>
         </div>
 
@@ -64,23 +64,25 @@
             <div class="kkpi-body">
                 <span class="kkpi-label">Jatuh Tempo (60 Hari)</span>
                 <strong class="kkpi-value text-red">{{ $jatuhTempoCount }} PTK</strong>
-                <span class="kkpi-note red">3 KGB • 1 BUP Pensiun • 1 SK</span>
+                <span class="kkpi-note red">{{ $jatuhTempoRingkasan ?? ($jatuhTempoCount . ' pengingat administrasi') }}</span>
             </div>
         </div>
     </section>
 
-    {{-- ==================== 2. PENGINGAT JATUH TEMPO & DONUT KOMPOSISI ==================== --}}
+    {{-- ==================== 2. DATA GURU & DONUT KOMPOSISI ==================== --}}
     <section class="kpg-middle-grid">
 
-        {{-- KIRI: PENGINGAT JATUH TEMPO ADMINISTRASI PTK --}}
+        {{-- KIRI: DATA GURU --}}
         <div class="kpg-panel-card anim-fade-up" style="--delay: 0.10s;">
             <div class="panel-head-row">
-                <h2>Pengingat Jatuh Tempo Administrasi PTK</h2>
-                <a href="#" class="btn-lihat-semua">Lihat Semua</a>
+                <h2>Data Guru</h2>
+                <a href="{{ Route::has('adminclaver.gtk.index') ? route('adminclaver.gtk.index') : '#' }}" class="btn-lihat-semua">
+                    Lihat Semua
+                </a>
             </div>
 
             <div class="reminder-list">
-                @foreach($reminders as $rem)
+                @forelse($reminders as $rem)
                     <div class="reminder-row {{ $rem['theme'] }}">
                         <div class="rem-left">
                             <div class="rem-avatar {{ $rem['theme'] }}">{{ $rem['inisial'] }}</div>
@@ -92,10 +94,20 @@
 
                         <div class="rem-right">
                             <span class="rem-badge {{ $rem['theme'] }}">{{ $rem['badge'] }}</span>
-                            <a href="#" class="rem-action {{ $rem['theme'] }}">{{ $rem['aksi'] }}</a>
+                            <a href="{{ $rem['url'] ?? (Route::has('adminclaver.gtk.index') ? route('adminclaver.gtk.index') : '#') }}"
+                               class="rem-action {{ $rem['theme'] }}">
+                                {{ $rem['aksi'] }}
+                            </a>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <div class="reminder-row teal">
+                        <div class="rem-info">
+                            <strong>Belum ada data guru</strong>
+                            <span>Data guru akan tampil otomatis setelah data master guru ditambahkan atau diimpor</span>
+                        </div>
+                    </div>
+                @endforelse
             </div>
         </div>
 
@@ -152,7 +164,9 @@
             </div>
 
             <div class="panel-head-actions">
-                <a href="#" class="btn-outline-teal">Import Excel PTK</a>
+                <a href="{{ Route::has('kepegawaian.excel.index') ? route('kepegawaian.excel.index') : '#' }}" class="btn-outline-teal">
+                    Import Excel PTK
+                </a>
                 <a href="{{ Route::has('adminclaver.gtk.create') ? route('adminclaver.gtk.create') : '#' }}" class="btn-solid-teal">
                     + Tambah PTK Baru
                 </a>
@@ -170,7 +184,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($aktivitas as $act)
+                    @forelse($aktivitas as $act)
                         <tr>
                             <td class="td-nama">{{ $act['nama'] }}</td>
                             <td>
@@ -179,7 +193,13 @@
                             <td class="td-ket">{{ $act['keterangan'] }}</td>
                             <td class="td-waktu text-right">{{ $act['waktu'] }}</td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="4" class="td-ket" style="text-align: center;">
+                                Belum ada aktivitas perubahan data kepegawaian terbaru.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

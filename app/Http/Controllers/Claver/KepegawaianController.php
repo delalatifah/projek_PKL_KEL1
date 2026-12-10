@@ -14,107 +14,225 @@ use Illuminate\Support\Facades\Validator;
 
 class KepegawaianController extends Controller
 {
-    public function index()
+public function index()
     {
         $taAktif     = TahunAjaran::where('is_aktif', true)->first();
         $periodeText = $taAktif
             ? 'TA ' . $taAktif->tahun . ' ' . $taAktif->semester
             : 'TA 2026/2027 Ganjil';
 
-        $totalDb = Guru::count();
+        $guruAll = Schema::hasTable('guru')
+            ? Guru::query()->get()
+            : collect();
 
-        if ($totalDb > 0) {
-            $totalPtk    = Guru::where('is_aktif', true)->count();
-            $totalGuru   = Guru::where('is_aktif', true)->whereIn('jenis_ptk', ['Guru', 'Kepala Sekolah'])->count();
-            $totalTendik = Guru::where('is_aktif', true)->whereNotIn('jenis_ptk', ['Guru', 'Kepala Sekolah'])->count();
-            $sertifikasi = Guru::where('is_aktif', true)->whereNotNull('tunjangan')->where('tunjangan', '!=', '')->count();
+        $aktifGuru = $guruAll->filter(function ($g) {
+            return (int) ($g->is_aktif ?? 1) === 1;
+        });
 
-            $pns     = Guru::where('is_aktif', true)->where('status_kepegawaian', 'PNS')->count();
-            $pppk    = Guru::where('is_aktif', true)->where('status_kepegawaian', 'PPPK')->count();
-            $honorer = max(0, $totalPtk - $pns - $pppk);
-        } else {
-            $totalPtk    = 85;
-            $totalGuru   = 64;
-            $totalTendik = 21;
-            $sertifikasi = 51;
+        $guruList = $aktifGuru->filter(function ($g) {
+            $jenis = strtolower((string) ($g->jenis_ptk ?? ''));
+            return str_contains($jenis, 'guru') || str_contains($jenis, 'kepala sekolah') || $jenis === '';
+        });
 
-            $pns     = 38;
-            $pppk    = 22;
-            $honorer = 25;
+        $tendikFromGuru = $aktifGuru->reject(function ($g) use ($guruList) {
+            return $guruList->contains('id', $g->id);
+        });
+
+        $tendikExtra = Schema::hasTable('tenaga_kependidikan')
+            ? DB::table('tenaga_kependidikan')->get()
+            : collect();
+
+        $totalGuru   = $guruList->count();
+        $totalTendik = $tendikFromGuru->count() + $tendikExtra->count();
+        $totalPtk    = $totalGuru + $totalTendik;
+
+        $ptkBaruCount = $guruAll->filter(function ($g) {
+            return !empty($g->created_at) && \Carbon\Carbon::parse($g->created_at)->gte(now()->subMonths(6));
+        })->count();
+        $ptkBaruNote = $ptkBaruCount > 0 ? "+{$ptkBaruCount} PTK baru semester ini" : "{$totalPtk} PTK aktif terdata";
+
+        $sertifikasi = $guruList->filter(function ($g) {
+            $tunjangan = trim((string) ($g->tunjangan ?? ''));
+            $serdik    = trim((string) ($g->tunjangan_serdik ?? ''));
+            $cek       = $tunjangan !== '' ? $tunjangan : $serdik;
+            return $cek !== '' && $cek !== '-' && strtolower($cek) !== 'tidak';
+        })->count();
+
+        $pns = $aktifGuru->filter(function ($g) {
+            return str_contains(strtoupper((string) ($g->status_kepegawaian ?? '')), 'PNS');
+        })->count();
+
+        $pppk = $aktifGuru->filter(function ($g) {
+            return str_contains(strtoupper((string) ($g->status_kepegawaian ?? '')), 'PPPK');
+        })->count();
+
+        $honorer = max(0, $totalPtk - $pns - $pppk);
+
+        $persenPns     = $totalPtk > 0 ? round(($pns / $totalPtk) * 100, 1) : 0;
+        $persenPppk    = $totalPtk > 0 ? round(($pppk / $totalPtk) * 100, 1) : 0;
+        $persenHonorer = $totalPtk > 0 ? round(($honorer / $totalPtk) * 100, 1) : 0;
+
+        $kgbCount = 0;
+        $bupCount = 0;
+
+        foreach ($aktifGuru as $g) {
+            if (!empty($g->tanggal_lahir)) {
+                try {
+                    $lahir   = \Carbon\Carbon::parse($g->tanggal_lahir);
+                    $bupDate = $lahir->copy()->addYears(60);
+                    if ($bupDate->between(now()->subDays(1), now()->addDays(60))) {
+                        $bupCount++;
+                        continue;
+                    }
+                } catch (\Throwable $e) {
+                }
+            }
+
+            if (!empty($g->tmt_pengangkatan) || !empty($g->tmt_pns)) {
+                try {
+                    $tmtBase      = \Carbon\Carbon::parse($g->tmt_pns ?: $g->tmt_pengangkatan);
+                    $masaKerjaThn = (int) $tmtBase->diffInYears(now());
+                    $nextKgb      = $tmtBase->copy()->addYears(max(2, (int) (ceil(max(1, $masaKerjaThn) / 2) * 2)));
+                    if ($nextKgb->between(now()->subDays(1), now()->addDays(60))) {
+                        $kgbCount++;
+                    }
+                } catch (\Throwable $e) {
+                }
+            }
         }
 
-        $persenPns     = $totalPtk > 0 ? round(($pns / $totalPtk) * 100, 1) : 44.7;
-        $persenPppk    = $totalPtk > 0 ? round(($pppk / $totalPtk) * 100, 1) : 25.9;
-        $persenHonorer = $totalPtk > 0 ? round(($honorer / $totalPtk) * 100, 1) : 29.4;
+        $jatuhTempoCount = $kgbCount + $bupCount;
+        $partsRingkasan  = [];
+        if ($kgbCount > 0) {
+            $partsRingkasan[] = "{$kgbCount} KGB";
+        }
+        if ($bupCount > 0) {
+            $partsRingkasan[] = "{$bupCount} BUP Pensiun";
+        }
+        $jatuhTempoRingkasan = !empty($partsRingkasan)
+            ? implode(' • ', $partsRingkasan)
+            : 'Tidak ada jatuh tempo 60 hari';
 
-        $jatuhTempoCount = 5;
+        // Isi bagian pengingat/panel dengan data guru
+        $reminders  = [];
+        $themes     = ['teal', 'blue', 'amber', 'red'];
+        $tIdx       = 0;
+        $sumberGuru = $guruList->isNotEmpty() ? $guruList : $aktifGuru;
 
-        $reminders = [
-            [
-                'inisial' => 'DS',
-                'nama'    => 'Dra. Hj. Dadang Suryana, M.Pd',
-                'detail'  => 'Guru Sejarah • PNS IV/b • Usia 59 Thn 10 Bln',
-                'badge'   => 'BUP: 01 Feb 2027',
-                'aksi'    => 'Proses SK ›',
-                'theme'   => 'red',
-            ],
-            [
-                'inisial' => 'SW',
-                'nama'    => 'Drs. Slamet Widodo, M.Pd',
-                'detail'  => 'Guru Matematika • PNS IV/a • MKG 22 Tahun',
-                'badge'   => 'KGB: 01 Jan 2027',
-                'aksi'    => 'Cetak Usul ›',
-                'theme'   => 'amber',
-            ],
-            [
-                'inisial' => 'YL',
-                'nama'    => 'Yulianti Lestari, S.E',
-                'detail'  => 'Bendahara BOS & Komite • PNS III/c',
-                'badge'   => 'KGB: 01 Jan 2027',
-                'aksi'    => 'Cetak Usul ›',
-                'theme'   => 'blue',
-            ],
-            [
-                'inisial' => 'DK',
-                'nama'    => 'Dedi Kurniawan, A.Md',
-                'detail'  => 'Pustakawan • PTY / Kontrak Tahunan Sekolah',
-                'badge'   => 'SK: 31 Des 2026',
-                'aksi'    => 'Perpanjang ›',
-                'theme'   => 'teal',
-            ],
-        ];
+        foreach ($sumberGuru->take(4) as $g) {
+            $nama = trim((string) ($g->nama_lengkap ?? '-'));
+            $inisial = collect(preg_split('/\s+/', $nama))
+                ->filter()
+                ->take(2)
+                ->map(fn ($part) => mb_strtoupper(mb_substr(preg_replace('/[^A-Za-z]/', '', $part), 0, 1)))
+                ->implode('') ?: 'GR';
 
-        $aktivitas = [
-            [
-                'nama'       => 'Siti Rahmawati, S.Si',
-                'jenis'      => 'Mutasi Masuk',
-                'theme'      => 'green',
-                'keterangan' => 'Pindahan SMAN 2 Ciamis • SK 824.3/402-Disdik/2026',
-                'waktu'      => 'Hari ini, 09:15',
-            ],
-            [
-                'nama'       => '64 Data Master Guru',
-                'jenis'      => 'Import Excel',
-                'theme'      => 'teal',
-                'keterangan' => 'Sinkronisasi Template_Data_Guru_Ganjil_2026.xlsx',
-                'waktu'      => '01 Des 2026',
-            ],
-            [
-                'nama'       => 'Rina Nurhayati, S.Kom',
-                'jenis'      => 'Promosi Jabatan',
+            $mapelOrJenis = $g->mapel ?: ($g->jenis_ptk ?: 'Guru');
+            $statusPeg    = $g->status_kepegawaian ?: '-';
+            $gol          = $g->pangkat_golongan ?: ($g->golongan ?? '');
+            $nipOrNuptk   = $g->nip ?: ($g->nuptk ?: 'Tanpa NIP/NUPTK');
+
+            $detailParts = array_filter([
+                $mapelOrJenis,
+                trim("{$statusPeg} {$gol}"),
+                $nipOrNuptk,
+            ]);
+
+            $reminders[] = [
+                'inisial' => $inisial,
+                'nama'    => $nama,
+                'detail'  => implode(' • ', $detailParts),
+                'badge'   => $gol ?: ($statusPeg ?: 'Aktif'),
+                'aksi'    => 'Detail ›',
+                'theme'   => $themes[$tIdx++ % count($themes)],
+                'url'     => \Illuminate\Support\Facades\Route::has('adminclaver.gtk.show')
+                    ? route('adminclaver.gtk.show', $g->id)
+                    : (\Illuminate\Support\Facades\Route::has('adminclaver.gtk.index') ? route('adminclaver.gtk.index') : '#'),
+            ];
+        }
+
+        $aktivitas = [];
+
+        foreach (['riwayat_mutasi', 'mutasi_ptk', 'riwayat_kepegawaian', 'penugasan_guru'] as $tabelRiwayat) {
+            if (!Schema::hasTable($tabelRiwayat)) {
+                continue;
+            }
+
+            $q = DB::table($tabelRiwayat);
+            if (Schema::hasColumn($tabelRiwayat, 'id')) {
+                $q->orderByDesc('id');
+            }
+
+            foreach ($q->limit(5)->get() as $item) {
+                $idGuruItem = $item->guru_id ?? ($item->id_guru ?? null);
+                $namaItem   = $item->nama_lengkap
+                    ?? $item->nama
+                    ?? ($idGuruItem ? optional($guruAll->firstWhere('id', $idGuruItem))->nama_lengkap : null)
+                    ?? 'Data PTK';
+
+                $jenisItem = $item->jenis_mutasi
+                    ?? $item->jenis_riwayat
+                    ?? $item->jenis_penugasan
+                    ?? 'Riwayat Kepegawaian';
+
+                $ketItem = $item->no_sk
+                    ?? $item->keterangan
+                    ?? $item->catatan
+                    ?? '-';
+
+                $tglRaw = $item->created_at ?? ($item->tanggal_sk ?? ($item->tmt ?? null));
+                $waktu  = $tglRaw ? \Carbon\Carbon::parse($tglRaw)->translatedFormat('d M Y') : 'Terbaru';
+
+                $aktivitas[] = [
+                    'nama'       => $namaItem,
+                    'jenis'      => $jenisItem,
+                    'theme'      => 'green',
+                    'keterangan' => $ketItem,
+                    'waktu'      => $waktu,
+                ];
+            }
+
+            if (!empty($aktivitas)) {
+                break;
+            }
+        }
+
+        $sessionLogs = session('kepegawaian_riwayat_import', []);
+        if (is_array($sessionLogs)) {
+            foreach (array_slice($sessionLogs, 0, 5) as $log) {
+                $aktivitas[] = [
+                    'nama'       => $log['nama_file'] ?? 'Import Excel',
+                    'jenis'      => 'Import Excel',
+                    'theme'      => 'teal',
+                    'keterangan' => ($log['kategori'] ?? '-') . ' • ' . ($log['hasil'] ?? '-'),
+                    'waktu'      => $log['waktu'] ?? 'Baru saja',
+                ];
+            }
+        }
+
+        foreach ($guruAll->sortByDesc('updated_at')->take(5) as $g) {
+            $aktivitas[] = [
+                'nama'       => $g->nama_lengkap ?? '-',
+                'jenis'      => 'Pembaruan PTK',
                 'theme'      => 'blue',
-                'keterangan' => 'Penetapan Kepala Tata Usaha • SK 421.3/145/2026',
-                'waktu'      => '28 Nov 2026',
-            ],
-        ];
+                'keterangan' => ($g->jenis_ptk ?? 'PTK') . ' • ' . ($g->status_kepegawaian ?? '-'),
+                'waktu'      => !empty($g->updated_at)
+                    ? \Carbon\Carbon::parse($g->updated_at)->translatedFormat('d M Y')
+                    : 'Terbaru',
+            ];
+        }
+
+        $aktivitas = array_slice($aktivitas, 0, 8);
 
         return view('kepegawaian.dashboard', compact(
             'periodeText',
             'totalPtk',
+            'ptkBaruNote',
             'totalGuru',
             'totalTendik',
             'sertifikasi',
             'jatuhTempoCount',
+            'jatuhTempoRingkasan',
             'pns',
             'pppk',
             'honorer',
@@ -125,114 +243,6 @@ class KepegawaianController extends Controller
             'aktivitas'
         ));
     }
-
-    protected function ambilDaftarPeriodeSemester()
-    {
-        $daftar = collect();
-
-        foreach (['tahun_ajaran', 'periode_tugas', 'periode_semester', 'semester'] as $tabel) {
-            if (!Schema::hasTable($tabel)) {
-                continue;
-            }
-
-            $q = DB::table($tabel);
-            if (Schema::hasColumn($tabel, 'id')) {
-                $q->orderByDesc('id');
-            }
-
-            foreach ($q->get() as $row) {
-                $id = $row->id ?? ($row->id_tahun_ajaran ?? ($row->id_semester ?? null));
-                if (!$id) {
-                    continue;
-                }
-
-                $label = $row->nama_periode
-                    ?? $row->nama_tahun_ajaran
-                    ?? $row->nama
-                    ?? trim(($row->tahun_ajaran ?? '') . ' ' . ($row->semester ?? ''));
-
-                if ($label === '') {
-                    $label = "Periode #{$id}";
-                }
-
-                $status = $row->status ?? (isset($row->is_aktif) && $row->is_aktif ? 'Aktif' : '');
-
-                $daftar->push([
-                    'id'     => $id,
-                    'tabel'  => $tabel,
-                    'label'  => $label,
-                    'status' => $status,
-                ]);
-            }
-
-            if ($daftar->isNotEmpty()) {
-                break;
-            }
-        }
-
-        return $daftar;
-    }
-
-    protected function simpanRelasiPeriodeGuru($guruId, ?string $periodeRaw): void
-    {
-        if (!$guruId || !$periodeRaw) {
-            return;
-        }
-
-        $parts = explode(':', $periodeRaw, 2);
-        $periodeId = end($parts);
-        if (!is_numeric($periodeId)) {
-            return;
-        }
-
-        $periodeId = (int) $periodeId;
-
-        if (Schema::hasTable('guru')) {
-            $updateGuru = [];
-            foreach (['id_tahun_ajaran', 'tahun_ajaran_id', 'periode_id', 'id_periode', 'semester_id', 'id_semester'] as $fkCol) {
-                if (Schema::hasColumn('guru', $fkCol)) {
-                    $updateGuru[$fkCol] = $periodeId;
-                }
-            }
-            if (!empty($updateGuru)) {
-                $updateGuru['updated_at'] = now();
-                DB::table('guru')->where('id', $guruId)->update($updateGuru);
-            }
-        }
-
-        foreach (['penugasan_guru', 'guru_tahun_ajaran', 'guru_periode', 'periode_ptk'] as $relTabel) {
-            if (!Schema::hasTable($relTabel)) {
-                continue;
-            }
-
-            $relData = [
-                'guru_id'         => $guruId,
-                'id_guru'         => $guruId,
-                'ptk_type'        => 'guru',
-                'ptk_id'          => $guruId,
-                'tahun_ajaran_id' => $periodeId,
-                'id_tahun_ajaran' => $periodeId,
-                'periode_id'      => $periodeId,
-                'id_periode'      => $periodeId,
-                'semester_id'     => $periodeId,
-                'id_semester'     => $periodeId,
-                'created_at'      => now(),
-                'updated_at'      => now(),
-            ];
-
-            $relPayload = [];
-            foreach ($relData as $col => $val) {
-                if (Schema::hasColumn($relTabel, $col)) {
-                    $relPayload[$col] = $val;
-                }
-            }
-
-            if (!empty($relPayload)) {
-                DB::table($relTabel)->insert($relPayload);
-            }
-        }
-    }
-
     public function guruIndex(Request $request)
     {
         $search   = trim((string) $request->get('search', ''));
