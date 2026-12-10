@@ -1,0 +1,371 @@
+.mon-page {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.mon-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.mon-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mon-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.mon-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mon-btn-export {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid #0f766e;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mon-btn-export:hover {
+    background: #115e59;
+    color: #ffffff;
+}
+
+/* Filter Bar */
+.mon-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 16px;
+}
+
+.mon-input,
+.mon-select {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 12px;
+    color: #0f172a;
+}
+
+.mon-input {
+    min-width: 180px;
+}
+
+.mon-select {
+    min-width: 190px;
+}
+
+.mon-btn-apply {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: none;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mon-btn-apply:hover {
+    background: #115e59;
+}
+
+.mon-btn-reset {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.mon-btn-reset:hover {
+    background: #f8fafc;
+}
+
+/* Ringkasan Atas */
+.mon-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.mon-summary-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 18px;
+}
+
+.mon-summary-label {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.mon-summary-value {
+    margin-top: 6px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Grid Kartu Tingkat */
+.mon-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mon-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mon-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.mon-code-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.mon-card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mon-valid-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.mon-valid-badge.is-ok {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.mon-valid-badge.is-warn {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.mon-rombel-line {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.mon-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.mon-metric-item {
+    padding: 10px 8px;
+}
+
+.mon-metric-item + .mon-metric-item {
+    border-left: 1px solid #e2e8f0;
+}
+
+.mon-metric-label {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.mon-metric-val {
+    margin-top: 2px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mon-wali-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mon-wali-heading {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.mon-wali-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.mon-wali-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.mon-wali-rombel {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.mon-wali-name {
+    color: #64748b;
+    text-align: right;
+}
+
+.mon-card-footer {
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.mon-detail-btn {
+    width: 100%;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid #0f766e;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mon-detail-btn:hover {
+    background: #0f766e;
+    color: #ffffff;
+}
+
+/* Tabel Rekap */
+.mon-table-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.mon-table-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mon-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.mon-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.mon-table th {
+    text-align: left;
+    padding: 11px 14px;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.mon-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #0f172a;
+}
+
+.mon-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.mon-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+    .mon-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .mon-summary-grid,
+    .mon-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mon-input,
+    .mon-select {
+        width: 100%;
+    }
+}

@@ -1,288 +1,437 @@
 @extends('layouts.kepsek')
 
-@section('title', 'Rekap Data Guru & Pegawai (PTK) — Claver')
-@section('page_title', 'Rekap Data Guru & Pegawai (PTK)')
-@section('page_subtitle', 'Daftar lengkap pendidik dan tenaga kependidikan beserta status kepegawaian dan tugas mengajar')
+@section('title', 'Rekap Data Guru & Pegawai (PTK)')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/claver/kepsek/kepsek_rekap_ptk.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/claver/kepsek/rekap_ptk.css') }}">
 @endpush
 
 @section('content')
-@php
-    use Illuminate\Support\Facades\DB;
-    use Illuminate\Support\Facades\Route;
-    use Illuminate\Support\Facades\Schema;
+<style>
+.kpg-rekap-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
 
-    $authUser = auth()->user();
+.page-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
 
-    $checkPtkRbac = function (string $action = 'read') use ($authUser): bool {
-        if (!$authUser) {
-            return false;
-        }
+.page-header-row h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
 
-        $roleSlug = strtolower(trim((string) (
-            $authUser->role->slug ?? $authUser->role->nama ?? $authUser->role ?? $authUser->role_name ?? ''
-        )));
-        if (in_array($roleSlug, ['admin', 'admin_claver', 'super_admin', 'superadmin'], true)) {
-            return true;
-        }
+.page-header-row p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
 
-        $rbacTable = collect(['hak_akses', 'role_permissions', 'role_has_permissions', 'permissions'])
-            ->first(fn ($t) => Schema::hasTable($t));
+.time-pill {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #334155;
+    white-space: nowrap;
+}
 
-        if ($rbacTable) {
-            $cols = Schema::getColumnListing($rbacTable);
-            $roleCol = collect(['role_id', 'role_key', 'role', 'role_slug'])->first(fn ($c) => in_array($c, $cols, true));
-            $modCol  = collect(['module_key', 'modul', 'module', 'permission', 'nama_permission', 'name'])->first(fn ($c) => in_array($c, $cols, true));
-            $actCol  = collect(['action', 'aksi', 'ability'])->first(fn ($c) => in_array($c, $cols, true));
-            $valCol  = collect(['is_allowed', 'allowed', 'can_access', 'status', 'value'])->first(fn ($c) => in_array($c, $cols, true));
+.rekap-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
 
-            if ($modCol) {
-                $query = DB::table($rbacTable);
-                if ($roleCol) {
-                    if ($roleCol === 'role_id' && !empty($authUser->role_id)) {
-                        $query->where('role_id', $authUser->role_id);
-                    } elseif ($roleSlug !== '') {
-                        $query->whereRaw("LOWER({$roleCol}) = ?", [$roleSlug]);
-                    }
-                }
+.rekap-kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
-                $rows = $query->get();
-                if ($rows->isNotEmpty()) {
-                    $mods = ['kepsek_ptk', 'rekap_ptk', 'gtk', 'ptk', 'guru'];
-                    $targetAct = strtolower(trim($action));
+.kpi-title {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
 
-                    foreach ($rows as $row) {
-                        $rowMod = strtolower(trim((string) ($row->{$modCol} ?? '')));
-                        $matched = in_array($rowMod, $mods, true);
-                        if (!$matched) {
-                            foreach ($mods as $m) {
-                                if ($rowMod === $m . '.' . $targetAct || $rowMod === $m . '_' . $targetAct) {
-                                    $matched = true;
-                                    break;
-                                }
-                            }
-                        }
-                        if (!$matched) {
-                            continue;
-                        }
-                        if ($actCol) {
-                            $rowAct = strtolower(trim((string) ($row->{$actCol} ?? '')));
-                            if ($rowAct !== '' && $rowAct !== $targetAct && $rowAct !== '*') {
-                                continue;
-                            }
-                        }
-                        if ($valCol) {
-                            return in_array($row->{$valCol}, [1, '1', true, 'true', 'allowed', 'izinkan', 'aktif'], true);
-                        }
-                        return true;
-                    }
-                    return false;
-                }
-            }
-        }
+.kpi-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
 
-        return in_array($roleSlug, ['kepsek', 'kepala_sekolah'], true);
-    };
+.kpi-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0f172a;
+}
 
-    $canExportPtk = $checkPtkRbac('export');
+.kpi-num.teal {
+    color: #0f766e;
+}
 
-    $urlExportPdf = Route::has('kepsek.rekap_ptk')
-        ? route('kepsek.rekap_ptk', array_merge(request()->only(['q', 'jenis', 'status']), ['print' => 1]))
-        : url('/web-claver/kepsek/rekap-ptk?print=1');
+.kpi-sub.green {
+    font-size: 12px;
+    font-weight: 600;
+    color: #15803d;
+}
 
-    $hasFilter = request()->filled('q') || request()->filled('jenis') || request()->filled('status');
-@endphp
+.kpi-badge.amber {
+    font-size: 12px;
+    font-weight: 600;
+    color: #b45309;
+    background: #fef3c7;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
 
-{{-- 1. 3 KARTU KPI ATAS --}}
-<section class="kp-ptk-kpi-grid">
-    <div class="kp-ptk-kpi-card">
+.rekap-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.rekap-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.filter-input {
+    flex: 1 1 240px;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #0f172a;
+}
+
+.filter-select {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #0f172a;
+    background: #ffffff;
+}
+
+.btn-unduh-pdf {
+    height: 40px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 10px;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-unduh-pdf:hover {
+    background: #115e59;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.rekap-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rekap-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    background: #f8fafc;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.rekap-table td {
+    padding: 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.ptk-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ptk-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ptk-name {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.ptk-sub {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.td-nip {
+    font-weight: 500;
+    color: #334155;
+}
+
+.td-jabatan {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.td-tugas-sub {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.badge-status,
+.badge-serdik {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-status.pns {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge-status.pppk {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.badge-status.honorer {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.badge-serdik.ok {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.badge-serdik.no {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.link-detail {
+    color: #0f766e;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-detail:hover {
+    text-decoration: underline;
+}
+
+.rekap-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.rekap-info-text {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.text-right {
+    text-align: right !important;
+}
+
+.text-center {
+    text-align: center !important;
+}
+
+@media (max-width: 900px) {
+    .rekap-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .rekap-filter-bar .filter-input,
+    .rekap-filter-bar .filter-select,
+    .btn-unduh-pdf,
+    .rekap-pagination {
+        display: none !important;
+    }
+}
+</style>
+
+<div class="kpg-rekap-page">
+    <div class="page-header-row">
         <div>
-            <span class="kp-ptk-kpi-label">Total PTK Aktif</span>
-            <h2 class="kp-ptk-kpi-value">{{ (int) $totalPtk }} Orang</h2>
+            <h1>Rekap Data Guru &amp; Pegawai (PTK)</h1>
+            <p>Daftar lengkap pendidik dan tenaga kependidikan beserta status kepegawaian dan tugas mengajar</p>
         </div>
-        <span class="kp-ptk-pill blue">{{ (int) $lakiPtk }} L &bull; {{ (int) $perempPtk }} P</span>
+        <div class="header-meta-right">
+            <span class="time-pill">{{ now()->locale('id')->translatedFormat('H:i') }} WIB • {{ now()->locale('id')->translatedFormat('l, j M Y') }}</span>
+        </div>
     </div>
 
-    <div class="kp-ptk-kpi-card">
-        <div>
-            <span class="kp-ptk-kpi-label">Status Kepegawaian</span>
-            <h2 class="kp-ptk-kpi-value teal">{{ (int) $asnPppkCnt }} ASN/PPPK</h2>
-        </div>
-        <span class="kp-ptk-pill amber">{{ (int) $honorerCnt }} Honorer</span>
-    </div>
-
-    <div class="kp-ptk-kpi-card">
-        <div>
-            <span class="kp-ptk-kpi-label">Sertifikasi Pendidik</span>
-            <h2 class="kp-ptk-kpi-value dark">{{ (int) $serdikCnt }} Serdik</h2>
-        </div>
-        <span class="kp-ptk-pill green">{{ (int) $persenS1Div }}% S1 / D-IV</span>
-    </div>
-</section>
-
-{{-- 2. PANEL TABEL REKAP PTK --}}
-<section class="kp-ptk-main-card">
-    <div class="kp-ptk-toolbar">
-        <form method="GET" action="{{ route('kepsek.rekap_ptk') }}" class="kp-ptk-filter-group" id="kpPtkFilterForm">
-            {{-- 1. PENCARIAN + TOMBOL CARI & RESET (SEBELUM FILTER JENIS & STATUS) --}}
-            <div class="kp-ptk-search-block">
-                <div class="kp-ptk-search-wrap">
-                    <i class="fa-solid fa-magnifying-glass kp-ptk-search-icon"></i>
-                    <input type="text"
-                           name="q"
-                           id="kpPtkSearchInput"
-                           value="{{ request('q') }}"
-                           placeholder="Cari nama guru, pegawai, atau NIP..."
-                           class="kp-ptk-search">
-                </div>
-
-                <button type="submit" class="kp-ptk-btn-search">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <span>Cari</span>
-                </button>
-
-                @if($hasFilter)
-                    <a href="{{ route('kepsek.rekap_ptk') }}" class="kp-ptk-btn-reset">
-                        <i class="fa-solid fa-rotate-left"></i>
-                        <span>Reset</span>
-                    </a>
-                @else
-                    <button type="button" id="kpPtkResetBtn" class="kp-ptk-btn-reset">
-                        <i class="fa-solid fa-rotate-left"></i>
-                        <span>Reset</span>
-                    </button>
-                @endif
+    <div class="rekap-kpi-grid">
+        <div class="rekap-kpi-card">
+            <span class="kpi-title">Total PTK Aktif</span>
+            <div class="kpi-bottom">
+                <strong class="kpi-num">{{ $totalPtk }} Orang</strong>
+                <span class="kpi-sub green">{{ $lakiPtk }} L • {{ $perempPtk }} P</span>
             </div>
+        </div>
 
-            {{-- 2. FILTER JENIS & STATUS --}}
-            <select name="jenis" class="kp-ptk-select" onchange="this.form.submit()">
+        <div class="rekap-kpi-card">
+            <span class="kpi-title">Status Kepegawaian</span>
+            <div class="kpi-bottom">
+                <strong class="kpi-num teal">{{ $asnPppkCnt }} ASN/PPPK</strong>
+                <span class="kpi-badge amber">{{ $honorerCnt }} Honorer</span>
+            </div>
+        </div>
+
+        <div class="rekap-kpi-card">
+            <span class="kpi-title">Sertifikasi Pendidik</span>
+            <div class="kpi-bottom">
+                <strong class="kpi-num">{{ $serdikCnt }} Serdik</strong>
+                <span class="kpi-sub green">{{ $persenS1Div }}% S1 / D-IV</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="rekap-panel">
+        <form method="GET" action="{{ url()->current() }}" class="rekap-filter-bar">
+            <input
+                type="text"
+                name="q"
+                value="{{ request('q') }}"
+                placeholder="Cari nama guru, pegawai, atau NIP..."
+                class="filter-input"
+            >
+
+            <select name="jenis" class="filter-select" onchange="this.form.submit()">
                 <option value="">Jenis: Semua PTK</option>
                 <option value="Guru" {{ request('jenis') === 'Guru' ? 'selected' : '' }}>Guru</option>
                 <option value="Tendik" {{ request('jenis') === 'Tendik' ? 'selected' : '' }}>Tendik</option>
             </select>
 
-            <select name="status" class="kp-ptk-select" onchange="this.form.submit()">
+            <select name="status" class="filter-select" onchange="this.form.submit()">
                 <option value="">Status: Semua</option>
                 <option value="ASN_PPPK" {{ request('status') === 'ASN_PPPK' ? 'selected' : '' }}>ASN / PPPK</option>
                 <option value="PNS" {{ request('status') === 'PNS' ? 'selected' : '' }}>PNS</option>
                 <option value="PPPK" {{ request('status') === 'PPPK' ? 'selected' : '' }}>PPPK</option>
                 <option value="HONORER" {{ request('status') === 'HONORER' ? 'selected' : '' }}>Honorer</option>
             </select>
+
+            <button type="button" onclick="window.print()" class="btn-unduh-pdf">
+                Unduh Rekap PTK (PDF)
+            </button>
         </form>
 
-        @if($canExportPtk)
-            <a href="{{ $urlExportPdf }}" class="kp-ptk-btn-pdf" onclick="window.print(); return false;">
-                Unduh Rekap PTK (PDF)
-            </a>
-        @else
-            <span class="kp-ptk-btn-pdf" style="opacity:.55; pointer-events:none;">
-                Unduh Terkunci
-            </span>
-        @endif
-    </div>
-
-    <div class="kp-ptk-table-wrap">
-        <table class="kp-ptk-table">
-            <thead>
-                <tr>
-                    <th>NAMA GURU / PEGAWAI</th>
-                    <th>NIP / NUPTK</th>
-                    <th>STATUS</th>
-                    <th>JABATAN &amp; TUGAS</th>
-                    <th>SERTIFIKASI</th>
-                    <th>AKSI</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($ptkPaginator as $row)
-                    @php
-                        $avTheme = match($row['status_badge']) {
-                            'pns'   => 'teal',
-                            'pppk'  => 'indigo',
-                            default => 'amber',
-                        };
-                    @endphp
+        <div class="table-responsive">
+            <table class="rekap-table">
+                <thead>
                     <tr>
-                        <td>
-                            <div class="kp-ptk-person">
-                                <div class="kp-ptk-avatar {{ $avTheme }}">{{ $row['initials'] }}</div>
-                                <div>
-                                    <strong>{{ $row['nama'] }}</strong>
-                                    <span>{{ $row['sub_nama'] }}</span>
+                        <th>NAMA GURU / PEGAWAI</th>
+                        <th>NIP / NUPTK</th>
+                        <th>STATUS</th>
+                        <th>JABATAN &amp; TUGAS</th>
+                        <th>SERTIFIKASI</th>
+                        <th class="text-right">AKSI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($ptkPaginator as $row)
+                        <tr>
+                            <td>
+                                <div class="ptk-user-cell">
+                                    <div class="ptk-avatar">{{ $row['initials'] }}</div>
+                                    <div>
+                                        <div class="ptk-name">{{ $row['nama'] }}</div>
+                                        <div class="ptk-sub">{{ $row['sub_nama'] }}</div>
+                                    </div>
                                 </div>
-                            </div>
-                        </td>
-                        <td>
-                            <span class="kp-ptk-nip">{{ $row['nip'] }}</span>
-                        </td>
-                        <td>
-                            <span class="kp-ptk-status {{ $row['status_badge'] }}">{{ $row['status_label'] }}</span>
-                        </td>
-                        <td>
-                            <strong>{{ $row['jabatan'] }}</strong>
-                            <span>{{ $row['tugas_sub'] }}</span>
-                        </td>
-                        <td>
-                            <span class="kp-ptk-sert {{ $row['sert_badge'] }}">{{ $row['sert_label'] }}</span>
-                        </td>
-                        <td>
-                            @if(\Illuminate\Support\Facades\Route::has('kepsek.rekap_ptk.show'))
-                                <a href="{{ route('kepsek.rekap_ptk.show', $row['id']) }}" class="kp-ptk-detail-link">
-                                    Detail
-                                </a>
-                            @else
-                                <span class="kp-ptk-detail-link" style="opacity:.5;">Detail</span>
-                            @endif
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" style="text-align:center; padding:32px; color:#94A3B8;">
-                            Belum ada data guru atau pegawai PTK yang tercatat.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
+                            </td>
+                            <td class="td-nip">{{ $row['nip'] }}</td>
+                            <td>
+                                <span class="badge-status {{ $row['status_badge'] }}">{{ $row['status_label'] }}</span>
+                            </td>
+                            <td>
+                                <div class="td-jabatan">{{ $row['jabatan'] }}</div>
+                                <div class="td-tugas-sub">{{ $row['tugas_sub'] }}</div>
+                            </td>
+                            <td>
+                                <span class="badge-serdik {{ $row['sert_badge'] }}">{{ $row['sert_label'] }}</span>
+                            </td>
+                            <td class="text-right">
+                                @if(\Illuminate\Support\Facades\Route::has('kepsek.rekap_ptk.show'))
+                                    <a href="{{ route('kepsek.rekap_ptk.show', $row['id']) }}" class="link-detail">Detail</a>
+                                @else
+                                    <a href="{{ url()->current() . '?detail=' . $row['id'] }}" class="link-detail">Detail</a>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="text-center py-6">Tidak ada data PTK yang sesuai dengan filter.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
 
-    <div class="kp-ptk-pagination-bar">
-        <span class="kp-ptk-pagination-info">
-            Menampilkan {{ $ptkPaginator->firstItem() ?? 0 }} – {{ $ptkPaginator->lastItem() ?? 0 }} dari {{ $ptkPaginator->total() }} data guru dan pegawai aktif
-        </span>
-
-        @if ($ptkPaginator->hasPages())
-            <div class="kp-ptk-pagination-links">
-                @foreach ($ptkPaginator->getUrlRange(max(1, $ptkPaginator->currentPage() - 2), min($ptkPaginator->lastPage(), $ptkPaginator->currentPage() + 2)) as $page => $url)
-                    @if ($page == $ptkPaginator->currentPage())
-                        <span class="kp-ptk-page-btn active">{{ $page }}</span>
-                    @else
-                        <a href="{{ $url }}" class="kp-ptk-page-btn">{{ $page }}</a>
-                    @endif
-                @endforeach
-
-                @if ($ptkPaginator->hasMorePages())
-                    <a href="{{ $ptkPaginator->nextPageUrl() }}" class="kp-ptk-page-btn next">Next</a>
-                @else
-                    <span class="kp-ptk-page-btn next disabled">Next</span>
-                @endif
+        <div class="rekap-footer-row">
+            <div class="rekap-info-text">
+                Menampilkan {{ $ptkPaginator->firstItem() ?? 0 }} – {{ $ptkPaginator->lastItem() ?? 0 }} dari {{ $ptkPaginator->total() }} data guru dan pegawai aktif
             </div>
-        @endif
+            <div class="rekap-pagination">
+                {{ $ptkPaginator->links() }}
+            </div>
+        </div>
     </div>
-</section>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const resetBtn = document.getElementById('kpPtkResetBtn');
-    const form     = document.getElementById('kpPtkFilterForm');
-    resetBtn?.addEventListener('click', function () {
-        const input = document.getElementById('kpPtkSearchInput');
-        if (input) input.value = '';
-        form?.querySelectorAll('select').forEach((sel) => { sel.value = ''; });
-        form?.submit();
-    });
-});
-</script>
+</div>
 @endsection

@@ -1,0 +1,337 @@
+.lap-kepsek-page {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.lap-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.lap-header-row h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.lap-header-row p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.lap-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lap-time-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 8px 14px;
+}
+
+.lap-clock-icon {
+    font-size: 16px;
+    color: #0f766e;
+}
+
+.lap-time-main {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.lap-time-sub {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.2;
+}
+
+.lap-notif-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* 3 Kad KPI */
+.lap-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.lap-kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.lap-kpi-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.lap-kpi-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.lap-kpi-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.lap-kpi-value.teal {
+    color: #0f766e;
+}
+
+.lap-kpi-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f766e;
+}
+
+.lap-kpi-pill.green {
+    font-size: 11px;
+    font-weight: 600;
+    color: #15803d;
+    background: #dcfce7;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.lap-kpi-check {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f766e;
+}
+
+/* Bar Penapis */
+.lap-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.lap-select {
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+.lap-btn-primary {
+    margin-left: auto;
+    height: 38px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 10px;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lap-btn-primary:hover {
+    background: #115e59;
+}
+
+/* Grid 6 Kad */
+.lap-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.lap-doc-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.lap-doc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lap-code-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.lap-code-badge.green { background: #dcfce7; color: #15803d; }
+.lap-code-badge.blue  { background: #dbeafe; color: #1d4ed8; }
+.lap-code-badge.amber { background: #fef3c7; color: #b45309; }
+.lap-code-badge.pink  { background: #fce7f3; color: #be185d; }
+
+.lap-status-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.lap-status-pill.green { background: #f0fdf4; color: #15803d; }
+.lap-status-pill.blue  { background: #eff6ff; color: #1d4ed8; }
+.lap-status-pill.amber { background: #fffbeb; color: #b45309; }
+.lap-status-pill.pink  { background: #fdf2f8; color: #be185d; }
+
+.lap-doc-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.lap-doc-head p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.lap-summary-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.lap-summary-label {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.lap-summary-value {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.lap-meta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lap-meta-title {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.lap-meta-title.green { color: #15803d; }
+.lap-meta-title.blue  { color: #1d4ed8; }
+.lap-meta-title.amber { color: #b45309; }
+.lap-meta-title.pink  { color: #be185d; }
+
+.lap-meta-sub {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.lap-doc-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.lap-btn-pdf {
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lap-btn-pdf:hover {
+    background: #115e59;
+}
+
+.lap-btn-excel {
+    height: 36px;
+    border: 1px solid #0f766e;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lap-btn-excel:hover {
+    background: #f0fdfa;
+}
+
+.lap-footer-note {
+    font-size: 11px;
+    color: #64748b;
+    padding-top: 4px;
+}
+
+@media (max-width: 1024px) {
+    .lap-kpi-grid,
+    .lap-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .lap-kpi-grid,
+    .lap-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lap-btn-primary {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media print {
+    .lap-filter-row,
+    .lap-doc-actions,
+    .lap-notif-btn {
+        display: none !important;
+    }
+}

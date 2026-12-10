@@ -606,7 +606,7 @@ class KepsekController extends Controller
         $this->authorizeAccess(['kepsek_laporan', 'laporan_kepegawaian', 'laporan', 'gtk', 'ptk'], 'read');
 
         [$activeTaLabel, $activeSemesterLabel] = $this->getActiveTahunAjaran();
-        $fTa       = trim((string) $request->input('ta', $activeTaLabel ?: '2026/2027'));
+        $fTa       = trim((string) $request->input('ta', $request->input('tahun_ajaran', $activeTaLabel ?: '2026/2027')));
         $fBulan    = trim((string) $request->input('bulan', 'Desember 2026'));
         $fJenis    = trim((string) $request->input('jenis', ''));
         $fDok      = strtolower(trim((string) $request->input('dokumen', '')));
@@ -757,8 +757,96 @@ class KepsekController extends Controller
             ]);
         }
 
-        return view('kepsek.laporan', compact(
+        $cards = [
+            [
+                'code'       => 'DUK',
+                'badge'      => 'Terverifikasi',
+                'badge_type' => 'green',
+                'title'      => 'Daftar Urut Kepangkatan',
+                'subtitle'   => 'Rekap NIP, pangkat/golongan, & masa kerja',
+                'box_label'  => 'Cakupan Data PTK',
+                'box_value'  => "{$pnsCount} PNS • {$pppkCount} PPPK • {$honorerCount} Honorer",
+                'meta_title' => 'Format: Standar Dinas Pendidikan',
+                'meta_type'  => 'green',
+                'meta_sub'   => 'Siap ditandatangani Kepala Sekolah',
+                'jenis_key'  => 'duk',
+            ],
+            [
+                'code'       => 'SKBM',
+                'badge'      => "{$totalRombel} Rombel",
+                'badge_type' => 'blue',
+                'title'      => 'Pembagian Tugas Mengajar',
+                'subtitle'   => 'Lampiran SK wali kelas & jam mapel per guru',
+                'box_label'  => 'Distribusi Beban Kerja',
+                'box_value'  => "{$waliKelasCount} Wali Kelas • {$guruMapelCount} Guru Mapel",
+                'meta_title' => 'Memenuhi Syarat Linieritas 24 JP',
+                'meta_type'  => 'blue',
+                'meta_sub'   => 'Sinkron dengan penugasan rombel',
+                'jenis_key'  => 'skbm',
+            ],
+            [
+                'code'       => 'KGB',
+                'badge'      => '2 Usulan Aktif',
+                'badge_type' => 'amber',
+                'title'      => 'Kenaikan Pangkat & KGB',
+                'subtitle'   => 'Jadwal gaji berkala & usulan pangkat ASN',
+                'box_label'  => 'Jatuh Tempo Periode Terdekat',
+                'box_value'  => '2 Guru (Januari – Maret 2027)',
+                'meta_title' => 'Dilengkapi: TMT Terakhir & TMT Berikutnya',
+                'meta_type'  => 'amber',
+                'meta_sub'   => 'Pengingat otomatis berkas administrasi',
+                'jenis_key'  => 'kgb',
+            ],
+            [
+                'code'       => 'NRG',
+                'badge'      => "{$serdikCount} Serdik",
+                'badge_type' => 'green',
+                'title'      => 'Sertifikasi & Kualifikasi PTK',
+                'subtitle'   => 'Rekap ijazah S1/D-IV, NRG, & peserta PPG',
+                'box_label'  => 'Status Sertifikat Pendidik',
+                'box_value'  => "{$serdikCount} Lulus Serdik • {$ppgCount} Proses PPG",
+                'meta_title' => 'Mencakup: Nomor Peserta & Bidang Studi',
+                'meta_type'  => 'green',
+                'meta_sub'   => 'Lampiran verifikasi tunjangan profesi',
+                'jenis_key'  => 'nrg',
+            ],
+            [
+                'code'       => 'TU',
+                'badge'      => "{$tendikCount} Pegawai",
+                'badge_type' => 'blue',
+                'title'      => 'Rekap Tenaga Kependidikan',
+                'subtitle'   => 'Daftar staf TU, operator, pustakawan, & penjaga',
+                'box_label'  => 'Rincian Unit Kerja Tendik',
+                'box_value'  => "{$tuCount} Staf TU • {$pustakaCount} Pustakawan • {$tendikLainCount} Lain",
+                'meta_title' => 'Dilengkapi: SK Pengangkatan & Uraian Tugas',
+                'meta_type'  => 'blue',
+                'meta_sub'   => 'Terdata pada master kepegawaian Claver',
+                'jenis_key'  => 'tu',
+            ],
+            [
+                'code'       => 'BUP',
+                'badge'      => 'Proyeksi 5 Th',
+                'badge_type' => 'pink',
+                'title'      => 'Analisis Kebutuhan & Pensiun',
+                'subtitle'   => 'Rasio guru-rombel & proyeksi batas usia pensiun',
+                'box_label'  => 'Kondisi Formasi Saat Ini',
+                'box_value'  => 'Formasi Ideal • 1 Pensiun 2028',
+                'meta_title' => 'Rasio Guru Kelas : Rombel = 1 : 1',
+                'meta_type'  => 'pink',
+                'meta_sub'   => 'Bahan perencanaan formasi GTK sekolah',
+                'jenis_key'  => 'bup',
+            ],
+        ];
+
+        $tahunAjaran = $taLabel;
+        $bulan       = $fBulan;
+        $jenis       = $fJenis;
+
+        return view('kepsek.laporan_kepegawaian', compact(
             'taLabel',
+            'tahunAjaran',
+            'bulan',
+            'jenis',
             'semesterLabel',
             'totalJp',
             'guruTerisiJp',
@@ -778,10 +866,10 @@ class KepsekController extends Controller
             'fBulan',
             'fJenis',
             'fDok',
-            'isPdfView'
+            'isPdfView',
+            'cards'
         ));
     }
-
     public function monitoring(Request $request)
     {
         $this->authorizeAccess(['kepsek_monitoring', 'monitoring_sekolah', 'monitoring', 'kesiswaan', 'dashboard'], 'read');
@@ -789,171 +877,187 @@ class KepsekController extends Controller
         $isExport = strtolower((string) $request->input('format', '')) === 'xls';
 
         [$taLabel, , $activeTaId] = $this->getActiveTahunAjaran();
-        $fTa   = trim((string) $request->input('ta', $taLabel));
-        $fFase = trim((string) $request->input('fase', ''));
+        $fTa     = trim((string) $request->input('ta', $request->input('tahun_ajaran', $taLabel ?: '2026/2027')));
+        $fFase   = strtoupper(trim((string) $request->input('fase', '')));
+        $taLabel = $fTa !== '' ? $fTa : '2026/2027';
 
-        $selectedTaId = $this->resolveTahunAjaranIdByLabel($fTa, $activeTaId);
-        $kelasTable   = $this->findTable(['kelas', 'rombels', 'rombongan_belajars']);
+        $kelasTable = $this->findTable(['kelas', 'rombels', 'rombongan_belajars']);
+        [$kelasRows, $kelasCols] = $this->loadRowsWithSoftDelete($kelasTable, ['nama_kelas', 'id']);
 
-        [$kelasRows, $kelasCols] = $this->loadRowsWithSoftDelete(
-            $kelasTable,
-            ['tingkat', 'id']
-        );
-        [$siswaRows, $siswaCols] = $this->loadActiveSiswa();
-        $siswaToKelasId = $this->buildSiswaToKelasMap($selectedTaId);
-        $guruNamaMap    = $this->getGuruNamaMap();
-        $jkLabelMap     = $this->getJkLabelMap();
+        $resolvedTaId = $this->resolveTahunAjaranIdByLabel($fTa, $activeTaId);
+        if ($kelasTable && !is_null($resolvedTaId)) {
+            $taCol = collect(['tahun_ajaran_id', 'ta_id', 'periode_id'])->first(fn ($c) => in_array($c, $kelasCols, true));
+            if ($taCol) {
+                $byTa = $kelasRows->filter(fn ($k) => (int) ($k->{$taCol} ?? 0) === (int) $resolvedTaId)->values();
+                if ($byTa->isNotEmpty()) {
+                    $kelasRows = $byTa;
+                }
+            }
+        }
 
-        $kIdCol = collect(['kelas_id', 'rombel_id', 'rombongan_belajar_id', 'id_kelas', 'id_rombel'])
+        [$aktifSiswa, $siswaCols] = $this->loadActiveSiswa();
+        $siswaToKelasMap = $this->buildSiswaToKelasMap($resolvedTaId);
+        $guruNamaMap     = $this->getGuruNamaMap();
+        $jkLabelMap      = $this->getJkLabelMap();
+
+        $sKelasCol = collect(['kelas_id', 'rombel_id', 'rombongan_belajar_id', 'id_kelas', 'id_rombel'])
             ->first(fn ($c) => in_array($c, $siswaCols, true));
-        $kNameCol = collect(['nama_kelas', 'nama_rombel', 'kelas', 'rombel'])
+        $sTingkatCol = collect(['tingkat', 'tingkat_kelas', 'kelas_tingkat'])
             ->first(fn ($c) => in_array($c, $siswaCols, true));
-        $sTingkatCol = collect(['tingkat', 'tingkat_kelas', 'level'])
-            ->first(fn ($c) => in_array($c, $siswaCols, true));
-
-        $normalizeFase = function (?string $val): string {
-            $clean = strtoupper(trim((string) $val));
-            $clean = preg_replace('/^FASE\s*/i', '', $clean);
-            $clean = preg_replace('/\s*\(.*\)$/', '', $clean);
-            return trim($clean);
-        };
-        $fFaseNorm = $normalizeFase($fFase);
 
         $faseMap = [
-            1 => 'Fase A', 2 => 'Fase A',
-            3 => 'Fase B', 4 => 'Fase B',
-            5 => 'Fase C', 6 => 'Fase C',
+            1 => 'FASE A',
+            2 => 'FASE A',
+            3 => 'FASE B',
+            4 => 'FASE B',
+            5 => 'FASE C',
+            6 => 'FASE C',
         ];
 
-        $tingkatCards = collect(range(1, 6))->map(function ($tingkat) use (
-            $kelasRows, $kelasCols, $siswaRows, $siswaCols,
-            $siswaToKelasId, $kIdCol, $kNameCol, $sTingkatCol,
-            $guruNamaMap, $jkLabelMap, $faseMap
-        ) {
-            $fase = $faseMap[$tingkat] ?? 'Fase A';
-            $rombelsTingkat = $this->getRombelsForTingkat($kelasRows, $kelasCols, $tingkat);
+        $rombelSummaryList = [];
+        $totalRombelAll    = 0;
+        $totalSiswaAll     = 0;
+        $tingkatCards      = [];
 
-            $rombelItems = [];
-            $totalSiswaTingkat = 0;
-            $lakiTingkat = 0;
-            $perempTingkat = 0;
-            $validSiswaTingkat = 0;
+        for ($tingkat = 1; $tingkat <= 6; $tingkat++) {
+            $faseLabel = $faseMap[$tingkat] ?? 'FASE A';
+            $faseCode  = str_replace('FASE ', '', $faseLabel);
 
-            foreach ($rombelsTingkat as $rb) {
-                $rbId   = $rb->id ?? null;
-                $rbNama = trim((string) ($rb->nama_kelas ?? ('Kls ' . $tingkat))) ?: ('Kls ' . $tingkat);
+            $rombels = $this->getRombelsForTingkat($kelasRows, $kelasCols, $tingkat);
+            $realRombelCount = $rombels->filter(fn ($r) => !empty($r->id))->count();
+            $rombelCountForTingkat = $realRombelCount > 0 ? $realRombelCount : $rombels->count();
+            $totalRombelAll += $rombelCountForTingkat;
 
-                $siswaRombel = $siswaRows->filter(function ($s) use (
-                    $rbId, $rbNama, $tingkat, $siswaToKelasId, $kIdCol, $kNameCol, $sTingkatCol
-                ) {
+            $tingkatSiswaL = 0;
+            $tingkatSiswaP = 0;
+            $tingkatValid  = 0;
+            $tingkatTotal  = 0;
+            $rombelParts   = [];
+            $waliList      = [];
+
+            foreach ($rombels as $r) {
+                $rId   = !empty($r->id) ? (int) $r->id : null;
+                $rNama = trim((string) ($r->nama_kelas ?? ('Kelas ' . $tingkat))) ?: ('Kelas ' . $tingkat);
+
+                $waliId = (int) ($r->wali_kelas_id ?? $r->guru_id ?? $r->id_guru ?? 0);
+                $waliNama = ($waliId > 0 && !empty($guruNamaMap[$waliId]))
+                    ? $guruNamaMap[$waliId]
+                    : 'Belum Ditugaskan';
+
+                $waliList[] = [
+                    'rombel' => $rNama,
+                    'nama'   => $waliNama,
+                ];
+
+                $members = $aktifSiswa->filter(function ($s) use ($rId, $tingkat, $siswaToKelasMap, $sKelasCol, $sTingkatCol) {
                     $sId = (int) ($s->id ?? 0);
-                    if (!is_null($rbId) && isset($siswaToKelasId[$sId]) && (int) $siswaToKelasId[$sId] === (int) $rbId) {
-                        return true;
+                    $mappedKelas = $siswaToKelasMap[$sId] ?? null;
+                    $directKelas = $sKelasCol ? (int) ($s->{$sKelasCol} ?? 0) : 0;
+                    $effKelas    = !is_null($mappedKelas) ? $mappedKelas : $directKelas;
+
+                    if (!is_null($rId) && $effKelas > 0) {
+                        return $effKelas === $rId;
                     }
-                    if ($kIdCol && !is_null($rbId) && (int) ($s->{$kIdCol} ?? 0) === (int) $rbId) {
-                        return true;
-                    }
-                    if ($kNameCol && !empty($s->{$kNameCol})) {
-                        $a = strtolower(preg_replace('/[^a-z0-9]/i', '', (string) $s->{$kNameCol}));
-                        $b = strtolower(preg_replace('/[^a-z0-9]/i', '', $rbNama));
-                        if ($a !== '' && $a === $b) {
-                            return true;
-                        }
-                    }
-                    if ($sTingkatCol && (int) ($s->{$sTingkatCol} ?? 0) === $tingkat) {
-                        return true;
+
+                    if ($sTingkatCol) {
+                        return (int) ($s->{$sTingkatCol} ?? 0) === $tingkat;
                     }
 
                     return false;
                 })->values();
 
-                $jml = $siswaRombel->count();
-                $totalSiswaTingkat += $jml;
+                $rCount = $members->count();
+                $totalSiswaAll += $rCount;
+                $tingkatTotal  += $rCount;
 
-                foreach ($siswaRombel as $sr) {
-                    $jk = $this->normalizeGender($sr, $jkLabelMap);
+                foreach ($members as $m) {
+                    $jk = $this->normalizeGender($m, $jkLabelMap);
                     if ($jk === 'L') {
-                        $lakiTingkat++;
+                        $tingkatSiswaL++;
                     } elseif ($jk === 'P') {
-                        $perempTingkat++;
+                        $tingkatSiswaP++;
                     }
 
-                    $nama = trim((string) ($sr->nama_lengkap ?? $sr->nama ?? ''));
-                    if ($this->isSiswaValid($sr, $siswaCols, $nama)) {
-                        $validSiswaTingkat++;
+                    $namaMurid = trim((string) ($m->nama_lengkap ?? $m->nama ?? ''));
+                    if ($this->isSiswaValid($m, $siswaCols, $namaMurid)) {
+                        $tingkatValid++;
                     }
                 }
 
-                $waliId = (int) ($rb->wali_kelas_id ?? $rb->guru_id ?? 0);
-                $waliNama = ($waliId > 0 && !empty($guruNamaMap[$waliId]))
-                    ? $guruNamaMap[$waliId]
-                    : (trim((string) ($rb->wali_kelas ?? '')) ?: 'Belum Ditentukan');
-
-                $rombelItems[] = [
-                    'id'         => $rbId,
-                    'nama_kelas' => $rbNama,
-                    'jumlah'     => $jml,
-                    'wali_kelas' => $waliNama,
-                ];
+                $rombelParts[] = "{$rNama} ({$rCount} Siswa)";
             }
 
-            $isFullValid = $totalSiswaTingkat === 0 || $validSiswaTingkat === $totalSiswaTingkat;
-            $validLabel  = $isFullValid ? '100% Valid' : ($validSiswaTingkat . '/' . $totalSiswaTingkat . ' Valid');
+            $isFullValid = $tingkatTotal > 0 && $tingkatValid === $tingkatTotal;
+            $validBadgeText = $tingkatTotal > 0
+                ? ($isFullValid ? '100% Valid ✓' : "{$tingkatValid} / {$tingkatTotal} Valid")
+                : '0 / 0 Valid';
 
-            return [
+            $detailUrl = \Illuminate\Support\Facades\Route::has('kepsek.monitoring.show')
+                ? route('kepsek.monitoring.show', ['tingkat' => $tingkat])
+                : url('/web-claver/kepsek/monitoring-sekolah/tingkat/' . $tingkat);
+
+            $cardData = [
                 'tingkat'       => $tingkat,
-                'kode'          => 'KLS ' . $tingkat,
-                'judul'         => 'Tingkat Kelas ' . $tingkat . ' (' . $fase . ')',
-                'fase'          => $fase,
-                'rombel_items'  => $rombelItems,
-                'rombel_count'  => count($rombelItems),
-                'total_siswa'   => $totalSiswaTingkat,
-                'laki'          => $lakiTingkat,
-                'perempuan'     => $perempTingkat,
-                'valid_count'   => $validSiswaTingkat,
+                'code_label'    => 'KLS ' . $tingkat,
+                'title'         => "Tingkat Kelas {$tingkat} ({$faseLabel})",
+                'fase_label'    => $faseLabel,
+                'fase_code'     => $faseCode,
+                'rombel_line'   => implode(' • ', $rombelParts),
+                'total_siswa'   => $tingkatTotal,
+                'siswa_l'       => $tingkatSiswaL,
+                'siswa_p'       => $tingkatSiswaP,
+                'valid_count'   => $tingkatValid,
+                'valid_badge'   => $validBadgeText,
                 'is_full_valid' => $isFullValid,
-                'valid_label'   => $validLabel,
+                'wali_list'     => $waliList,
+                'detail_url'    => $detailUrl,
             ];
-        });
 
-        $filteredCards = $tingkatCards->filter(function ($card) use ($fFaseNorm, $normalizeFase) {
-            if ($fFaseNorm === '') {
-                return true;
+            if ($fFase === '' || $fFase === 'ALL' || str_contains($fFase, 'SEMUA') || str_contains($fFase, $faseCode)) {
+                $tingkatCards[] = $cardData;
             }
-            return $normalizeFase($card['fase'] ?? '') === $fFaseNorm;
-        })->values();
+
+            $rombelSummaryList[] = [
+                'tingkat'     => $tingkat,
+                'fase'        => $faseLabel,
+                'rombel_line' => implode(' • ', $rombelParts),
+                'total_siswa' => $tingkatTotal,
+                'siswa_l'     => $tingkatSiswaL,
+                'siswa_p'     => $tingkatSiswaP,
+                'valid_text'  => $validBadgeText,
+            ];
+        }
 
         if ($isExport) {
-            $filename = "monitoring_sekolah_" . now()->format('Ymd_His') . ".xls";
+            $filename = 'rekap_monitoring_sekolah_' . now()->format('Ymd_His') . '.xls';
             $rowsHtml = '';
             $no = 1;
-            foreach ($filteredCards as $tc) {
-                $ringkasRombel = collect($tc['rombel_items'])
-                    ->map(fn ($r) => $r['nama_kelas'] . ' (' . $r['jumlah'] . ' Siswa - Wali: ' . $r['wali_kelas'] . ')')
-                    ->implode('; ');
+            foreach ($rombelSummaryList as $item) {
                 $rowsHtml .= "<tr>
                     <td style='text-align:center;'>{$no}</td>
-                    <td>" . e($tc['judul']) . "</td>
-                    <td>" . e($ringkasRombel) . "</td>
-                    <td style='text-align:center;'>" . (int) $tc['total_siswa'] . "</td>
-                    <td style='text-align:center;'>" . (int) $tc['laki'] . " L / " . (int) $tc['perempuan'] . " P</td>
-                    <td>" . e($tc['valid_label']) . "</td>
+                    <td>Tingkat Kelas " . e($item['tingkat']) . " (" . e($item['fase']) . ")</td>
+                    <td>" . e($item['rombel_line']) . "</td>
+                    <td style='text-align:right;'>" . e($item['total_siswa']) . "</td>
+                    <td style='text-align:right;'>" . e($item['siswa_l']) . "</td>
+                    <td style='text-align:right;'>" . e($item['siswa_p']) . "</td>
+                    <td>" . e($item['valid_text']) . "</td>
                 </tr>";
                 $no++;
             }
 
             $htmlXls = "<html><head><meta charset='UTF-8'></head><body>
-                <h3>MONITORING SEKOLAH — REKAP TINGKAT &amp; ROMBEL</h3>
-                <p>Tahun Ajaran: " . e($fTa) . " | Fase: " . e($fFase ?: 'Semua Fase') . "</p>
+                <h3>MONITORING SEKOLAH (REKAP TINGKAT &amp; ROMBEL)</h3>
+                <p>Tahun Ajaran: " . e($taLabel) . " | Fase: " . e($fFase ?: 'Semua (A, B, C)') . "</p>
                 <table border='1' cellpadding='6' cellspacing='0'>
                     <thead>
                         <tr style='background:#E6F7F4; font-weight:bold;'>
                             <th>No</th>
-                            <th>Tingkat Kelas</th>
-                            <th>Rombel &amp; Wali Kelas</th>
+                            <th>Tingkat / Fase</th>
+                            <th>Rombel</th>
                             <th>Total Siswa</th>
-                            <th>L / P</th>
-                            <th>Status Validasi</th>
+                            <th>Laki-Laki</th>
+                            <th>Perempuan</th>
+                            <th>Status Validasi F-PD</th>
                         </tr>
                     </thead>
                     <tbody>{$rowsHtml}</tbody>
@@ -968,18 +1072,16 @@ class KepsekController extends Controller
             ]);
         }
 
-        $totalRombelAll = $filteredCards->sum('rombel_count');
-        $totalSiswaAll  = $filteredCards->sum('total_siswa');
-
         return view('kepsek.monitoring', compact(
-            'filteredCards',
+            'taLabel',
             'fTa',
             'fFase',
             'totalRombelAll',
-            'totalSiswaAll'
+            'totalSiswaAll',
+            'tingkatCards',
+            'rombelSummaryList'
         ));
     }
-
     public function monitoringShow(Request $request, int $tingkat)
     {
         $this->authorizeAccess(['kepsek_monitoring', 'monitoring_sekolah', 'monitoring', 'kesiswaan', 'dashboard'], 'read');
@@ -987,14 +1089,24 @@ class KepsekController extends Controller
         abort_if($tingkat < 1 || $tingkat > 6, 404, 'Tingkat kelas tidak ditemukan.');
 
         [$taLabel, , $activeTaId] = $this->getActiveTahunAjaran();
-        $selectedTaId = $this->resolveTahunAjaranIdByLabel((string) $request->input('ta', $taLabel), $activeTaId);
-        $kelasTable   = $this->findTable(['kelas', 'rombels', 'rombongan_belajars']);
+        $fTa = trim((string) $request->input('ta', $request->input('tahun_ajaran', $taLabel ?: '2026/2027')));
+        $taLabel = $fTa !== '' ? $fTa : '2026/2027';
+        $selectedTaId = $this->resolveTahunAjaranIdByLabel($fTa, $activeTaId);
 
-        [$kelasRows, $kelasCols] = $this->loadRowsWithSoftDelete(
-            $kelasTable,
-            ['tingkat', 'id']
-        );
-        [$siswaRows, $siswaCols] = $this->loadActiveSiswa();
+        $kelasTable = $this->findTable(['kelas', 'rombels', 'rombongan_belajars']);
+        [$kelasRows, $kelasCols] = $this->loadRowsWithSoftDelete($kelasTable, ['nama_kelas', 'id']);
+
+        if ($kelasTable && !is_null($selectedTaId)) {
+            $taCol = collect(['tahun_ajaran_id', 'ta_id', 'periode_id'])->first(fn ($c) => in_array($c, $kelasCols, true));
+            if ($taCol) {
+                $byTa = $kelasRows->filter(fn ($k) => (int) ($k->{$taCol} ?? 0) === (int) $selectedTaId)->values();
+                if ($byTa->isNotEmpty()) {
+                    $kelasRows = $byTa;
+                }
+            }
+        }
+
+        [$aktifSiswa, $siswaCols] = $this->loadActiveSiswa();
         $siswaToKelasId = $this->buildSiswaToKelasMap($selectedTaId);
         $guruNamaMap    = $this->getGuruNamaMap();
         $jkLabelMap     = $this->getJkLabelMap();
@@ -1006,85 +1118,174 @@ class KepsekController extends Controller
         ];
         $fase = $faseMap[$tingkat] ?? 'Fase A';
 
-        $rombelsTingkat = $this->getRombelsForTingkat($kelasRows, $kelasCols, $tingkat);
-
-        $waliList = $rombelsTingkat->map(function ($rb) use ($tingkat, $guruNamaMap) {
-            $namaKls = trim((string) ($rb->nama_kelas ?? ('Kls ' . $tingkat))) ?: ('Kls ' . $tingkat);
-            $waliId  = (int) ($rb->wali_kelas_id ?? $rb->guru_id ?? 0);
-            $wali    = ($waliId > 0 && !empty($guruNamaMap[$waliId]))
-                ? $guruNamaMap[$waliId]
-                : (trim((string) ($rb->wali_kelas ?? '')) ?: 'Belum Ditentukan');
-
-            return [
-                'kelas' => $namaKls,
-                'wali'  => $wali,
-            ];
-        });
-
-        $kelasIdToNama = [];
+        $kelasById = [];
+        $kelasByNormName = [];
         foreach ($kelasRows as $kr) {
-            if (!empty($kr->id)) {
-                $kelasIdToNama[(int) $kr->id] = trim((string) ($kr->nama_kelas ?? ('Kelas ' . $kr->id)));
+            $kId = (int) ($kr->id ?? 0);
+            $kNama = trim((string) ($kr->nama_kelas ?? ''));
+            if ($kId > 0) {
+                $kelasById[$kId] = $kr;
+            }
+            if ($kNama !== '') {
+                $norm = strtolower(preg_replace('/[^a-z0-9]/i', '', $kNama));
+                if ($norm !== '') {
+                    $kelasByNormName[$norm] = $kr;
+                }
             }
         }
-
-        $rombelIds = $rombelsTingkat->pluck('id')->filter()->map(fn ($v) => (int) $v)->all();
-        $rombelNamesNorm = $waliList->map(fn ($w) => strtolower(preg_replace('/[^a-z0-9]/i', '', $w['kelas'])))->all();
 
         $kIdCol = collect(['kelas_id', 'rombel_id', 'rombongan_belajar_id', 'id_kelas', 'id_rombel'])
             ->first(fn ($c) => in_array($c, $siswaCols, true));
         $kNameCol = collect(['nama_kelas', 'nama_rombel', 'kelas', 'rombel'])
             ->first(fn ($c) => in_array($c, $siswaCols, true));
-        $sTingkatCol = collect(['tingkat', 'tingkat_kelas', 'level'])
+        $sTingkatCol = collect(['tingkat', 'tingkat_kelas', 'kelas_tingkat', 'level'])
             ->first(fn ($c) => in_array($c, $siswaCols, true));
 
-        $siswaTingkat = $siswaRows->filter(function ($s) use (
-            $siswaToKelasId, $rombelIds, $rombelNamesNorm, $tingkat, $kIdCol, $kNameCol, $sTingkatCol
-        ) {
+        $resolveSiswaRombel = function (object $s) use (
+            $siswaToKelasId, $kelasById, $kelasByNormName, $kIdCol, $kNameCol, $sTingkatCol, $tingkat
+        ): ?array {
             $sId = (int) ($s->id ?? 0);
-            if (!empty($rombelIds) && isset($siswaToKelasId[$sId]) && in_array((int) $siswaToKelasId[$sId], $rombelIds, true)) {
-                return true;
-            }
-            if ($kIdCol && !empty($rombelIds) && in_array((int) ($s->{$kIdCol} ?? 0), $rombelIds, true)) {
-                return true;
-            }
-            if ($kNameCol && !empty($s->{$kNameCol})) {
-                $norm = strtolower(preg_replace('/[^a-z0-9]/i', '', (string) $s->{$kNameCol}));
-                if (in_array($norm, $rombelNamesNorm, true)) {
-                    return true;
-                }
-            }
-            if ($sTingkatCol && (int) ($s->{$sTingkatCol} ?? 0) === $tingkat) {
-                return true;
+            $resolvedKelasId = 0;
+
+            if ($sId > 0 && !empty($siswaToKelasId[$sId])) {
+                $resolvedKelasId = (int) $siswaToKelasId[$sId];
+            } elseif ($kIdCol && !empty($s->{$kIdCol})) {
+                $resolvedKelasId = (int) $s->{$kIdCol};
             }
 
-            return false;
-        })->values();
+            if ($resolvedKelasId > 0 && isset($kelasById[$resolvedKelasId])) {
+                $kr = $kelasById[$resolvedKelasId];
+                $tVal = in_array('tingkat', array_keys((array) $kr), true) ? (int) ($kr->tingkat ?? 0) : 0;
+                $namaKls = trim((string) ($kr->nama_kelas ?? ''));
+                $matchTingkat = ($tVal === $tingkat) || ($namaKls !== '' && preg_match('/\b' . $tingkat . '\b/i', $namaKls) === 1);
+
+                if (!$matchTingkat && ($tVal > 0 || $namaKls !== '')) {
+                    return null;
+                }
+
+                return [
+                    'id'   => $resolvedKelasId,
+                    'nama' => $namaKls !== '' ? $namaKls : ('Kelas ' . $tingkat),
+                    'wali_kelas_id' => (int) ($kr->wali_kelas_id ?? $kr->guru_id ?? $kr->id_guru ?? 0),
+                    'wali_kelas_raw' => trim((string) ($kr->wali_kelas ?? '')),
+                ];
+            }
+
+            if ($kNameCol && !empty($s->{$kNameCol})) {
+                $rawNama = trim((string) $s->{$kNameCol});
+                $norm = strtolower(preg_replace('/[^a-z0-9]/i', '', $rawNama));
+                if ($norm !== '' && isset($kelasByNormName[$norm])) {
+                    $kr = $kelasByNormName[$norm];
+                    $tVal = in_array('tingkat', array_keys((array) $kr), true) ? (int) ($kr->tingkat ?? 0) : 0;
+                    $namaKls = trim((string) ($kr->nama_kelas ?? $rawNama));
+                    $matchTingkat = ($tVal === $tingkat) || preg_match('/\b' . $tingkat . '\b/i', $namaKls) === 1;
+
+                    if (!$matchTingkat && ($tVal > 0 || $namaKls !== '')) {
+                        return null;
+                    }
+
+                    return [
+                        'id'   => (int) ($kr->id ?? 0),
+                        'nama' => $namaKls,
+                        'wali_kelas_id' => (int) ($kr->wali_kelas_id ?? $kr->guru_id ?? $kr->id_guru ?? 0),
+                        'wali_kelas_raw' => trim((string) ($kr->wali_kelas ?? '')),
+                    ];
+                }
+
+                if (preg_match('/\b' . $tingkat . '\b/i', $rawNama) === 1) {
+                    return [
+                        'id'   => 0,
+                        'nama' => $rawNama,
+                        'wali_kelas_id' => 0,
+                        'wali_kelas_raw' => '',
+                    ];
+                }
+
+                return null;
+            }
+
+            if ($sTingkatCol && (int) ($s->{$sTingkatCol} ?? 0) === $tingkat) {
+                return [
+                    'id'   => 0,
+                    'nama' => 'Kelas ' . $tingkat,
+                    'wali_kelas_id' => 0,
+                    'wali_kelas_raw' => '',
+                ];
+            }
+
+            return null;
+        };
+
+        $siswaTingkatWithRombel = [];
+        foreach ($aktifSiswa as $s) {
+            $rombelInfo = $resolveSiswaRombel($s);
+            if ($rombelInfo !== null) {
+                $siswaTingkatWithRombel[] = [
+                    'model'  => $s,
+                    'rombel' => $rombelInfo,
+                ];
+            }
+        }
+
+        // Susun daftar rombel berdasarkan data siswa yang benar-benar ada di tingkat ini
+        $rombelMap = [];
+        foreach ($siswaTingkatWithRombel as $entry) {
+            $rNama = $entry['rombel']['nama'];
+            $rKey = strtolower(preg_replace('/[^a-z0-9]/i', '', $rNama)) ?: ('tingkat-' . $tingkat);
+            if (!isset($rombelMap[$rKey])) {
+                $waliId = (int) ($entry['rombel']['wali_kelas_id'] ?? 0);
+                $waliNama = ($waliId > 0 && !empty($guruNamaMap[$waliId]))
+                    ? $guruNamaMap[$waliId]
+                    : (($entry['rombel']['wali_kelas_raw'] ?? '') !== '' ? $entry['rombel']['wali_kelas_raw'] : 'Belum Ditugaskan');
+
+                $rombelMap[$rKey] = [
+                    'kelas'  => $rNama,
+                    'wali'   => $waliNama,
+                    'total'  => 0,
+                    'l'      => 0,
+                    'p'      => 0,
+                    'valid'  => 0,
+                ];
+            }
+
+            $jk = $this->normalizeGender($entry['model'], $jkLabelMap);
+            $namaMurid = trim((string) ($entry['model']->nama_lengkap ?? $entry['model']->nama_siswa ?? $entry['model']->nama ?? $entry['model']->name ?? 'Peserta Didik'));
+            $isValid = $this->isSiswaValid($entry['model'], $siswaCols, $namaMurid);
+
+            $rombelMap[$rKey]['total']++;
+            if ($jk === 'L') {
+                $rombelMap[$rKey]['l']++;
+            } elseif ($jk === 'P') {
+                $rombelMap[$rKey]['p']++;
+            }
+            if ($isValid) {
+                $rombelMap[$rKey]['valid']++;
+            }
+        }
+
+        ksort($rombelMap);
+        $waliList = collect(array_values($rombelMap))->map(fn ($item) => [
+            'kelas' => $item['kelas'],
+            'wali'  => $item['wali'],
+            'total' => $item['total'],
+            'l'     => $item['l'],
+            'p'     => $item['p'],
+            'valid' => $item['valid'],
+        ]);
 
         $qSearch = strtolower(trim((string) $request->input('q', '')));
         $fRombel = strtolower(trim((string) $request->input('rombel', '')));
         $fRombelNorm = strtolower(preg_replace('/[^a-z0-9]/i', '', $fRombel));
 
-        $mappedSiswa = $siswaTingkat->map(function ($s) use ($siswaCols, $siswaToKelasId, $kelasIdToNama, $kIdCol, $kNameCol, $jkLabelMap) {
-            $sId  = (int) ($s->id ?? 0);
+        $mappedSiswa = collect($siswaTingkatWithRombel)->map(function ($entry) use ($siswaCols, $jkLabelMap) {
+            $s = $entry['model'];
             $nama = trim((string) ($s->nama_lengkap ?? $s->nama_siswa ?? $s->nama ?? $s->name ?? 'Peserta Didik'));
             $nisn = trim((string) ($s->nisn ?? '-')) ?: '-';
             $nik  = trim((string) ($s->nik ?? '-')) ?: '-';
-
-            $kls = '';
-            if (isset($siswaToKelasId[$sId]) && isset($kelasIdToNama[(int) $siswaToKelasId[$sId]])) {
-                $kls = $kelasIdToNama[(int) $siswaToKelasId[$sId]];
-            } elseif ($kNameCol && !empty($s->{$kNameCol})) {
-                $kls = trim((string) $s->{$kNameCol});
-            } elseif ($kIdCol && !empty($s->{$kIdCol}) && isset($kelasIdToNama[(int) $s->{$kIdCol}])) {
-                $kls = $kelasIdToNama[(int) $s->{$kIdCol}];
-            }
-            if ($kls === '') {
-                $kls = '-';
-            }
+            $kls  = $entry['rombel']['nama'] ?: '-';
 
             return [
-                'nama'     => $nama,
+                'nama'     => $nama ?: 'Peserta Didik',
                 'nisn'     => $nisn,
                 'nik'      => $nik,
                 'kelas'    => $kls,
@@ -1116,6 +1317,8 @@ class KepsekController extends Controller
         return view('kepsek.monitoring_detail', compact(
             'tingkat',
             'fase',
+            'taLabel',
+            'fTa',
             'waliList',
             'mappedSiswa',
             'totalSiswa',

@@ -1,178 +1,142 @@
-@extends('layouts.kepsek')
+@extends('layouts.admin-claver')
 
-@section('title', 'Monitoring Sekolah (Tampilan Kartu Rombel) — Claver')
-@section('page_title', 'Monitoring Sekolah (Tampilan Kartu Rombel)')
-@section('page_subtitle', 'Pemantauan tiap tingkat kelas, wali kelas bertugas, jumlah peserta didik, dan status validasi F-PD di Claver')
+@section('title', 'Monitoring Sekolah')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/claver/kepsek/kepsek_monitoring.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/claver/kepsek/monitoring-sekolah.css') }}">
 @endpush
 
 @section('content')
-@php
-    use Illuminate\Support\Facades\DB;
-    use Illuminate\Support\Facades\Schema;
+<div class="mon-page">
+    <div class="mon-header">
+        <div>
+            <h4 class="mon-title">Monitoring Sekolah</h4>
+            <p class="mon-sub">
+                Rekap rombel, jumlah siswa (L/P), wali kelas, dan validasi data — Tahun Ajaran {{ $taLabel }}
+            </p>
+        </div>
 
-    $authUser = auth()->user();
-
-    $checkMonitorRbac = function (string $action = 'read') use ($authUser): bool {
-        if (!$authUser) {
-            return false;
-        }
-
-        $roleSlug = strtolower(trim((string) (
-            $authUser->role->slug ?? $authUser->role->nama ?? $authUser->role ?? $authUser->role_name ?? ''
-        )));
-        if (in_array($roleSlug, ['admin', 'admin_claver', 'super_admin', 'superadmin'], true)) {
-            return true;
-        }
-
-        $rbacTable = collect(['hak_akses', 'role_permissions', 'role_has_permissions', 'permissions'])
-            ->first(fn ($t) => Schema::hasTable($t));
-
-        if ($rbacTable) {
-            $cols = Schema::getColumnListing($rbacTable);
-            $roleCol = collect(['role_id', 'role_key', 'role', 'role_slug'])->first(fn ($c) => in_array($c, $cols, true));
-            $modCol  = collect(['module_key', 'modul', 'module', 'permission', 'nama_permission', 'name'])->first(fn ($c) => in_array($c, $cols, true));
-            $actCol  = collect(['action', 'aksi', 'ability'])->first(fn ($c) => in_array($c, $cols, true));
-            $valCol  = collect(['is_allowed', 'allowed', 'can_access', 'status', 'value'])->first(fn ($c) => in_array($c, $cols, true));
-
-            if ($modCol) {
-                $query = DB::table($rbacTable);
-                if ($roleCol) {
-                    if ($roleCol === 'role_id' && !empty($authUser->role_id)) {
-                        $query->where('role_id', $authUser->role_id);
-                    } elseif ($roleSlug !== '') {
-                        $query->whereRaw("LOWER({$roleCol}) = ?", [$roleSlug]);
-                    }
-                }
-
-                $rows = $query->get();
-                if ($rows->isNotEmpty()) {
-                    $mods = ['kepsek_monitoring', 'monitoring_sekolah', 'monitoring', 'kesiswaan', 'dashboard'];
-                    $targetAct = strtolower(trim($action));
-
-                    foreach ($rows as $row) {
-                        $rowMod = strtolower(trim((string) ($row->{$modCol} ?? '')));
-                        $matched = in_array($rowMod, $mods, true);
-                        if (!$matched) {
-                            foreach ($mods as $m) {
-                                if ($rowMod === $m . '.' . $targetAct || $rowMod === $m . '_' . $targetAct) {
-                                    $matched = true;
-                                    break;
-                                }
-                            }
-                        }
-                        if (!$matched) {
-                            continue;
-                        }
-                        if ($actCol) {
-                            $rowAct = strtolower(trim((string) ($row->{$actCol} ?? '')));
-                            if ($rowAct !== '' && $rowAct !== $targetAct && $rowAct !== '*') {
-                                continue;
-                            }
-                        }
-                        if ($valCol) {
-                            return in_array($row->{$valCol}, [1, '1', true, 'true', 'allowed', 'izinkan', 'aktif'], true);
-                        }
-                        return true;
-                    }
-                    return false;
-                }
-            }
-        }
-
-        return in_array($roleSlug, ['kepsek', 'kepala_sekolah'], true);
-    };
-
-    $canExportMonitor = $checkMonitorRbac('export');
-
-    $fTa            = (string) ($fTa ?? request('ta', '2026/2027'));
-    $fFase          = (string) ($fFase ?? request('fase', ''));
-    $filteredCards  = collect($filteredCards ?? []);
-    $totalRombelAll = (int) ($totalRombelAll ?? $filteredCards->sum('rombel_count'));
-    $totalSiswaAll  = (int) ($totalSiswaAll ?? $filteredCards->sum('total_siswa'));
-
-    $exportMonitoringUrl = route('kepsek.monitoring', [
-        'format' => 'xls',
-        'ta'     => $fTa,
-        'fase'   => $fFase,
-    ]);
-@endphp
-
-<section class="kp-mon-main-card">
-    {{-- TOOLBAR FILTER & REKAP RINGKAS --}}
-    <div class="kp-mon-toolbar">
-        <form method="GET" action="{{ route('kepsek.monitoring') }}" class="kp-mon-filters" id="kpMonFilterForm">
-    <select name="ta" class="kp-mon-select" onchange="this.form.submit()">
-        <option value="2026/2027" {{ $fTa === '2026/2027' ? 'selected' : '' }}>Tahun Ajaran: 2026/2027</option>
-        <option value="2025/2026" {{ $fTa === '2025/2026' ? 'selected' : '' }}>Tahun Ajaran: 2025/2026</option>
-    </select>
-
-    <select name="fase" class="kp-mon-select" onchange="this.form.submit()">
-        <option value="" {{ $fFase === '' ? 'selected' : '' }}>Fase: Semua (A, B, C)</option>
-        <option value="Fase A" {{ $fFase === 'Fase A' ? 'selected' : '' }}>Fase A (Kelas 1–2)</option>
-        <option value="Fase B" {{ $fFase === 'Fase B' ? 'selected' : '' }}>Fase B (Kelas 3–4)</option>
-        <option value="Fase C" {{ $fFase === 'Fase C' ? 'selected' : '' }}>Fase C (Kelas 5–6)</option>
-    </select>
-
-    <div class="kp-mon-summary-pill">
-        Total: <strong>{{ $totalRombelAll }} Rombel</strong> &bull; <strong>{{ number_format($totalSiswaAll, 0, ',', '.') }} Siswa</strong>
-    </div>
-</form>
-        @if($canExportMonitor)
-            <a href="{{ $exportMonitoringUrl }}" class="kp-mon-btn-export">
-                Unduh Rekap Monitoring
+        <div class="mon-actions">
+            <a href="{{ request()->fullUrlWithQuery(['format' => 'xls']) }}" class="mon-btn-export">
+                Export XLS
             </a>
-        @else
-            <span class="kp-mon-btn-export" style="opacity:.55; pointer-events:none;">
-                Unduh Terkunci
-            </span>
-        @endif
+        </div>
     </div>
 
-    {{-- GRID 6 KARTU TINGKAT KELAS --}}
-    <div class="kp-mon-cards-grid">
-        @foreach($filteredCards as $card)
-            @php
-                $rombelSummary = collect($card['rombel_items'] ?? [])
-                    ->map(fn ($r) => $r['nama_kelas'] . ' (' . $r['jumlah'] . ' Siswa)')
-                    ->implode(' &bull; ');
-            @endphp
-            <article class="kp-mon-card">
-                <div class="kp-mon-card-top">
-                    <span class="kp-mon-kls-tag">{{ $card['kode'] }}</span>
-                    <span class="kp-mon-valid-badge {{ !empty($card['is_full_valid']) ? 'ok' : 'warn' }}">
-                        {{ $card['valid_label'] }} @if(!empty($card['is_full_valid'])) &check; @endif
+    <form method="GET" action="{{ url()->current() }}" class="mon-filter">
+        <input
+            type="text"
+            name="ta"
+            value="{{ $fTa }}"
+            class="mon-input"
+            placeholder="Tahun Ajaran (cth: 2026/2027)"
+        >
+        <select name="fase" class="mon-select">
+            <option value="" {{ $fFase === '' ? 'selected' : '' }}>Semua Fase (A, B, C)</option>
+            <option value="A" {{ str_contains($fFase, 'A') ? 'selected' : '' }}>Fase A (Kelas 1 - 2)</option>
+            <option value="B" {{ str_contains($fFase, 'B') ? 'selected' : '' }}>Fase B (Kelas 3 - 4)</option>
+            <option value="C" {{ str_contains($fFase, 'C') ? 'selected' : '' }}>Fase C (Kelas 5 - 6)</option>
+        </select>
+        <button type="submit" class="mon-btn-apply">Terapkan</button>
+        <a href="{{ url()->current() }}" class="mon-btn-reset">Reset</a>
+    </form>
+
+    <div class="mon-summary-grid">
+        <div class="mon-summary-card">
+            <div class="mon-summary-label">Total Rombel Aktif</div>
+            <div class="mon-summary-value">{{ $totalRombelAll }}</div>
+        </div>
+        <div class="mon-summary-card">
+            <div class="mon-summary-label">Total Siswa Terpantau</div>
+            <div class="mon-summary-value">{{ $totalSiswaAll }}</div>
+        </div>
+    </div>
+
+    <div class="mon-cards-grid">
+        @forelse ($tingkatCards as $card)
+            <div class="mon-card">
+                <div class="mon-card-top">
+                    <div>
+                        <span class="mon-code-pill">{{ $card['code_label'] }}</span>
+                        <h6 class="mon-card-title">{{ $card['title'] }}</h6>
+                    </div>
+                    <span class="mon-valid-badge {{ $card['is_full_valid'] ? 'is-ok' : 'is-warn' }}">
+                        {{ $card['valid_badge'] }}
                     </span>
                 </div>
 
-                <h3 class="kp-mon-card-title">{{ $card['judul'] }}</h3>
-                <p class="kp-mon-card-sub">{!! $rombelSummary !!}</p>
+                <p class="mon-rombel-line">
+                    {{ $card['rombel_line'] !== '' ? $card['rombel_line'] : 'Belum ada data rombel' }}
+                </p>
 
-                <div class="kp-mon-student-box">
-                    <small>Total Peserta Didik</small>
-                    <div class="kp-mon-student-row">
-                        <strong>{{ (int) ($card['total_siswa'] ?? 0) }} Siswa</strong>
-                        <span class="kp-mon-lp">{{ (int) ($card['laki'] ?? 0) }} L &bull; {{ (int) ($card['perempuan'] ?? 0) }} P</span>
+                <div class="mon-metrics">
+                    <div class="mon-metric-item">
+                        <div class="mon-metric-label">Total</div>
+                        <div class="mon-metric-val">{{ $card['total_siswa'] }}</div>
+                    </div>
+                    <div class="mon-metric-item">
+                        <div class="mon-metric-label">Laki-Laki</div>
+                        <div class="mon-metric-val">{{ $card['siswa_l'] }}</div>
+                    </div>
+                    <div class="mon-metric-item">
+                        <div class="mon-metric-label">Perempuan</div>
+                        <div class="mon-metric-val">{{ $card['siswa_p'] }}</div>
                     </div>
                 </div>
 
-                <div class="kp-mon-wali-box">
-                    <small>Wali Kelas Bertugas:</small>
-                    <ul>
-                        @foreach(($card['rombel_items'] ?? []) as $rb)
-                            <li>&bull; {{ $rb['nama_kelas'] }}: {{ $rb['wali_kelas'] }}</li>
-                        @endforeach
-                    </ul>
+                <div class="mon-wali-box">
+                    <div class="mon-wali-heading">Wali Kelas</div>
+                    @forelse ($card['wali_list'] as $wali)
+                        <div class="mon-wali-row">
+                            <span class="mon-wali-rombel">{{ $wali['rombel'] }}</span>
+                            <span class="mon-wali-name">{{ $wali['nama'] }}</span>
+                        </div>
+                    @empty
+                        <div class="mon-wali-name">-</div>
+                    @endforelse
                 </div>
 
-                <a href="{{ route('kepsek.monitoring.show', ['tingkat' => $card['tingkat'], 'ta' => $fTa]) }}"
-                   class="kp-mon-btn-detail">
-                    Lihat Detail Rombel {{ $card['tingkat'] }} &rarr;
-                </a>
-            </article>
-        @endforeach
+                <div class="mon-card-footer">
+                    <a href="{{ $card['detail_url'] }}" class="mon-detail-btn">
+                        Lihat Detail Rombel
+                    </a>
+                </div>
+            </div>
+        @empty
+            <div class="mon-table-card">
+                <div class="mon-empty">Tidak ada data tingkat yang sesuai filter.</div>
+            </div>
+        @endforelse
     </div>
-</section>
+
+    <div class="mon-table-card">
+        <div class="mon-table-head">Rekapitulasi per Tingkat</div>
+        <div class="mon-table-wrap">
+            <table class="mon-table">
+                <thead>
+                    <tr>
+                        <th>Tingkat / Fase</th>
+                        <th>Rombel</th>
+                        <th class="mon-num">Total Siswa</th>
+                        <th class="mon-num">L</th>
+                        <th class="mon-num">P</th>
+                        <th>Status Validasi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($rombelSummaryList as $row)
+                        <tr>
+                            <td>Tingkat {{ $row['tingkat'] }} ({{ $row['fase'] }})</td>
+                            <td>{{ $row['rombel_line'] !== '' ? $row['rombel_line'] : '-' }}</td>
+                            <td class="mon-num">{{ $row['total_siswa'] }}</td>
+                            <td class="mon-num">{{ $row['siswa_l'] }}</td>
+                            <td class="mon-num">{{ $row['siswa_p'] }}</td>
+                            <td>{{ $row['valid_text'] }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 @endsection

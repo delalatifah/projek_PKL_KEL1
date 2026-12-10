@@ -1,110 +1,453 @@
-@extends('layouts.kepsek')
+@extends('layouts.admin-claver')
 
-@section('title', 'Detail Rombel Tingkat Kelas ' . $tingkat . ' — Claver')
-@section('page_title', 'Detail Monitoring Tingkat Kelas ' . $tingkat . ' (' . $fase . ')')
-@section('page_subtitle', 'Rincian rombongan belajar, wali kelas bertugas, dan daftar peserta didik per kelas')
-
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('css/claver/kepsek/kepsek_monitoring.css') }}">
-@endpush
+@section('title', 'Detail Monitoring Kelas ' . ($tingkat ?? '') . ' (' . ($fase ?? '') . ')')
 
 @section('content')
-<div class="kp-mon-detail-top">
-    <a href="{{ route('kepsek.monitoring') }}" class="kp-mon-btn-back">
-        <i class="fa-solid fa-arrow-left"></i>
-        <span>Kembali ke Kartu Rombel</span>
-    </a>
-</div>
+@php
+    $tingkatView = $tingkat ?? 1;
+    $faseView = $fase ?? 'Fase A';
+    $taView = $fTa ?? ($taLabel ?? '2026/2027');
+    $waliView = collect($waliList ?? []);
+    $siswaView = collect($mappedSiswa ?? []);
+    $totalSiswaView = $totalSiswa ?? $siswaView->count();
+    $lakiView = $lakiCnt ?? $siswaView->where('jk', 'L')->count();
+    $perempView = $perempCnt ?? $siswaView->where('jk', 'P')->count();
+    $validView = $validCnt ?? $siswaView->where('is_valid', true)->count();
+    $rombelFilterView = $fRombel ?? '';
+    $qFilterView = request('q', '');
+@endphp
 
-{{-- RINGKASAN TINGKAT --}}
-<section class="kp-mon-detail-stats">
-    <div class="kp-mon-stat-card">
-        <span>Total Peserta Didik</span>
-        <strong>{{ (int) $totalSiswa }} Siswa</strong>
+<style>
+.mon-detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.mon-detail-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.mon-detail-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mon-detail-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.mon-detail-back {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mon-detail-back:hover {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.mon-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.mon-detail-stat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 18px;
+}
+
+.mon-detail-stat-label {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.mon-detail-stat-value {
+    margin-top: 6px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    font-variant-numeric: tabular-nums;
+}
+
+.mon-detail-stat-value.is-valid {
+    color: #0f766e;
+}
+
+.mon-detail-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.mon-detail-panel-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #ffffff;
+}
+
+.mon-detail-panel-body {
+    padding: 16px 18px;
+}
+
+.mon-detail-rombel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.mon-detail-rombel-card {
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mon-detail-rombel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.mon-detail-rombel-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mon-detail-rombel-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #f0fdfa;
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+    white-space: nowrap;
+}
+
+.mon-detail-rombel-wali {
+    font-size: 12px;
+    color: #475569;
+}
+
+.mon-detail-rombel-wali strong {
+    color: #0f172a;
+}
+
+.mon-detail-rombel-meta {
+    font-size: 11px;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+}
+
+.mon-detail-rombel-meta strong {
+    color: #0f172a;
+}
+
+.mon-detail-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 16px;
+}
+
+.mon-detail-input,
+.mon-detail-select {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 12px;
+    color: #0f172a;
+}
+
+.mon-detail-input {
+    min-width: 240px;
+}
+
+.mon-detail-select {
+    min-width: 170px;
+}
+
+.mon-detail-btn-primary {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: none;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mon-detail-btn-primary:hover {
+    background: #115e59;
+}
+
+.mon-detail-btn-reset {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.mon-detail-btn-reset:hover {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.mon-detail-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.mon-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.mon-detail-table th {
+    text-align: left;
+    padding: 11px 14px;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.mon-detail-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #0f172a;
+    vertical-align: middle;
+}
+
+.mon-detail-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.mon-detail-nama {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.mon-detail-badge-valid {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.mon-detail-badge-cek {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.mon-detail-empty {
+    text-align: center;
+    padding: 24px 14px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 1024px) {
+    .mon-detail-stats,
+    .mon-detail-rombel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .mon-detail-stats,
+    .mon-detail-rombel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mon-detail-input,
+    .mon-detail-select {
+        width: 100%;
+    }
+}
+</style>
+
+<div class="mon-detail-page">
+    <div class="mon-detail-header">
+        <div>
+            <h4 class="mon-detail-title">Detail Monitoring — Kelas {{ $tingkatView }} ({{ $faseView }})</h4>
+            <p class="mon-detail-sub">
+                Data rombel, wali kelas, dan peserta didik aktif — Tahun Ajaran {{ $taView }}
+            </p>
+        </div>
+
+        <a href="{{ route('kepsek.monitoring', ['ta' => $taView]) }}" class="mon-detail-back">
+            Kembali ke Monitoring
+        </a>
     </div>
-    <div class="kp-mon-stat-card">
-        <span>Komposisi Laki-laki &amp; Perempuan</span>
-        <strong>{{ (int) $lakiCnt }} L &bull; {{ (int) $perempCnt }} P</strong>
-    </div>
-    <div class="kp-mon-stat-card">
-        <span>Kelengkapan Data Pokok</span>
-        <strong>{{ (int) $validCnt }} / {{ (int) $totalSiswa }} Valid</strong>
-    </div>
-</section>
 
-{{-- DAFTAR WALI KELAS ROMBEL --}}
-<section class="kp-mon-main-card" style="margin-bottom: 18px;">
-    <h3 class="kp-mon-sec-title">Wali Kelas Bertugas — Tingkat {{ $tingkat }}</h3>
-    <div class="kp-mon-wali-chips">
-        @foreach($waliList as $w)
-            <a href="{{ route('kepsek.monitoring.show', ['tingkat' => $tingkat, 'rombel' => $w['kelas']]) }}"
-               class="kp-mon-wali-chip {{ strtolower($fRombel) === strtolower($w['kelas']) ? 'active' : '' }}">
-                <strong>{{ $w['kelas'] }}</strong>
-                <span>{{ $w['wali'] }}</span>
-            </a>
-        @endforeach
-    </div>
-</section>
-
-{{-- TABEL PESERTA DIDIK DI TINGKAT TERSEBUT --}}
-<section class="kp-mon-main-card">
-    <div class="kp-mon-toolbar" style="margin-bottom: 14px;">
-        <form method="GET" action="{{ route('kepsek.monitoring.show', ['tingkat' => $tingkat]) }}" class="kp-mon-filters">
-            <input type="text"
-                   name="q"
-                   value="{{ request('q') }}"
-                   placeholder="Cari nama siswa atau NISN..."
-                   class="kp-mon-search-input">
-
-            <select name="rombel" class="kp-mon-select" onchange="this.form.submit()">
-                <option value="">Semua Rombel Tingkat {{ $tingkat }}</option>
-                @foreach($waliList as $w)
-                    <option value="{{ $w['kelas'] }}" {{ strtolower($fRombel) === strtolower($w['kelas']) ? 'selected' : '' }}>
-                        Rombel {{ $w['kelas'] }}
-                    </option>
-                @endforeach
-            </select>
-
-            <button type="submit" class="kp-mon-btn-filter">Cari</button>
-            <a href="{{ route('kepsek.monitoring.show', ['tingkat' => $tingkat]) }}" class="kp-mon-btn-reset">Reset</a>
-        </form>
+    <div class="mon-detail-stats">
+        <div class="mon-detail-stat-card">
+            <div class="mon-detail-stat-label">Total Siswa Aktif</div>
+            <div class="mon-detail-stat-value">{{ $totalSiswaView }}</div>
+        </div>
+        <div class="mon-detail-stat-card">
+            <div class="mon-detail-stat-label">Laki-Laki (L)</div>
+            <div class="mon-detail-stat-value">{{ $lakiView }}</div>
+        </div>
+        <div class="mon-detail-stat-card">
+            <div class="mon-detail-stat-label">Perempuan (P)</div>
+            <div class="mon-detail-stat-value">{{ $perempView }}</div>
+        </div>
+        <div class="mon-detail-stat-card">
+            <div class="mon-detail-stat-label">Data Valid</div>
+            <div class="mon-detail-stat-value is-valid">{{ $validView }}</div>
+        </div>
     </div>
 
-    <div class="kp-mon-table-wrap">
-        <table class="kp-mon-table">
-            <thead>
-                <tr>
-                    <th>NO</th>
-                    <th>NAMA PESERTA DIDIK</th>
-                    <th>NISN</th>
-                    <th>ROMBEL</th>
-                    <th>L/P</th>
-                    <th>VALIDASI DATA</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($mappedSiswa as $i => $s)
-                    <tr>
-                        <td>{{ $i + 1 }}</td>
-                        <td><strong>{{ $s['nama'] }}</strong></td>
-                        <td class="mono">{{ $s['nisn'] }}</td>
-                        <td><span class="kp-mon-kls-pill">{{ $s['kelas'] }}</span></td>
-                        <td>{{ $s['jk'] }}</td>
-                        <td>
-                            <span class="kp-mon-valid-badge {{ $s['is_valid'] ? 'ok' : 'warn' }}">
-                                {{ $s['is_valid'] ? 'Valid' : 'Cek Data' }}
-                            </span>
-                        </td>
-                    </tr>
+    <div class="mon-detail-panel">
+        <div class="mon-detail-panel-head">Rekap Rombel &amp; Wali Kelas</div>
+        <div class="mon-detail-panel-body">
+            <div class="mon-detail-rombel-grid">
+                @forelse ($waliView as $w)
+                    <div class="mon-detail-rombel-card">
+                        <div class="mon-detail-rombel-top">
+                            <span class="mon-detail-rombel-name">{{ $w['kelas'] ?? '-' }}</span>
+                            <span class="mon-detail-rombel-pill">{{ $w['total'] ?? 0 }} Siswa</span>
+                        </div>
+                        <div class="mon-detail-rombel-wali">
+                            Wali Kelas: <strong>{{ $w['wali'] ?? 'Belum Ditugaskan' }}</strong>
+                        </div>
+                        <div class="mon-detail-rombel-meta">
+                            L: <strong>{{ $w['l'] ?? 0 }}</strong> &bull;
+                            P: <strong>{{ $w['p'] ?? 0 }}</strong> &bull;
+                            Valid: <strong>{{ $w['valid'] ?? 0 }}</strong>
+                        </div>
+                    </div>
                 @empty
-                    <tr>
-                        <td colspan="6" style="text-align:center; padding:28px; color:#94A3B8;">
-                            Belum ada data peserta didik pada tingkat/rombel ini.
-                        </td>
-                    </tr>
+                    <div class="mon-detail-empty">Belum ada data rombel pada tingkat ini.</div>
                 @endforelse
-            </tbody>
-        </table>
+            </div>
+        </div>
     </div>
-</section>
+
+    <form method="GET" action="{{ url()->current() }}" class="mon-detail-filter">
+        <input type="hidden" name="ta" value="{{ $taView }}">
+        <input
+            type="text"
+            name="q"
+            value="{{ $qFilterView }}"
+            class="mon-detail-input"
+            placeholder="Cari nama, NISN, NIK, atau rombel..."
+        >
+        <select name="rombel" class="mon-detail-select">
+            <option value="" {{ $rombelFilterView === '' ? 'selected' : '' }}>Semua Rombel</option>
+            @foreach ($waliView as $w)
+                @php $namaRombelOpt = $w['kelas'] ?? ''; @endphp
+                @if ($namaRombelOpt !== '')
+                    <option value="{{ $namaRombelOpt }}" {{ strcasecmp($rombelFilterView, $namaRombelOpt) === 0 ? 'selected' : '' }}>
+                        {{ $namaRombelOpt }}
+                    </option>
+                @endif
+            @endforeach
+        </select>
+        <button type="submit" class="mon-detail-btn-primary">Terapkan</button>
+        <a href="{{ url()->current() }}?ta={{ urlencode($taView) }}" class="mon-detail-btn-reset">Reset</a>
+    </form>
+
+    <div class="mon-detail-panel">
+        <div class="mon-detail-panel-head">Daftar Peserta Didik Aktif</div>
+        <div class="mon-detail-table-wrap">
+            <table class="mon-detail-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">No</th>
+                        <th>Nama Peserta Didik</th>
+                        <th>NISN</th>
+                        <th>NIK</th>
+                        <th>Rombel</th>
+                        <th>JK</th>
+                        <th>Status Validasi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($siswaView as $i => $s)
+                        <tr>
+                            <td>{{ $i + 1 }}</td>
+                            <td class="mon-detail-nama">{{ $s['nama'] ?? '-' }}</td>
+                            <td>{{ $s['nisn'] ?? '-' }}</td>
+                            <td>{{ $s['nik'] ?? '-' }}</td>
+                            <td>{{ $s['kelas'] ?? '-' }}</td>
+                            <td>{{ $s['jk'] ?? '-' }}</td>
+                            <td>
+                                @if (!empty($s['is_valid']))
+                                    <span class="mon-detail-badge-valid">Valid</span>
+                                @else
+                                    <span class="mon-detail-badge-cek">Cek Data</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="mon-detail-empty">
+                                Tidak ada data siswa aktif yang ditampilkan.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 @endsection

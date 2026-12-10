@@ -1,0 +1,299 @@
+.kpg-rekap-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.page-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.page-header-row h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.page-header-row p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.time-pill {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #334155;
+    white-space: nowrap;
+}
+
+/* KPI Grid */
+.rekap-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.rekap-kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kpi-title {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.kpi-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.kpi-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.kpi-num.teal {
+    color: #0f766e;
+}
+
+.kpi-sub.green {
+    font-size: 12px;
+    font-weight: 600;
+    color: #15803d;
+}
+
+.kpi-badge.amber {
+    font-size: 12px;
+    font-weight: 600;
+    color: #b45309;
+    background: #fef3c7;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* Panel & Filter */
+.rekap-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.rekap-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.filter-input {
+    flex: 1 1 240px;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #0f172a;
+}
+
+.filter-select {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #0f172a;
+    background: #ffffff;
+}
+
+.btn-unduh-pdf {
+    height: 40px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 10px;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-unduh-pdf:hover {
+    background: #115e59;
+}
+
+/* Tabel */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.rekap-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rekap-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    background: #f8fafc;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.rekap-table td {
+    padding: 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.ptk-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ptk-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ptk-name {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.ptk-sub {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.td-nip {
+    font-weight: 500;
+    color: #334155;
+}
+
+.td-jabatan {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.td-tugas-sub {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.badge-status,
+.badge-serdik {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-status.pns {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge-status.pppk {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.badge-status.honorer {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.badge-serdik.ok {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.badge-serdik.no {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.link-detail {
+    color: #0f766e;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-detail:hover {
+    text-decoration: underline;
+}
+
+.rekap-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.rekap-info-text {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.text-right {
+    text-align: right !important;
+}
+
+.text-center {
+    text-align: center !important;
+}
+
+@media (max-width: 900px) {
+    .rekap-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .rekap-filter-bar .filter-input,
+    .rekap-filter-bar .filter-select,
+    .btn-unduh-pdf,
+    .rekap-pagination {
+        display: none !important;
+    }
+}
